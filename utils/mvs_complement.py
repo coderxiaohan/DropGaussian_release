@@ -15,7 +15,7 @@ subsamples the base cloud, so only total_budget=0 preserves the complete base.
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path 
 
 import numpy as np
 from scipy.spatial import cKDTree

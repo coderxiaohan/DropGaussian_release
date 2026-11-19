@@ -386,6 +386,7 @@ $$
 | 仅 DPP | `scripts/ablation/dpp_only/` | `output/ablation/dpp_only/<dataset><views>/` |
 | EGD + DPP | `scripts/ablation/egd_dpp/` | `output/ablation/egd_dpp/<dataset><views>/` |
 | 几何互补 + EGD | `scripts/ablation/complement_egd/` | `output/ablation/complement_egd/<dataset><views>/` |
+| 几何互补 + DPP（无 EGD 增密门控） | `scripts/ablation/complement_dpp/` | `output/ablation/complement_dpp/<dataset><views>/` |
 | 完整方法 | `scripts/mvs_complement/` | 真实数据默认 `output/mvs_complement_dpp/coverage/keep_base/<dataset><views>/` |
 
 完整方法的 Blender 默认位置为 `output/mvs_complement_dpp/blender_random/blender8/`。每个设置目录下还有场景子目录，以及汇总指标文件。
@@ -399,12 +400,13 @@ $$
 - **完整方法 vs. EGD + DPP**：在密度控制相同的条件下，几何互补初始化的条件贡献。
 - **几何互补 + EGD vs. 仅几何互补**：EGD 在几何互补基础上的贡献。
 - **完整方法 vs. 几何互补 + EGD**：DPP 在互补初始化和 EGD 已启用时的贡献。
+- **完整方法 vs. 几何互补 + DPP**：EGD 增密门控在互补初始化和 DPP 已启用时的贡献。
 - **受保护剪枝 vs. 未保护剪枝**：增密保护本身是否有用，必须保持候选评分、阈值、调度和初始化一致。
 - **coverage vs. balanced vs. concat**：覆盖加权、多视角支持筛选以及简单增加点数之间的差别。
 
 其中 `balanced` 与 `coverage` 使用相同的通过筛选的正新颖度候选池，但进行均匀采样；`concat` 不作上述几何筛选。严格同点数比较仍需核查实际选入点数，预算相同不代表实际点数必然相同。
 
-如果要完整验证“在几何互补 + DPP 条件下加入 EGD”的贡献，还需要增加对应的“几何互补 + DPP、无 EGD 增密门控”匹配实验。当前 `dpp_only` 固定使用原始初始化，不能直接替代这组缺失组合。
+“几何互补 + DPP、无 EGD 增密门控”的匹配实验入口现为 `scripts/ablation/complement_dpp/`，使用原生 ADC，并仅在 DPP 事件计算同轮保护支持。`dpp_only` 入口仍固定使用原始初始化，不能替代真实数据集上的这组互补组合。Blender 不启用互补，因此两组在协议一致时等价。入口已具备不表示新增实验已经完成。
 
 ### 6.3 指标不能只看最终 PSNR
 

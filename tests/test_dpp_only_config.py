@@ -24,14 +24,17 @@ class DPPOnlyConfigurationTest(unittest.TestCase):
         model = ModelParams(parser)
         optimization = OptimizationParams(parser)
         self.assertFalse(FastGSPruningConfig.from_options(parser.parse_args([])).dpp_only)
-        args = parser.parse_args([
-            "--dpp_only", "--vcp_strategy", "fastgs", "--fastgs_protect_egd",
-            "--density_control", "vcp", "--init_mode", "colmap_dense",
-        ])
-        config = FastGSPruningConfig.from_options(optimization.extract(args))
-        self.assertEqual(config, self.config())
-        validate_dpp_initialization(config, model.extract(args))
-        self.assertTrue(config.as_dict()["dpp_only"])
+        for init_mode, complement in (("colmap_dense", "none"), ("mvs_anywhere", "coverage")):
+            with self.subTest(init=init_mode, complement=complement):
+                args = parser.parse_args([
+                    "--dpp_only", "--vcp_strategy", "fastgs", "--fastgs_protect_egd",
+                    "--density_control", "vcp", "--init_mode", init_mode,
+                    "--mvs_complement_mode", complement,
+                ])
+                config = FastGSPruningConfig.from_options(optimization.extract(args))
+                self.assertEqual(config, self.config())
+                validate_dpp_initialization(config, model.extract(args))
+                self.assertTrue(config.as_dict()["dpp_only"])
         automatic = FastGSPruningConfig.from_options(SimpleNamespace(
             density_control="vcp", vcp_strategy="auto", dpp_only=True))
         self.assertEqual(automatic, self.config())
@@ -67,14 +70,24 @@ class DPPOnlyConfigurationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires density_control=vcd_vcp"):
             periodic_density_config(DensityControlConfig("vcp"), combined)
 
-    def test_direct_cli_cannot_silently_use_mvs_initialization(self):
-        for init_mode, complement in (("mvs_anywhere", "none"), ("mvs_anywhere", "coverage"),
-                                      ("colmap_dense", "coverage"), (None, "none")):
+    def test_direct_cli_rejects_direct_mvs_and_unsupported_complement_pairs(self):
+        for init_mode, complement in (
+            ("mvs_anywhere", "none"), ("mvs_anywhere", "concat"),
+            ("mvs_anywhere", "balanced"), ("mvs_anywhere", None),
+            ("mvs_anywhere", "unknown"), ("colmap_dense", "coverage"),
+            ("colmap_dense", "concat"), ("colmap_dense", "balanced"),
+            ("colmap_dense", None), (None, "none"), (None, "coverage"),
+            ("unknown", "none"), ("unknown", "coverage"),
+        ):
             dataset = SimpleNamespace(init_mode=init_mode, mvs_complement_mode=complement)
-            with self.subTest(init=init_mode, complement=complement), self.assertRaisesRegex(ValueError, "original initialization"):
+            with self.subTest(init=init_mode, complement=complement), self.assertRaisesRegex(ValueError, "coverage complement initialization"):
                 validate_dpp_initialization(self.config(), dataset)
             validate_dpp_initialization(self.config(dpp_only=False), dataset)
-        validate_dpp_initialization(self.config(), SimpleNamespace(init_mode="colmap_dense", mvs_complement_mode="none"))
+
+    def test_missing_complement_option_keeps_original_initialization_only(self):
+        validate_dpp_initialization(self.config(), SimpleNamespace(init_mode="colmap_dense"))
+        with self.assertRaisesRegex(ValueError, "coverage complement initialization"):
+            validate_dpp_initialization(self.config(), SimpleNamespace(init_mode="mvs_anywhere"))
 
     def test_dpp_requires_fresh_native_adc_evidence_and_avoids_opacity_reset(self):
         options = SimpleNamespace(iterations=10000, densify_from_iter=500, densify_until_iter=10000,

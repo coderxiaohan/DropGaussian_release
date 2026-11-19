@@ -18,6 +18,7 @@ case "$variant" in
     dpp_only) density=vcp; use_dpp=1 ;;
     egd_dpp) density=vcd_vcp; use_dpp=1 ;;
     complement_egd) complement=1; density=vcd ;;
+    complement_dpp) complement=1; density=vcp; use_dpp=1 ;;
     *) echo "Unknown ablation variant: $variant" >&2; exit 2 ;;
 esac
 case "$dataset" in
@@ -40,6 +41,7 @@ while (( $# )); do
                 'EGD = vcd; DPP uses vcp with the fastgs strategy and same-event protection.' \
                 'DPP-only fixes vcp + fastgs strategy + same-event protection + --dpp_only.' \
                 'DPP-only uses base initialization, native ADC throughout, and no MVS.' \
+                'Complement+DPP uses coverage MVS initialization and native ADC, with no EGD densification gate.' \
                 'Its same-event multiview support is used only for late-pruning protection, not EGD gating.' \
                 'EGD+DPP uses base initialization, active EGD gating and protected DPP; no MVS or --dpp_only.' \
                 'none retains the original DropGaussian density control.' \
@@ -47,13 +49,13 @@ while (( $# )); do
                 'Complement means retaining reconstructed base geometry and adding coverage-selected MVS points,' \
                 'not direct replacement by MVS. Missing reconstructed geometry follows the full-method fallback.' \
                 'Blender always uses original random initialization (10000 points), without MVS caches.' \
-                'On Blender: complement_only=baseline, complement_egd=egd_only;' \
+                'On Blender: complement_only=baseline, complement_egd=egd_only, complement_dpp=dpp_only;' \
                 'egd_dpp is equivalent to the full-method Blender policy.' \
                 "Defaults: all configured ${dataset} scenes, ${default_views} training views, 10000 iterations, GPU 0." \
                 'All scenes does not mean all images are used for training; N_VIEWS selects sparse views.' \
                 'Overrides: N_VIEWS, GPU_ID, SCENES, DATA_ROOT, ITERATIONS, RESOLUTION,' \
                 'PYTHON_BIN, OUTPUT_ROOT, DTU_MASK_ROOT, SEED, PORT.' \
-                'DPP variants (dpp_only, egd_dpp) numeric settings: DPP_PRUNE_INTERVAL=8000, DPP_LOSS_THRESHOLD=0.1,' \
+                'DPP variants (dpp_only, egd_dpp, complement_dpp) numeric settings: DPP_PRUNE_INTERVAL=8000, DPP_LOSS_THRESHOLD=0.1,' \
                 'DPP_PRUNE_THRESHOLD=0.9, DPP_OPACITY_THRESHOLD=0.1; Blender requires N_VIEWS <= 8.' \
                 'Direct DPP_ONLY, FASTGS_* and VCP_STRATEGY environment settings are disabled.' \
                 'Real-dataset complementary variants also accept MVS_INIT_PATH and numeric MVS_COMPLEMENT_* settings:' \
@@ -216,7 +218,7 @@ if [[ "$use_dpp" == 1 ]]; then
             exit 2
         fi
     done
-    if [[ "$variant" == dpp_only ]]; then
+    if [[ "$variant" == dpp_only || "$variant" == complement_dpp ]]; then
         method_args+=(--dpp_only)
     fi
     method_args+=(--vcp_strategy fastgs --fastgs_protect_egd

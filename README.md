@@ -250,6 +250,7 @@ separate results; they do not modify the training algorithms:
 | `dpp_only/` | No | No | Yes |
 | `egd_dpp/` | No | Yes | Yes |
 | `complement_egd/` | Yes | Yes | No |
+| `complement_dpp/` | Yes | No | Yes |
 
 Each directory contains `train_llff.sh`, `train_dtu.sh`, `train_mipnerf360.sh`,
 `train_blender.sh`, and `train_all_views.sh`. Results default to
@@ -263,6 +264,8 @@ nonempty settings are rejected. Both single-setting and matrix launchers support
 GPU_ID=0 N_VIEWS=3 bash scripts/ablation/complement_only/train_llff.sh
 # Preview every setting for the EGD-only ablation, without training.
 bash scripts/ablation/egd_only/train_all_views.sh --dry-run
+# Complementary initialization + native densification + protected DPP; no EGD gate.
+bash scripts/ablation/complement_dpp/train_all_views.sh --dry-run
 ```
 
 These are fixed experiments: leave `MODE`, `DENSITY_CONTROL`, and
@@ -271,9 +274,11 @@ appropriate directory instead. The original DropGaussian regularization and
 native density operations are retained. Complementary initialization is not
 direct MVS replacement. On Blender every ablation preserves the complete
 method's original random initialization: `complement_only` equals `baseline`,
-`complement_egd` equals `egd_only`, and `egd_dpp` equals the complete-method
-configuration. DPP-only keeps native ADC and computes multi-view support only
-for same-event pruning protection. Do not treat these as
+`complement_egd` equals `egd_only`, `complement_dpp` equals `dpp_only`, and
+`egd_dpp` equals the complete-method configuration. Both `dpp_only` and
+`complement_dpp` keep native ADC and compute multi-view support only for
+same-event pruning protection; the latter uses coverage initialization on real
+datasets. Do not treat these as
 distinct MVS initialization experiments on Blender.
 
 Baseline and module-disable switches remain only as experimental controls;

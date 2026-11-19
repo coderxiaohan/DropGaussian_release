@@ -116,12 +116,19 @@ def dpp_protection_config(density_config, pruning_config):
 
 
 def validate_dpp_initialization(config, dataset):
-    """The standalone ablation must not silently use the default MVS init."""
-    if config.dpp_only and (
-        getattr(dataset, "init_mode", None) != "colmap_dense"
-        or getattr(dataset, "mvs_complement_mode", "none") != "none"
-    ):
-        raise ValueError("dpp_only requires original initialization: init_mode=colmap_dense and mvs_complement_mode=none")
+    """Native-ADC DPP supports original or coverage-complement initialization."""
+    if not config.dpp_only:
+        return
+    initialization = (
+        getattr(dataset, "init_mode", None),
+        getattr(dataset, "mvs_complement_mode", "none"),
+    )
+    if initialization not in (("colmap_dense", "none"), ("mvs_anywhere", "coverage")):
+        raise ValueError(
+            "dpp_only requires original initialization (init_mode=colmap_dense and "
+            "mvs_complement_mode=none) or coverage complement initialization "
+            "(init_mode=mvs_anywhere and mvs_complement_mode=coverage)"
+        )
 
 
 def validate_training_schedule(config, options, white_background=False):
