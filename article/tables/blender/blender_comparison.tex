@@ -1,0 +1,35 @@
+% Generated from the current blender_comparison.csv without changing its numeric values.
+% NeRF reproduction results are author-provided; remote logs were not independently verified here.
+% Requires booktabs, multirow, graphicx, xcolor, colortbl.
+% Add \usepackage{colortbl} and \usepackage{multirow} if not already loaded.
+\begin{table}[t]
+\centering
+\begingroup
+\definecolor{blenderbest}{HTML}{FFC2C2}
+\definecolor{blendersecond}{HTML}{FFDFC0}
+\definecolor{blenderthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cl|ccc}
+\toprule
+\multicolumn{2}{c}{Methods} & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+\multirow{5}{*}{\rotatebox{90}{NeRF-based}} & Mip-NeRF & 19.89 & 0.830 & 0.168 \\
+ & DietNeRF & 20.50 & 0.823 & 0.124 \\
+ & RegNeRF & 21.86 & 0.852 & 0.105 \\
+ & FreeNeRF & 22.26 & 0.883 & 0.098 \\
+ & SparseNeRF & 22.04 & 0.876 & 0.113 \\
+\midrule
+\multirow{5}{*}{\rotatebox{90}{3DGS-based}} & 3DGS & 22.91 & 0.881 & 0.111 \\
+ & CoR-GS & 23.48 & \cellcolor{blenderthird}0.890 & 0.106 \\
+ & FastGS & \cellcolor{blenderthird}23.67 & 0.884 & \cellcolor{blenderthird}0.092 \\
+ & DropGaussian & \cellcolor{blenderbest}24.03 & \cellcolor{blendersecond}0.892 & \cellcolor{blenderbest}0.090 \\
+ & Ours & \cellcolor{blendersecond}23.91 & \cellcolor{blenderbest}0.899 & \cellcolor{blendersecond}0.091 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Sparse-view synthesis on Blender. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:blender_comparison}
+\end{table}

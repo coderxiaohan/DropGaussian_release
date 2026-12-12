@@ -6,7 +6,7 @@ No test images or MVS scores are used. Pruning is handled separately.
 
 Reference: https://github.com/fastgs/FastGS/tree/fast-dropgaussian
 This is an independent adaptation, not the upstream count-based CUDA policy.
-"""
+""" 
 
 from dataclasses import asdict, dataclass
 import math

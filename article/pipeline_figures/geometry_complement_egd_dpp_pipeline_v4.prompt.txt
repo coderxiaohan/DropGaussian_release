@@ -1,0 +1,32 @@
+Built-in imagegen edit. Source: geometry_complement_egd_dpp_pipeline_v3.png.
+Purpose: represent same-event pruning protection as one Boolean mask, not duplicate Gaussian clouds. No algorithm changes.
+
+Use case: precise-object-edit.
+Asset: a scientific paper's combined pipeline figure.
+Input image: geometry_complement_egd_dpp_pipeline_v3.png is the EDIT TARGET.
+Primary request: simplify ONLY the lower protection-link illustration. A protection mask is a Boolean label on existing Gaussians, not a second Gaussian cloud. Preserve every other part of this figure exactly.
+
+LOCAL EDIT 1 — LOWER LEFT FOOTER.
+At the bottom of panel (b), replace the contents of the purple-outlined "Surviving densification lineage" callout (approximately x=110..618, y=860..922) with a single compact metadata/mask callout.
+Remove its three Gaussian ellipsoid illustrations. Use a small flat mask/tag icon or a short strip of purple/gray square cells instead, clearly NOT Gaussian ellipsoids.
+Exact title: "Same-event protection mask"
+Exact smaller annotation: "Clone: parent + child; Split: children"
+Add a short small line: "This event only"
+Fit these cleanly in the existing footer footprint, allowing a tiny width adjustment inside panel (b) if needed. Keep the existing purple connector from Native cleanup into the TOP of this callout intact: it indicates that only surviving actual densification lineage is marked. Do not connect the mask directly from the multi-view support checks.
+
+LOCAL EDIT 2 — DELETE THE DUPLICATE PROTECTED-CLOUD BOX.
+In lower panel (c), remove the entire "Protected lineage" box at approximately x=1137..1377,y=773..839: its shield, its four Gaussian icons, its border, its title, and the "This event only" caption beneath. Restore the pale mint background smoothly. Leave this as useful white space, not a new operation or a replacement node.
+
+LOCAL EDIT 3 — ONE DIRECT METADATA ARROW.
+Remove the duplicated standalone "Same-event protection" caption along the lower cross-panel connector, since the source mask box already supplies that name.
+Draw ONE continuous thin PURPLE DASHED connector from the RIGHT edge of the new mask callout, directly to the BOTTOM of the existing "Exclude protected" filter node in panel (c).
+Routing: keep the existing lower corridor from approximately (618,888) RIGHT to (890,888), then UP to y=812; continue RIGHT across the now-empty former Protected lineage area to x=1490, then UP to the filter's bottom edge near (1490,727), with a single upward arrowhead entering the filter.
+No intervening cloud, storage box, shield box, or new geometry node. The dashed arrow carries only the mask. Keep it away from the bottom formula.
+Do not change the existing black Candidates -> Exclude protected -> Prune unprotected candidates state path.
+Keep the bottom formula "Prune = candidates - protected" and "Native cleanup unchanged" exactly as they are.
+
+INVARIANTS:
+The whole top panel (a) must remain unchanged, including the correct Native cleanup branching into Late-stage event only versus Otherwise, the separate return to Current Gaussians, initial-state entry, and supervision/parameter-feedback wires.
+All lower EGD equations, checks, Gradient AND Scale, clone/split illustrations, Native cleanup and Updated Gaussians remain unchanged.
+All lower DPP error scoring, Low opacity OR High score, candidate ellipsoids, deletion label and output Gaussians remain unchanged.
+Keep layout, framing, resolution/aspect ratio, typography, pastel colors and Gaussian colors. No new algorithm, no new mathematical rules, no extra panels, no global redesign. Output the full uncropped figure.

@@ -1,0 +1,35 @@
+% Generated from ablation_metrics.csv; sources and semantics in README.md and ablation_sources.json.
+% Requires booktabs, multirow, graphicx, amssymb, xcolor, colortbl.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{ablbest}{HTML}{FFC2C2}
+\definecolor{ablsecond}{HTML}{FFDFC0}
+\definecolor{ablthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc|ccc|ccc|ccc}
+\toprule
+\multirow{2}{*}{Variant} & \multirow{2}{*}{GCI} & \multirow{2}{*}{EGD} & \multirow{2}{*}{DPP} & \multicolumn{3}{c}{3-view} & \multicolumn{3}{c}{6-view} & \multicolumn{3}{c}{9-view} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ &  &  &  & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+Baseline & --- & --- & --- & \cellcolor{ablbest}18.15 & \cellcolor{ablthird}0.880 & \cellcolor{ablthird}0.112 & \cellcolor{ablsecond}23.05 & \cellcolor{ablbest}0.929 & \cellcolor{ablthird}0.074 & 25.76 & \cellcolor{ablthird}0.953 & \cellcolor{ablthird}0.055 \\
+\midrule
+GCI & $\checkmark$ & --- & --- & 17.94 & \cellcolor{ablbest}0.883 & \cellcolor{ablbest}0.104 & 22.32 & 0.926 & \cellcolor{ablbest}0.068 & \cellcolor{ablsecond}25.97 & \cellcolor{ablbest}0.957 & \cellcolor{ablbest}0.042 \\
+EGD & --- & $\checkmark$ & --- & 17.84 & 0.871 & 0.118 & 22.76 & \cellcolor{ablthird}0.927 & 0.076 & 25.85 & \cellcolor{ablthird}0.953 & \cellcolor{ablthird}0.055 \\
+DPP & --- & --- & $\checkmark$ & \cellcolor{ablsecond}18.12 & \cellcolor{ablthird}0.880 & 0.113 & \cellcolor{ablthird}23.02 & \cellcolor{ablsecond}0.928 & 0.075 & 25.75 & \cellcolor{ablthird}0.953 & 0.056 \\
+\midrule
+GCI + EGD & $\checkmark$ & $\checkmark$ & --- & 18.04 & \cellcolor{ablsecond}0.881 & \cellcolor{ablsecond}0.107 & 22.30 & 0.925 & \cellcolor{ablsecond}0.069 & \cellcolor{ablbest}26.24 & \cellcolor{ablbest}0.957 & \cellcolor{ablbest}0.042 \\
+GCI + DPP & $\checkmark$ & --- & $\checkmark$ & \cellcolor{ablbest}18.15 & \cellcolor{ablbest}0.883 & \cellcolor{ablbest}0.104 & 22.16 & 0.925 & \cellcolor{ablsecond}0.069 & 25.83 & \cellcolor{ablsecond}0.955 & \cellcolor{ablsecond}0.043 \\
+EGD + DPP & --- & $\checkmark$ & $\checkmark$ & \cellcolor{ablthird}18.09 & 0.874 & 0.117 & \cellcolor{ablbest}23.24 & \cellcolor{ablsecond}0.928 & 0.075 & 25.90 & \cellcolor{ablthird}0.953 & 0.056 \\
+\midrule
+\textbf{Full method} & $\checkmark$ & $\checkmark$ & $\checkmark$ & 17.79 & 0.871 & 0.116 & 22.36 & 0.924 & \cellcolor{ablsecond}0.069 & \cellcolor{ablthird}25.96 & \cellcolor{ablsecond}0.955 & \cellcolor{ablsecond}0.043 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Module ablation on DTU. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:ablation_dtu}
+\end{table*}

@@ -1,0 +1,56 @@
+Built-in imagegen edit. Source: geometry_complement_egd_dpp_pipeline_v2.png.
+Purpose: correct conditional DPP scheduling, EGD vote criterion, pruning target and semantic colors without changing the three-panel layout.
+
+Use case: precise-object-edit.
+Asset: revised Figure 1 for a scientific paper, one combined landscape pipeline figure.
+Input image: the supplied geometry_complement_egd_dpp_pipeline_v2.png is the EDIT TARGET, not merely a style reference.
+Keep the three-panel composition EXACTLY: (a) full-width overall pipeline on top, (b) EGD lower left, (c) DPP lower right. Preserve bonsai images, point-cloud shapes, pastel blue/lavender/mint grouping, borders, and overall proportions. Make only the following targeted corrections. Do not invent another method or change the layout into separate figures.
+
+1. TOP PANEL: MAKE THE DPP CONDITIONAL SCHEDULE UNAMBIGUOUS.
+Only locally rearrange the interior of the lower Multi-view density control strip within Optimization. Show three compact nodes from left to right: "EGD (b)" with "Periodic", a small neutral "Native cleanup" node, and "DPP (c)".
+Black state flow: Current Gaussians -> EGD -> Native cleanup. AFTER Native cleanup, add a small branching junction:
+- A rightward arrow into DPP labeled "Late-stage event only" (may be two or three short lines).
+- A downward bypass arrow labeled "Otherwise", joining the existing bottom state-return bus that ends with a clear arrowhead INTO Current Gaussians. This bypass MUST start AFTER Native cleanup, not directly from EGD, and MUST NOT enter DPP.
+DPP's output also joins that bottom return bus. Neither return feeds EGD's input. The bus returns to Current Gaussians at a separate port from initialization.
+Keep the purple dashed EGD-to-DPP protection connection above these black state arrows, labeled "Same-event protection"; it conveys a protected set, not state, and does not imply unconditional DPP execution.
+Use enough local whitespace: slightly narrow/reposition EGD and DPP inside this existing strip if needed, without enlarging or relocating the overall Optimization panel. Keep the parameter-update feedback loop and the training-supervision dashed arrow intact and separate.
+Do not add a fixed iteration number such as 8000.
+
+2. LOWER LEFT EGD PANEL: SHOW THE ACTUAL CONTRIBUTION CRITERION.
+Within the existing Normalized contribution column, replace the italic bottom phrase "Above error-area fraction" with two crisp mathematical lines using proper subscripts and Greek rho:
+b_{iv} = 1[q_{iv} > rho_v]
+sum_v b_{iv} >= 2
+Render these as typeset mathematics: b with subscript iv, an indicator 1 with brackets, q with subscript iv, Greek rho with subscript v; the second line uses the summation symbol with v and a greater-than-or-equal sign. Do not print literal LaTeX commands or braces. Keep both existing green check marks and their distinct incoming view arrows. The inequality is STRICT > in the first line and >= in the second.
+The existing ">=2 views" caption can be removed from that column to make room for the two mathematical lines. Do not remove the separate Gradient condition -> AND -> Scale -> Clone/Split structure.
+Below the two image/error-map rows, replace "Diagnostic renders: dropout OFF" with "Render vs. training image" on one line and "(dropout OFF)" below. Keep these labels readable.
+Preserve Native cleanup -> Updated Gaussians and Native cleanup -> Surviving densification lineage; preserve the bottom purple same-event connector into DPP's Protected lineage.
+
+3. LOWER RIGHT DPP PANEL: MAKE DELETION TARGET EXPLICIT.
+Replace only "Prune remaining" with "Prune unprotected candidates", arranged on three short lines if needed.
+Keep the bottom statement "Prune = candidates - protected" and "Native cleanup unchanged".
+Keep the independent High score OR Low opacity -> Candidates -> Exclude protected -> deletion flow. Keep protected lineage entering Exclude protected, NOT entering the score or OR node.
+Keep "This event only" and the lineage definition "Clone: parent + child; Split: children".
+
+4. CLARIFY BASE ASSET SOURCE.
+Replace "Base geometry" with "Precomputed base geometry", using two lines inside the existing base tile if needed. Do NOT add a Sparse views -> Base geometry arrow, since that would assert unverified reconstruction provenance. Keep Preserve and the base-to-Coverage-aware-sampling arrow intact.
+
+5. USE CONSISTENT GAUSSIAN COLORS WITHOUT SOURCE CONFUSION.
+Retain vivid blue BASE POINTS and orange MVS CANDIDATE POINTS inside the geometry-complementary initialization box and the source legend. From Initial Gaussians onward, recolor ordinary Gaussian ellipsoids uniformly pale blue-gray/steel blue, with subtle shading. They are optimized identically regardless of origin.
+Reserve purple outlines, purple shields and purple dashed connections specifically for protected lineage. In the clone/split explanatory examples use the same pale blue-gray fill; show protection by purple outlines only where already explicitly illustrating protected lineage. Keep red dashed candidate outlines/red deletion X marks.
+Bonsai images and rainbow depth/error maps remain unchanged. Keep Frozen snowflake only with MVSAnywhere.
+
+Typography: retain the current scientific serif heading style, align equivalent subheadings, use regular upright small explanatory text where possible instead of excessive italics. Preserve exact module names and panel letters. Ensure every wire is continuous, every arrowhead is visible, no connector runs through labels, and all equations are legible at paper width.
+Avoid new panels, new algorithms, extra paragraphs, dataset-specific boxes, logos, DropGaussian/FastGS/TBP labels, or unnecessary redesign. Output the complete uncropped figure in the same landscape aspect ratio, at the highest practical clarity.
+
+--- Local state-return wiring correction ---
+Use case: precise-object-edit.
+Keep this complete scientific figure EXACTLY unchanged except for ONE local correction to the top Optimization state wires. All new formulas, text, pastel panels, gray Gaussian colors, conditional DPP branch, and the lower EGD/DPP panels are correct and must not change.
+
+Coordinates refer to the supplied approximately 1670x941 image.
+The vertical black segment at x=971 currently links the bottom return bus at y=453 to the Current Gaussians bottom at y=282, with an EGD entry branch at y=390. That incorrectly merges the input to EGD with the return state.
+- Remove the UPWARD arrowhead at (971,283) touching Current Gaussians' bottom edge. Keep the thin vertical stroke starting at the Current Gaussians bottom edge and extending DOWN to y=390.
+- Remove ONLY the vertical stroke at x=971 from y=392 to y=452. Do not remove the horizontal bottom bus at y=453.
+- Keep the short horizontal arrow at y=390 from x=971 RIGHT into EGD's left edge, with its RIGHT-facing arrowhead. Therefore the only route here is Current Gaussians DOWN then RIGHT into EGD.
+- Keep the existing OUTER LEFT return at x approximately 935: the bottom bus goes LEFT to x=935, UP to y=239, then RIGHT into the LEFT edge of Current Gaussians. Make that arrowhead clearly visible. This is the ONLY density-result return into Current Gaussians; it must not connect to EGD.
+- Keep both the Native-cleanup "Otherwise" branch and DPP output joining the bottom bus, and keep the distinct initial-Gaussians input arrow into Current Gaussians at y=204.
+No other changes. In particular do not alter the parameter-update return above Current Gaussians or the dashed training-supervision path above Render + loss.

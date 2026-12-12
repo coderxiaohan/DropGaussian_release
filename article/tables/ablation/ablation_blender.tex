@@ -1,0 +1,28 @@
+% Generated from ablation_metrics.csv; sources and semantics in README.md and ablation_sources.json.
+% Requires booktabs, multirow, graphicx, amssymb, xcolor, colortbl.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{ablbest}{HTML}{FFC2C2}
+\definecolor{ablsecond}{HTML}{FFDFC0}
+\definecolor{ablthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc|ccc}
+\toprule
+\multirow{2}{*}{Variant} & \multirow{2}{*}{EGD} & \multirow{2}{*}{DPP} & \multicolumn{3}{c}{8-view} \\
+\cmidrule(lr){4-6}
+ &  &  & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+Baseline & --- & --- & \cellcolor{ablsecond}23.43 & \cellcolor{ablbest}0.890 & \cellcolor{ablbest}0.106 \\
+EGD & $\checkmark$ & --- & \cellcolor{ablthird}23.42 & \cellcolor{ablbest}0.890 & \cellcolor{ablbest}0.106 \\
+DPP & --- & $\checkmark$ & \cellcolor{ablthird}23.42 & \cellcolor{ablbest}0.890 & \cellcolor{ablbest}0.106 \\
+EGD + DPP & $\checkmark$ & $\checkmark$ & \cellcolor{ablbest}23.44 & \cellcolor{ablbest}0.890 & \cellcolor{ablbest}0.106 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Module ablation on Blender. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:ablation_blender}
+\end{table*}

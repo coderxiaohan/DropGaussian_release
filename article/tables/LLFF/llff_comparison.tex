@@ -1,0 +1,38 @@
+% Generated from llff_comparison.csv; do not edit metrics here.
+% Requires booktabs, multirow, graphicx, xcolor, colortbl.
+% Add \usepackage{colortbl} and \usepackage{multirow} if not already loaded.
+% Data sources are documented in llff_comparison.provenance.json.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{llffbest}{HTML}{FFC2C2}
+\definecolor{llffsecond}{HTML}{FFDFC0}
+\definecolor{llffthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cl|ccc|ccc|ccc}
+\toprule
+\multicolumn{2}{c}{\multirow{2}{*}{Methods}} & \multicolumn{3}{c}{3-view} & \multicolumn{3}{c}{6-view} & \multicolumn{3}{c}{9-view} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+\multicolumn{2}{c}{} & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+\midrule
+\multirow{5}{*}{\rotatebox{90}{NeRF-based}} & Mip-NeRF & 16.11 & 0.401 & 0.460 & 22.91 & 0.756 & 0.213 & 24.88 & 0.826 & 0.170 \\
+ & DietNeRF & 14.94 & 0.370 & 0.496 & 21.75 & 0.717 & 0.248 & 24.28 & 0.801 & 0.183 \\
+ & RegNeRF & 19.08 & 0.587 & 0.336 & 23.10 & 0.760 & 0.206 & 24.86 & 0.820 & 0.161 \\
+ & FreeNeRF & 19.63 & 0.612 & 0.308 & 23.73 & 0.779 & 0.195 & 25.13 & 0.827 & 0.160 \\
+ & SparseNeRF & 19.86 & 0.624 & 0.328 & - & - & - & - & - & - \\
+\midrule
+\multirow{5}{*}{\rotatebox{90}{3DGS-based}} & 3DGS & 13.23 & 0.407 & 0.466 & 17.86 & 0.615 & 0.307 & 19.71 & 0.701 & 0.238 \\
+ & CoR-GS & 20.20 & \cellcolor{llffsecond}0.710 & \cellcolor{llffsecond}0.202 & 24.24 & 0.828 & \cellcolor{llffthird}0.121 & 25.94 & \cellcolor{llffthird}0.868 & \cellcolor{llffthird}0.092 \\
+ & FastGS & \cellcolor{llffsecond}20.53 & \cellcolor{llffthird}0.709 & \cellcolor{llffthird}0.218 & \cellcolor{llffthird}24.66 & \cellcolor{llffthird}0.834 & 0.132 & \cellcolor{llffsecond}26.11 & \cellcolor{llffsecond}0.873 & 0.096 \\
+ & DropGaussian & \cellcolor{llffthird}20.45 & \cellcolor{llffsecond}0.710 & \cellcolor{llffsecond}0.202 & \cellcolor{llffsecond}24.68 & \cellcolor{llffsecond}0.837 & \cellcolor{llffsecond}0.117 & \cellcolor{llffthird}26.09 & \cellcolor{llffsecond}0.873 & \cellcolor{llffsecond}0.090 \\
+ & Ours & \cellcolor{llffbest}21.35 & \cellcolor{llffbest}0.755 & \cellcolor{llffbest}0.165 & \cellcolor{llffbest}24.95 & \cellcolor{llffbest}0.850 & \cellcolor{llffbest}0.101 & \cellcolor{llffbest}26.21 & \cellcolor{llffbest}0.880 & \cellcolor{llffbest}0.082 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Sparse-view synthesis on LLFF. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:llff_comparison}
+\end{table*}

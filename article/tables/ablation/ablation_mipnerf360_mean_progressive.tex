@@ -1,0 +1,24 @@
+% Generated from ablation_mipnerf360_mean_progressive.csv.
+% Requires booktabs and graphicx; no color packages required.
+% Source and experiment caveats remain in the companion provenance and README.txt.
+\begin{table}[t]
+\centering
+\begingroup
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Configuration & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & $N_{\mathrm{GS}}$ (M) $\downarrow$ \\
+\midrule
+Baseline & 21.81 & 0.667 & 0.296 & 0.875 \\
+GCI & 22.23 & 0.697 & 0.265 & 0.936 \\
+GCI + EGD & \textbf{22.35} & \textbf{0.699} & 0.266 & 0.889 \\
+GCI + EGD + DPP & 22.33 & 0.696 & \textbf{0.264} & \textbf{0.539} \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Ablation on Mip-NeRF360 (mean of 12- and 24-view). Best results are shown in bold.}
+\label{tab:ablation_mipnerf360_mean_progressive}
+\end{table}

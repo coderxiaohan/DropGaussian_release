@@ -1,0 +1,35 @@
+% Generated from ablation_metrics.csv; sources and semantics in README.md and ablation_sources.json.
+% Requires booktabs, multirow, graphicx, amssymb, xcolor, colortbl.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{ablbest}{HTML}{FFC2C2}
+\definecolor{ablsecond}{HTML}{FFDFC0}
+\definecolor{ablthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc|ccc|ccc}
+\toprule
+\multirow{2}{*}{Variant} & \multirow{2}{*}{GCI} & \multirow{2}{*}{EGD} & \multirow{2}{*}{DPP} & \multicolumn{3}{c}{12-view} & \multicolumn{3}{c}{24-view} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ &  &  &  & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+Baseline & --- & --- & --- & 19.62 & 0.574 & 0.365 & 23.99 & 0.760 & 0.227 \\
+\midrule
+GCI & $\checkmark$ & --- & --- & \cellcolor{ablthird}20.15 & \cellcolor{ablsecond}0.610 & \cellcolor{ablbest}0.323 & 24.31 & \cellcolor{ablsecond}0.785 & \cellcolor{ablbest}0.193 \\
+EGD & --- & $\checkmark$ & --- & 19.77 & 0.578 & 0.372 & 24.11 & 0.761 & 0.229 \\
+DPP & --- & --- & $\checkmark$ & 19.34 & 0.566 & 0.368 & 23.93 & 0.756 & 0.230 \\
+\midrule
+GCI + EGD & $\checkmark$ & $\checkmark$ & --- & \cellcolor{ablsecond}20.22 & \cellcolor{ablbest}0.611 & \cellcolor{ablthird}0.328 & \cellcolor{ablbest}24.48 & \cellcolor{ablbest}0.787 & \cellcolor{ablsecond}0.194 \\
+GCI + DPP & $\checkmark$ & --- & $\checkmark$ & 20.12 & \cellcolor{ablthird}0.609 & \cellcolor{ablsecond}0.325 & \cellcolor{ablthird}24.32 & 0.781 & \cellcolor{ablthird}0.196 \\
+EGD + DPP & --- & $\checkmark$ & $\checkmark$ & 19.66 & 0.578 & 0.380 & 24.03 & 0.758 & 0.232 \\
+\midrule
+\textbf{Full method} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \cellcolor{ablbest}20.25 & \cellcolor{ablsecond}0.610 & 0.329 & \cellcolor{ablsecond}24.40 & \cellcolor{ablthird}0.782 & 0.198 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Module ablation on Mip-NeRF360. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:ablation_mipnerf360}
+\end{table*}

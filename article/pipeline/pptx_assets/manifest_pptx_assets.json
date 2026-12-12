@@ -1,0 +1,109 @@
+{
+  "artifact_kind": "pptx_assets_from_observed_replayed_training_event",
+  "source_directory": "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/article/pipeline/fern_llff3/R5_pruning",
+  "scene": "LLFF fern",
+  "n_views": 3,
+  "view": "IMG_4036",
+  "view_role": "training view",
+  "iteration": 8000,
+  "event_state": "Before and after refer to this replay's real iteration-8000 DPP event after EGD and native cleanup, before the iteration-8000 optimizer update. They are not the original run's missing historical states.",
+  "historical_implementation_limit": "Replay uses the current checkout fc2b24431410335e0b1a9168eff117b6b22e48b7 with the recorded configuration and verified identical initialization. The original run recorded a33e9f8276f073257421605481dfa036be473c66 and git_dirty=true; byte-identical historical implementation is not established. Differences cannot be attributed solely to numerical nondeterminism.",
+  "canvas": [
+    504,
+    378
+  ],
+  "annotations": "None embedded: no title, axes, legend, border, or added padding",
+  "projection": "Uses saved native renderer-camera projection arrays and in-camera-frame mask unchanged; no occlusion test or Gaussian footprint rendering",
+  "sampling": "No subsampling; every in-frame point belonging to each requested set is plotted",
+  "display_only": "Opaque 1.4-pixel point glyphs (2.2 pixels for protection sets) improve visibility only. Neither coordinates, membership, opacity, Gaussian scale nor model density are changed. Glyph overlap is not quantitative coverage. Before/after use the same glyph size and same source colors for surviving points.",
+  "heatmap_policy": "Both maps use magma over fixed [0,0.2] mean absolute RGB error; clipping applies only to display. Original float arrays are untouched. No per-image contrast normalization, interpolation, or resampling.",
+  "checks": {
+    "saved_projection_masks_match_event_masks": true,
+    "pruned_equals_candidates_minus_protected": true,
+    "all_survivor_attributes_exactly_preserved": true,
+    "error_matches_saved_render_and_training_image": true
+  },
+  "assets": {
+    "r5_point_before.png": {
+      "description": "All Gaussian centers before DPP",
+      "total_selected_count": 140005,
+      "in_frame_count": 138411,
+      "glyph_diameter_pixels": 1.4,
+      "color": "clipped DC spherical-harmonic RGB; not a rendered pixel color"
+    },
+    "r5_point_after.png": {
+      "description": "Surviving Gaussian centers after DPP",
+      "total_selected_count": 120440,
+      "in_frame_count": 119093,
+      "glyph_diameter_pixels": 1.4,
+      "color": "clipped DC spherical-harmonic RGB; not a rendered pixel color"
+    },
+    "r5_candidates.png": {
+      "description": "DPP candidates before protection filtering",
+      "total_selected_count": 19567,
+      "in_frame_count": 19320,
+      "glyph_diameter_pixels": 1.4,
+      "color": "#f08b21"
+    },
+    "r5_protected.png": {
+      "description": "All same-event protected Gaussian centers",
+      "total_selected_count": 56,
+      "in_frame_count": 49,
+      "glyph_diameter_pixels": 2.2,
+      "color": "#8c3ce4"
+    },
+    "r5_pruned.png": {
+      "description": "Actually deleted Gaussian centers",
+      "total_selected_count": 19565,
+      "in_frame_count": 19318,
+      "glyph_diameter_pixels": 1.4,
+      "color": "#e84645"
+    },
+    "r5_protected_candidates.png": {
+      "description": "Candidate intersection with protection: centers actually spared by protection",
+      "total_selected_count": 2,
+      "in_frame_count": 2,
+      "glyph_diameter_pixels": 2.2,
+      "color": "#8c3ce4"
+    },
+    "r5_error_before_magma.png": {
+      "description": "Mean absolute RGB error before the replayed DPP event",
+      "raw_source": "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/article/pipeline/fern_llff3/R5_pruning/render_before_float.npz",
+      "raw_key": "mean_absolute_rgb_error",
+      "colormap": "magma",
+      "color_interval": [
+        0.0,
+        0.2
+      ],
+      "saturated_pixel_fraction": 0.00011022927689594356,
+      "raw_min": 0.0,
+      "raw_max": 0.3106979429721832,
+      "mean_absolute_error": 0.008025560528039932
+    },
+    "r5_error_after_magma.png": {
+      "description": "Mean absolute RGB error after the replayed DPP event",
+      "raw_source": "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/article/pipeline/fern_llff3/R5_pruning/render_after_float.npz",
+      "raw_key": "mean_absolute_rgb_error",
+      "colormap": "magma",
+      "color_interval": [
+        0.0,
+        0.2
+      ],
+      "saturated_pixel_fraction": 0.0018581506676744772,
+      "raw_min": 0.0,
+      "raw_max": 0.7234887480735779,
+      "mean_absolute_error": 0.012229051440954208
+    }
+  },
+  "source_sha256": {
+    "camera.json": "091d081bc87d29525feba4c0a84bf48f102e3b371bb2fca7fd83f1e2453ab744",
+    "camera_projection_arrays.npz": "024d89449aa81a9c8aacffc96d5c89244d2fa447d4aed25cf381f47b393c6412",
+    "event_masks_scores.npz": "2978e827e13aaf8823269c5e1c61bab477aed2f0ddc3dc35a109a2a32666968f",
+    "gaussians_before.npz": "640de9c42045fe709626db7a7958715b4ebc07e5cf0c0d07d622bf8754e4aeef",
+    "gaussians_after.npz": "96b718907a3d3868c4e040bdecb17ec737b171abad3f8e068f41b8cd989fddb1",
+    "render_before_float.npz": "cc5b32884d60483e1b7bd75af5195eb6da304f5731ed1be504c22ae0adb21813",
+    "render_after_float.npz": "37fb57824eb962a23785a841fdb0a32c82f9d923c1613fa54ea844b1463b966b",
+    "manifest.json": "bef4e0d64e484ba8a4c92c9be1864a7add8241f230e8c78870bffc938f84dbae"
+  },
+  "command": "python article/pipeline/tools/export_fern_pptx_assets.py"
+}

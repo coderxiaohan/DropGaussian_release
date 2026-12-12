@@ -1,0 +1,99 @@
+{
+  "source": "Current user-edited blender_comparison.csv. The user states that its NeRF values are real reproduction results obtained on another server; Gaussian values are from the user's earlier experimental screenshot.",
+  "nerf_policy": "Use the current user-provided values without numeric changes. These are attributed to user-reported reproductions, not to the DropGaussian paper.",
+  "gaussian_policy": "All five Gaussian rows use the user's supplied measurements; the paper's Gaussian rows and original Ours are not retained.",
+  "csv_sha256": "4f46429db3b3dcd511c33ae4fd8735b407ee30f2ab50792e652bd863e23e3188",
+  "row_sources": {
+    "Mip-NeRF": "User-reported reproduction on another server",
+    "DietNeRF": "User-reported reproduction on another server",
+    "RegNeRF": "User-reported reproduction on another server",
+    "FreeNeRF": "User-reported reproduction on another server",
+    "SparseNeRF": "User-reported reproduction on another server",
+    "3DGS": "User experiment screenshot",
+    "CoR-GS": "User experiment screenshot",
+    "FastGS": "User experiment screenshot",
+    "DropGaussian": "User experiment screenshot",
+    "Ours": "User experiment screenshot"
+  },
+  "remote_logs_independently_verified": false,
+  "ranking_policy": "Top three distinct values across all displayed methods. Decimal comparisons; PSNR/SSIM descending, LPIPS ascending; ties same color.",
+  "reference_numbers": "Omitted because numbering in the source paper is not the current manuscript's numbering.",
+  "protocol_note": "Remote experiment logs and configurations were not provided here. This typesetting task verifies transcription and ranking, not experiment execution or matching train/test splits, preprocessing, image resolution and LPIPS settings across methods.",
+  "highlight_colors": {
+    "1": "#FFC2C2",
+    "2": "#FFDFC0",
+    "3": "#FFFFB8"
+  },
+  "top_three": {
+    "psnr": [
+      {
+        "rank": 1,
+        "value": "24.03",
+        "methods": [
+          "DropGaussian"
+        ]
+      },
+      {
+        "rank": 2,
+        "value": "23.91",
+        "methods": [
+          "Ours"
+        ]
+      },
+      {
+        "rank": 3,
+        "value": "23.67",
+        "methods": [
+          "FastGS"
+        ]
+      }
+    ],
+    "ssim": [
+      {
+        "rank": 1,
+        "value": "0.899",
+        "methods": [
+          "Ours"
+        ]
+      },
+      {
+        "rank": 2,
+        "value": "0.892",
+        "methods": [
+          "DropGaussian"
+        ]
+      },
+      {
+        "rank": 3,
+        "value": "0.890",
+        "methods": [
+          "CoR-GS"
+        ]
+      }
+    ],
+    "lpips": [
+      {
+        "rank": 1,
+        "value": "0.090",
+        "methods": [
+          "DropGaussian"
+        ]
+      },
+      {
+        "rank": 2,
+        "value": "0.091",
+        "methods": [
+          "Ours"
+        ]
+      },
+      {
+        "rank": 3,
+        "value": "0.092",
+        "methods": [
+          "FastGS"
+        ]
+      }
+    ]
+  },
+  "reproduce": "python article/tables/blender/build_blender_comparison.py"
+}

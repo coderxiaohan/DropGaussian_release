@@ -1,0 +1,190 @@
+{
+  "output": "article/midterm/15页精简版/吴晓涵_硕士学位论文中期答辩_15页版.pptx",
+  "slides": 15,
+  "appendix": false,
+  "full_pipeline_page": 3,
+  "full_pipeline_native_objects": 301,
+  "pdf_table_pages": {
+    "8": "llff",
+    "9": "mipnerf",
+    "10": "blender",
+    "13": "ablation"
+  },
+  "footer_text": false,
+  "footer_rule": false,
+  "header_rule": false,
+  "academic_revision_pages": [
+    2,
+    4,
+    5,
+    6,
+    14
+  ],
+  "sources": [
+    {
+      "path": "article/midterm/吴晓涵_硕士学位论文中期答辩.pptx",
+      "sha256": "8edbf481c15cfa5fb96b61e9a042d53d7588aae97f0342d3f1ff322bb6b3d5c2"
+    },
+    {
+      "path": "article/pipeline_figures/geometry_complement_egd_dpp_pipeline_v3_fern_editable.pptx",
+      "sha256": "100da5722245540d8c3e960b320ff3c4e0208091b0abe07bcff931a75b8622b1"
+    },
+    {
+      "path": "article/figure/3DGS对比实验结果.pptx",
+      "sha256": "d11ec880a5bb015ed521e529512451449538d927a79693a5eed07ceeb10c1948"
+    },
+    {
+      "path": "article/pipeline/开题.pptx",
+      "sha256": "5b999c3dfc0260e930ae58aaa3325b0059088132125811b4921af5c53d6ce9f9"
+    },
+    {
+      "path": "article/pipeline/内容排版参考.pptx",
+      "sha256": "2983a3353efa60b33dab9af697cd12da7ae0bbb1c47b9200798be84405b93f1e"
+    },
+    {
+      "path": "article/tables/LLFF/llff_comparison.pdf",
+      "sha256": "78d84820e0ca795d8f75a988435f69d4f104061736f04ea8d9bafde006332fe7"
+    },
+    {
+      "path": "article/tables/mipnerf/mipnerf_comparison.pdf",
+      "sha256": "99062f8ea9356ba39aad64760cd8bc18f4c4a9fc7ad1f47357f32d443b409783"
+    },
+    {
+      "path": "article/tables/blender/blender_comparison.pdf",
+      "sha256": "7259a0de1834ec0378fdeae6089bb15e02d492e7c0d1c8f36200fcf3afa60b83"
+    },
+    {
+      "path": "article/tables/ablation/ablation_mipnerf360_mean_progressive.pdf",
+      "sha256": "c8bc0408d25fa36649fb40cdbb48b49fbf65459f00cade1929c1e9a588527f48"
+    },
+    {
+      "path": "article/tables/LLFF/llff_comparison.csv",
+      "sha256": "f2fd6b610a083e17437a1efbfb895cd8ff430d9f06151106a9f6e686aece75ea"
+    },
+    {
+      "path": "article/tables/mipnerf/mipnerf_comparison.csv",
+      "sha256": "510b6a61cc6b3a3d070149f87f5c6e3da6d9f1343c4f84de44ab83984f8ca2d4"
+    },
+    {
+      "path": "article/tables/blender/blender_comparison.csv",
+      "sha256": "4f46429db3b3dcd511c33ae4fd8735b407ee30f2ab50792e652bd863e23e3188"
+    },
+    {
+      "path": "article/tables/ablation/ablation_mipnerf360_mean_progressive.csv",
+      "sha256": "ec5da8d1261e19bc86d16b921ac94f6e664c8dd1bdf5ec25a7de72fba7476466"
+    },
+    {
+      "path": "article/method_innovations_zh.md",
+      "sha256": "a53bc6eb6e1098847464a135718a3c8253f4ef8a019003dfc7cb8bfcf99441ed"
+    }
+  ],
+  "slide_outline": [
+    {
+      "page": 1,
+      "title": "封面",
+      "notes": "各位老师好，我的题目是稀疏视角条件下的3D高斯泼溅重建方法研究。本次用15页汇报研究内容、研究进展与阶段性结果，以及存在问题和后续计划。"
+    },
+    {
+      "page": 2,
+      "title": "研究任务：从稀疏观测恢复三维场景",
+      "notes": "稀疏视角三维重建旨在从有限图像及相机位姿中联合估计场景几何与外观，并实现未观测视角的图像合成。该任务属于观测约束不足的逆问题，易产生几何歧义与视角过拟合。三维高斯泼溅采用显式基元与可微光栅化，其稀疏重建质量受到初始几何覆盖和高斯密度分布的共同影响。本研究融合多视图几何先验与跨视角误差证据，探索初始化增强和密度优化的协同机制，兼顾新视角泛化质量与表示规模。\n任务输入为稀疏训练图像和相机位姿，输出为可在未见视角渲染的三维高斯场景。研究从三个环节展开：GCI改进初始点集，EGD约束细化对象，DPP协调晚期删点与同轮增密。这里不声称已达到稠密输入性能上限，也不把点数减少直接等同于运行加速。"
+    },
+    {
+      "page": 3,
+      "title": "整体方法：几何互补初始化与多视角密度控制",
+      "notes": "本页完整迁入原流程图的全部对象，只添加学院标识与标题，没有拆分流程图。图中包括几何互补初始化、EGD增密和DPP剪枝。MVSAnywhere是冻结预训练先验，先保留基础重建点，再按深度支持与投影覆盖选择补充点。训练中EGD周期执行，DPP仅在预定晚期事件执行；保护仅作用于同轮实际增密并经原生清理后存活的谱系。后面三页分别解释三个设计点。"
+    },
+    {
+      "page": 4,
+      "title": "一、GCI：深度支持与覆盖感知的几何互补初始化",
+      "notes": "动机是稀疏基础点云覆盖不足，但不能因此把原有结构整体换成MVS预测。第一步保留基础点，使用冻结的MVSAnywhere输出深度与候选点，网络不参与联合训练。第二步，候选点至少得到两个不同训练视角的深度支持；根据其投影到最近受深度支持的基础点投影的距离，评估覆盖补充需求。这是覆盖距离代理，不是局部点数，也不是频率检测。第三步，联合深度支持和覆盖新颖性加权无放回采样，再并入基础点。唯一集合公式只总结融合关系：P_init是初始化点集，P_base是保留的基础点，P_add是筛选出的MVS补充点。当前主配置total_budget=0保留全部基础点，新增点受补充预算控制；若使用其他总预算，应把P_base解释为预算下保留下来的基础点。保留是初始化时保留，不是训练时冻结；加权采样不保证新增点完全无重叠，也不证明预测几何一定正确。"
+    },
+    {
+      "page": 5,
+      "title": "二、EGD：归一化贡献驱动的多视角误差引导增密",
+      "notes": "EGD不是替代原有梯度，也不能说基线只用单视角：基线有跨迭代累计梯度。新增的是跨视角贡献集中程度的选择依据。先在关闭Dropout的诊断渲染中比较当前渲染和训练RGB，逐图以0.75分位数取高误差区域。第一式中i是高斯索引，v是视角索引；C_high是该高斯在高误差区域的合成贡献总和，C_all是它在整个视角的合成贡献总和。贡献是透明度乘前方透射率的合成权重，不是普通像素计数，也不表示证明高斯对误差有因果作用。q是二者比值。第二式中rho是高误差像素面积占整张图的比例；epsilon仅为数值容差。只有高斯在视锥内且总贡献为正时才参与判定。若高误差区占25%，某高斯70%的贡献集中在那里，则其贡献集中程度高于面积基准，获得该视角支持；这是教学示意，不是实验统计。至少两个不同视角支持，并满足原有累计平均梯度阈值后，再按原有尺寸规则执行：小高斯克隆且保留父点，大高斯分裂且替换父点。因此改变的是谁值得增密，而不是重写克隆/分裂机制。诊断关闭Dropout，正常训练策略不变；支持不保证测试质量必然提高。"
+    },
+    {
+      "page": 6,
+      "title": "三、DPP：基于同轮增密保护的晚期剪枝",
+      "notes": "DPP的动机是避免额外剪枝直接撤销同轮细化，而不是断言所有候选都无用。实际时序：EGD增密，原生清理并对齐存活保护掩码，对当前高斯重新评分，形成候选，排除保护集合，再剪枝。DPP只在预定晚期事件触发，默认8000步，不是每次EGD后都执行。候选评分统计高误差像素参与数，按视角损失加权并跨视角累积、归一化；高评分或低不透明度任一满足即可成为候选。这里的像素计数不同于EGD的归一化合成贡献，不能说DPP直接使用q作为剪枝分数。集合式R=B减P只是保护过滤规则：B为当前剪枝候选，P为本轮实际增密且经原生清理后仍存活的保护谱系，R为过滤后的删除候选。实现还有防止删除全部高斯的安全检查，因此不把集合式当作无条件实际删除保证。克隆保护父点和新增子点；分裂的父点已被替换，只保护子点。仅得到EGD支持却没有实际增密的高斯不保护。这项保护只在当前事件有效，不豁免原生清理、不提供长期保留、也不是试删损失验证。评价应结合重建质量与最终高斯规模，并用保护开关对照检验事件级协调的独立贡献。"
+    },
+    {
+      "page": 7,
+      "title": "研究进展与实验设置",
+      "notes": "已完成三个设计点以及训练、渲染、评估和结果汇总流程。本次正式汇报对比覆盖LLFF、Mip-NeRF360、Blender；消融只展示Mip-NeRF360的12/24视图均值。主对比与用户另一服务器重跑的消融属于不同批次，不跨表计算提升。Blender的8视图与10000随机点是当前主脚本默认配置，对应历史/远程运行仍需按日志归档核对。"
+    },
+    {
+      "page": 8,
+      "title": "定量对比：LLFF",
+      "notes": "表格为现有LLFF对比PDF的高清渲染图，完整保留NeRF与3DGS类方法。NeRF行来自用户提供的DropGaussian论文表格，3DGS行来自用户实验，不称为所有方法均重新运行。相对DropGaussian，3/6/9视图PSNR提高0.90/0.27/0.12dB，SSIM与LPIPS也改善。下方数值卡片均相对DropGaussian，不是统计显著性结论。"
+    },
+    {
+      "page": 9,
+      "title": "定量对比：Mip-NeRF360",
+      "notes": "直接使用当前Mip-NeRF360对比PDF图。完整方法在12/24视图下的PSNR为20.25/24.40dB，较DropGaussian提高0.76/0.47dB，SSIM与LPIPS也改善。两种视角等权平均提升0.615dB，约0.62dB。此处的主对比批次与后面的最新消融批次不相同，不混算基线和模块增益。"
+    },
+    {
+      "page": 10,
+      "title": "定量对比：Blender",
+      "notes": "本页完整包含当前Blender对比PDF中的NeRF与3DGS方法。NeRF数值采用用户声明的另一服务器复现实验指标，不当作文献原值；远程原始日志尚未独立核验。当前主脚本的Blender不启用GCI/MVS，使用原始随机初始化。SSIM提高0.007，PSNR下降0.12dB，LPIPS增加0.001，体现指标权衡，不声称所有指标均优于基线。"
+    },
+    {
+      "page": 11,
+      "title": "定性结果：LLFF",
+      "notes": "直接使用原定性结果PPT中的LLFF渲染图及对应ROI标记，列顺序为3DGS、FastGS、DropGaussian、Ours、GT。图像未重新生成或美化。沿同一行比较纹理、边缘与伪影；源PPT没有逐图视角数和测试帧编号，不自行补造，论文定稿前应补齐对应记录。"
+    },
+    {
+      "page": 12,
+      "title": "定性结果：Mip-NeRF360",
+      "notes": "直接使用原定性结果PPT中的Mip-NeRF360渲染图及对应ROI标记，列顺序为3DGS、FastGS、DropGaussian、Ours、GT。图像未重新生成或美化。沿同一行比较纹理、边缘与伪影；源PPT没有逐图视角数和测试帧编号，不自行补造，论文定稿前应补齐对应记录。"
+    },
+    {
+      "page": 13,
+      "title": "消融实验：Mip-NeRF360",
+      "notes": "该表直接来自最新消融均值PDF，与用户更新的CSV一致。相对本表基线，GCI提高0.42dB；再加EGD提高0.12dB。加入DPP后最终高斯数由0.889M降至0.539M，约减少39.4%；PSNR变化负0.02dB，SSIM变化负0.003，LPIPS改善0.002。主对比和消融批次不同，因此不跨表算提升。该递进表支持条件贡献及质量规模权衡，保护开关的独立贡献仍需单独对照；点数减少不等同于已证明FPS提升。"
+    },
+    {
+      "page": 14,
+      "title": "存在的问题与后续研究计划",
+      "notes": "后续安排精简为三项。第一，利用等点数初始化与固定剪枝候选规则的保护开关实验区分机制贡献。第二，补充分场景分析和统一硬件下的收敛、耗时与FPS测量，不以点数减少替代加速证据。第三，统一实验记录和定性案例，完成论文撰写与修改。优先完善论证，不在本页罗列过多技术分支。"
+    },
+    {
+      "page": 15,
+      "title": "致谢",
+      "notes": "以上是目前的研究进展，后续将重点补全机制对照和效率评测，完成论文相关章节的修改。感谢各位老师，恳请批评指正。"
+    }
+  ],
+  "method_explanation_style": "reference_horizontal_flow_with_key_equations",
+  "latest_revision_pages": [
+    4,
+    5,
+    6
+  ],
+  "unchanged_slide_xml": {
+    "1": "f9917de8e4a85bdf91297a7b1e40634a9853b545bd8a7a56e080c89aa02d106f",
+    "2": "f276c451f26e2fa4f0a99cd00ce51987e86360ee060f13f1f3dc3d76a0b80417",
+    "3": "34dc8273cce34d65613029a4d239a13dae7de21bcc69e82856cacbfa631edb8c",
+    "7": "0301fcce23da0e12fbbcf20d8ebd252083335acbe51d82f0374be57eae99c14d",
+    "8": "f10d4ba047e273c0b4f9c721ccf412edbb5a3d83a058f74132cedc87e5720646",
+    "9": "2bb168295fb6670acc2c53e2dc92a967f4ed45f2ff654bfb2bc50ee994466a46",
+    "10": "3936851b4bbaded2323cf00f9c623a419d8706220d19411eb25996a46e739e08",
+    "11": "12af184d3f1460d3fdbef901e7e4755e5174acbbe0fc4b2d4eef630c8df91187",
+    "12": "9a7bdc0253c77990b9d91dfd2578e394d31ff3ec63cd9b483d7b8adb89719488",
+    "13": "ad7d8d91f99d0a969a0bfab8ce75450fa6cc8c09f78f7e2b3a4ac521b56ff5d9",
+    "14": "c43d7d8a059a81f7da720eee8cd960aa949d32a1308ff5b26bbfeba1ca4475ce",
+    "15": "aab1b2212c6881b3696d85eed9686ce0ced60689ba1fd4943506a65f39041b3a"
+  },
+  "method_equations": {
+    "4": [
+      "gci_union"
+    ],
+    "5": [
+      "egd_ratio_simple",
+      "egd_vote_simple"
+    ],
+    "6": [
+      "dpp_difference"
+    ]
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "algorithm_changes": [],
+  "interpretation_limits": {
+    "historical_implementation": "Replay uses the current checkout fc2b24431410335e0b1a9168eff117b6b22e48b7 with the recorded configuration and verified identical initialization. The original run recorded a33e9f8276f073257421605481dfa036be473c66 and git_dirty=true; byte-identical historical implementation is not established. Differences cannot be attributed solely to numerical nondeterminism.",
+    "event_timing": "observed_event.elapsed_seconds includes observer snapshots, extra renders, array serialization and plotting. It is not a DPP efficiency measurement and must not be compared with the source run's event timing. elapsed_wall_seconds also includes initialization, backend setup and exports.",
+    "event_state": "Before and after refer to this replay's real iteration-8000 DPP event after EGD and native cleanup, before the iteration-8000 optimizer update. They are not the original run's missing historical states.",
+    "state_files": "state_before.pt and state_after.pt preserve Gaussian and optimizer state plus RNG snapshots; they do not capture every training-loop variable and are not advertised as full resume checkpoints."
+  },
+  "artifact_kind": "observed_replayed_training_event",
+  "artifact_sha256": {
+    "camera.json": "091d081bc87d29525feba4c0a84bf48f102e3b371bb2fca7fd83f1e2453ab744",
+    "camera_projection_arrays.npz": "024d89449aa81a9c8aacffc96d5c89244d2fa447d4aed25cf381f47b393c6412",
+    "candidate_projection.pdf": "49966f1f1fe93ec51ed220fee38badcc952ed8dcb6cb197dc8a5b8d1e1949b2f",
+    "candidate_projection.png": "f2d1864ee731953544f185804d6e0d1380a6684066afdc239f1ad1e3e87211a4",
+    "error_after_fixed_0_0.2.png": "43efc101a8f2f9f59cb48a7cbc7bd87dc1e3abfaf736e51ddd3905d984159765",
+    "error_before_fixed_0_0.2.png": "10ccd1bc5844b77800291b59c6e9bab9bb5ec7af0312406d8a53cb9b723dcee6",
+    "event_masks_scores.npz": "2978e827e13aaf8823269c5e1c61bab477aed2f0ddc3dc35a109a2a32666968f",
+    "gaussians_after.npz": "96b718907a3d3868c4e040bdecb17ec737b171abad3f8e068f41b8cd989fddb1",
+    "gaussians_after.ply": "56a4e635f459672484896198b6b108edc787e2e4b5663272a2695d0737f38805",
+    "gaussians_before.npz": "640de9c42045fe709626db7a7958715b4ebc07e5cf0c0d07d622bf8754e4aeef",
+    "gaussians_before.ply": "c4825e61448107f93c321afff3184efa66932c6d46d73f6dcb471f1c16c14c91",
+    "ground_truth.png": "c1e845c699ae5908ca4df6c3eda61a48cfa146c095615c8319a734b62a4f4553",
+    "observed_event.json": "48548cd66e7086180dfdc40b76c03667abedbfcc77d65a14708c32ef5719be21",
+    "point_projection_after.pdf": "fed09aa8e8df77d4f8da16c8949f6a3c754cd93fa169de1afe2bd7e45f943a89",
+    "point_projection_after.png": "afd403147b01a93c65f625721b25af9a3cfe17cfb7fa5ac06fa9a524550fae3b",
+    "point_projection_before.pdf": "00f4c30898ee5eafd79c79fe938dfd5826806bbabd92b221270c70b0e9fdc7eb",
+    "point_projection_before.png": "ce43367fa8aa4fc90e77457cbdf76ebd160a1355447c49b83fb505f506696d62",
+    "protected_candidate_projection.pdf": "0d7f0b6df613b7ad2a6b8b9d90944abfbb74a4993fe2e4ca2d4788911ae45f04",
+    "protected_candidate_projection.png": "81121270c31ea0a998060fe5cb5620ec9b12c96cec5177260620d2a0005dd054",
+    "protected_projection.pdf": "e0a02582fa96941de26e95798bb34a9dc030d49eea43fb483b994baf85a3d0d1",
+    "protected_projection.png": "23d312132410a3290abad979304c90ec9f9ad9f0a3f8b8293a103febab335bfd",
+    "pruned_projection.pdf": "857f4ec90ac64fe6bcf7166af5e07d45dbba4903aa14d1faca541c6c70251194",
+    "pruned_projection.png": "156f5d5161f7a91e8089c6f1397652e300430dcf7aa1be625e6324eb9460c91c",
+    "pruning_triptych.pdf": "01e5be0a7991ce7fd7539ece0cfdecb9baf1d3464a0e4132cf1193f6b4a4dfa2",
+    "pruning_triptych.png": "84b39e827995d1bf6223bb95e27bbb312eb630d3608635c4ba236d7af500f555",
+    "render_after.png": "dd92a28b622f26b9d07a4668ceb6792033dfce8de5a02ef57c4491a8882d97fe",
+    "render_after_float.npz": "37fb57824eb962a23785a841fdb0a32c82f9d923c1613fa54ea844b1463b966b",
+    "render_before.png": "f45e29ec522823c528a0e979558a118301ce6305e69327640d0c030bc95432c7",
+    "render_before_float.npz": "cc5b32884d60483e1b7bd75af5195eb6da304f5731ed1be504c22ae0adb21813",
+    "state_after.pt": "f89fa023f99d78d032f50ddd5fac04cbf44777033e694e1fe684d279353621c6",
+    "state_before.pt": "5c6f96b22427074b302f7516be7c71c0a6b4a623ca21749de0e8265bdb89d707"
+  },
+  "camera_name": "IMG_4036",
+  "captured_iteration": 8000,
+  "checks": {
+    "candidate_counts_match_original_evaluator": true,
+    "original_training_event_log_written": true,
+    "protected_gaussians_not_deleted": true,
+    "survivor_attributes_exactly_unchanged_by_deletion": true
+  },
+  "code_sha256": {
+    "article/pipeline/tools/replay_fern_pruning.py": "bc71b8f895ad3268fc265e4434d2116dfd17bb6bbb3609730c89eeaa76ac9970",
+    "gaussian_renderer/__init__.py": "7cebc71c6dfc78cb2643fe21daf624626417e7c98e3a04d6b6378e5b26d28add",
+    "gaussian_renderer/fastgs_pruning.py": "0c127393f9d68c1fa61b4cc959ffc52251968500d964ae4326c73a9bccaa3bc9",
+    "scene/gaussian_model.py": "dfca09314537d4fdb244f84fde2bde22e89646a16c39c4b3916d49350107cc3f",
+    "train.py": "63d493b1ff572d9f1f8660aecb8764fed3b2799a0045f9527f375a2b227012fe",
+    "utils/fastgs_pruning.py": "a8ed8db025fc70eba677004aa72e70c838f1ce862001f414a08a1363e0be6399",
+    "utils/mvs_complement.py": "b7bd9ffd05b66d862e65be2ad1056d16b3ef3c18ecf668103397691c04ffe5f6",
+    "utils/view_consistent_density.py": "957f233bd9ff60eb69155c37941eecbf220a1902b0dd10b217b8b5f4c5b61d2d"
+  },
+  "compiler_environment": {
+    "CC": "/home/wuxiaohan/miniforge3/envs/DropGaussian/bin/x86_64-conda-linux-gnu-gcc",
+    "CUDAHOSTCXX": "/home/wuxiaohan/miniforge3/envs/DropGaussian/bin/x86_64-conda-linux-gnu-g++",
+    "CXX": "/home/wuxiaohan/miniforge3/envs/DropGaussian/bin/x86_64-conda-linux-gnu-g++"
+  },
+  "cpu_threads": 4,
+  "cuda_home": "/home/wuxiaohan/miniforge3/envs/DropGaussian",
+  "elapsed_wall_seconds": 201.7286458015442,
+  "error_visualization": "absolute RGB error mean, fixed grayscale interval [0, 0.2], clipped only for PNG; NPZ retains full float values",
+  "event_input_phase": "after actual EGD clone/split and native cleanup at iteration 8000",
+  "exporter_command": [
+    "article/pipeline/tools/replay_fern_pruning.py"
+  ],
+  "gpu_physical_index": 2,
+  "initialization_match": {
+    "base_point_count": 16828,
+    "base_sha256": "2981705d7d0319f6b265137a081f886abbc63be077d671f2093f6ae27c71d390",
+    "mvs_point_count": 100000,
+    "point_count": 116828,
+    "same_float32_xyz_rgb_sha256": true,
+    "selected_sha256": "2c69af91721eb862c2834decfb804f2b83e57225d7d60facbfe854f47a65ffef",
+    "train_camera_names": [
+      "IMG_4027",
+      "IMG_4036",
+      "IMG_4045"
+    ]
+  },
+  "initialization_source": {
+    "backend": "MVSAnywhere",
+    "base_camera_provenance_verified": false,
+    "base_initialization_sha256": "2981705d7d0319f6b265137a081f886abbc63be077d671f2093f6ae27c71d390",
+    "base_point_count": 16828,
+    "cache_generation_id": null,
+    "camera_provenance_verified": true,
+    "candidate_load_max_points": 500000,
+    "candidate_selected_sha256": "c7bf75d3bdc0752b35b31aa5b23b346786f0d6596dab58f2a4c07a328a36b84d",
+    "candidate_selection": "seed0_uniform_without_replacement",
+    "complement_initialization": {
+      "base_camera_provenance_verified": false,
+      "base_first_output_order": true,
+      "base_is_geometry": true,
+      "base_path": "/home/wuxiaohan/wxh/data/nerf_llff_data/fern/3_views/dense/fused.ply",
+      "base_point_cloud_source": "colmap_dense",
+      "base_provenance": "inherited_baseline_asset_not_train_view_verified",
+      "base_quota": 16828,
+      "base_reconstruction_camera_provenance": "not_verified_by_complement_helper",
+      "base_source_count": 16828,
+      "budget_shortfall": 0,
+      "calibration": {
+        "camera_count": 3,
+        "cameras": [
+          {
+            "actual_image_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                2016.0
+              ],
+              [
+                0.0,
+                3260.5263328805895,
+                1512.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "calibration_image_size": [
+              4032,
+              3024
+            ],
+            "changed": true,
+            "distortion_policy": "pinhole_approximation_no_undistortion",
+            "geometry_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                2016.0
+              ],
+              [
+                0.0,
+                3260.5263328805895,
+                1512.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "ignored_radial_coefficient": 0.019750463822896944,
+            "image_name": "IMG_4027",
+            "intrinsic_camera_id": 1,
+            "model": "SIMPLE_RADIAL",
+            "original_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                1512.0
+              ],
+              [
+                0.0,
+                2016.0,
+                0.019750463822896944
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "original_calibration_image_size": [
+              4032,
+              3024
+            ]
+          },
+          {
+            "actual_image_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                2016.0
+              ],
+              [
+                0.0,
+                3260.5263328805895,
+                1512.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "calibration_image_size": [
+              4032,
+              3024
+            ],
+            "changed": true,
+            "distortion_policy": "pinhole_approximation_no_undistortion",
+            "geometry_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                2016.0
+              ],
+              [
+                0.0,
+                3260.5263328805895,
+                1512.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "ignored_radial_coefficient": 0.019750463822896944,
+            "image_name": "IMG_4036",
+            "intrinsic_camera_id": 1,
+            "model": "SIMPLE_RADIAL",
+            "original_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                1512.0
+              ],
+              [
+                0.0,
+                2016.0,
+                0.019750463822896944
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "original_calibration_image_size": [
+              4032,
+              3024
+            ]
+          },
+          {
+            "actual_image_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                2016.0
+              ],
+              [
+                0.0,
+                3260.5263328805895,
+                1512.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "calibration_image_size": [
+              4032,
+              3024
+            ],
+            "changed": true,
+            "distortion_policy": "pinhole_approximation_no_undistortion",
+            "geometry_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                2016.0
+              ],
+              [
+                0.0,
+                3260.5263328805895,
+                1512.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "ignored_radial_coefficient": 0.019750463822896944,
+            "image_name": "IMG_4045",
+            "intrinsic_camera_id": 1,
+            "model": "SIMPLE_RADIAL",
+            "original_K": [
+              [
+                3260.5263328805895,
+                0.0,
+                1512.0
+              ],
+              [
+                0.0,
+                2016.0,
+                0.019750463822896944
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "original_calibration_image_size": [
+              4032,
+              3024
+            ]
+          }
+        ],
+        "changed_camera_count": 3,
+        "source": "colmap_camera_model_parameters",
+        "training_camera_objects_modified": false
+      },
+      "candidate_pool_policy": "two_view_depth_support_and_positive_coverage_novelty",
+      "candidate_sha256": "c7bf75d3bdc0752b35b31aa5b23b346786f0d6596dab58f2a4c07a328a36b84d",
+      "complete_base_preserved": true,
+      "coverage_pixels": 2.0,
+      "depth_cache_calibration_provenance": "image_names_checked_but_legacy_cache_has_no_pose_or_intrinsic_hash",
+      "depth_cache_checked": true,
+      "depth_cache_path": "/home/wuxiaohan/wxh/data/nerf_llff_data/fern/MVSAnywhere_3_views_H_1440_W_1920_img_dist_thresh_3.0_depth_thresh_0.08_vthresh_2_init/mvs_depths_masks.npz",
+      "depth_relative_scale": 0.02,
+      "depth_shape": [
+        3,
+        1440,
+        1920
+      ],
+      "depth_weight": "compact_biweight_of_relative_camera_z_residual",
+      "effective_mode": "coverage",
+      "eligible_mvs_count": 470138,
+      "fallback": null,
+      "gaussian_attributes_modified": false,
+      "geometry_filter_shortfall": 0,
+      "method": "training_view_coverage_complement",
+      "minimum_supported_training_views": 2,
+      "mode": "coverage",
+      "mvs_budget": 100000,
+      "mvs_camera_provenance_verified": true,
+      "mvs_candidate_count": 500000,
+      "mvs_index_space": "input_mvs_candidate_pool",
+      "mvs_quota": 100000,
+      "new_observations": "supplied_training_cameras_and_matching_depth_cache_only",
+      "output_point_count": 116828,
+      "output_sha256": "2c69af91721eb862c2834decfb804f2b83e57225d7d60facbfe854f47a65ffef",
+      "point_coordinates_or_colors_modified": false,
+      "random_generator": "local_numpy_default_rng_seed0",
+      "score_normalization": "mean_over_supported_views",
+      "selected_base_count": 16828,
+      "selected_mvs_count": 100000,
+      "selection": "coverage_weighted_without_replacement",
+      "selection_camera_names": [
+        "IMG_4027",
+        "IMG_4036",
+        "IMG_4045"
+      ],
+      "total_budget": 0,
+      "training_image_names": [
+        "IMG_4027",
+        "IMG_4036",
+        "IMG_4045"
+      ],
+      "valid_depth_pixel_count": 5920332,
+      "views": [
+        {
+          "image_name": "IMG_4027",
+          "supported_base_projection_count": 8369,
+          "supported_mvs_projection_count": 349540
+        },
+        {
+          "image_name": "IMG_4036",
+          "supported_base_projection_count": 10412,
+          "supported_mvs_projection_count": 460784
+        },
+        {
+          "image_name": "IMG_4045",
+          "supported_base_projection_count": 10028,
+          "supported_mvs_projection_count": 440587
+        }
+      ]
+    },
+    "configured_max_points": 100000,
+    "fused_point_count": 116828,
+    "fusion_policy": "baseline_geometry_mvs_complement",
+    "max_points": 500000,
+    "mode": "mvs_anywhere",
+    "mvs_point_count": 100000,
+    "path": "/home/wuxiaohan/wxh/data/nerf_llff_data/fern/MVSAnywhere_3_views_H_1440_W_1920_img_dist_thresh_3.0_depth_thresh_0.08_vthresh_2_init/mvs_input.ply",
+    "requested_strategy": "replace",
+    "resolved_strategy": "replace",
+    "selected_base_point_count": 16828,
+    "selected_point_count": 116828,
+    "selected_sha256": "2c69af91721eb862c2834decfb804f2b83e57225d7d60facbfe854f47a65ffef",
+    "selection": "base_plus_coverage_mvs",
+    "source_point_count": 5920332
+  },
+  "observation_hooks": [
+    "Scene initialization verification",
+    "training iteration observation",
+    "actual evaluator return tensors",
+    "pre/post original apply_fastgs_pruning",
+    "stop after original pruning log"
+  ],
+  "observed_event": {
+    "blocked_by_egd": 2,
+    "blocked_opacity_candidates": 2,
+    "blocked_score_candidates": 0,
+    "candidate_overlap": 0,
+    "candidates_before_protection": 19567,
+    "constant_score": false,
+    "densification_gate": true,
+    "diagnostic_views": "all_distinct_training_views",
+    "dropout_during_diagnostics": false,
+    "egd_protected_count": 56,
+    "egd_protection_enabled": true,
+    "elapsed_seconds": 17.571820082026534,
+    "evaluated_views": 3,
+    "event": "fastgs_pruning",
+    "input_count": 140005,
+    "iteration": 8000,
+    "native_opacity_overlap": 0,
+    "opacity_candidates": 19566,
+    "output_count": 120440,
+    "protection_evidence": "actual_egd_adc",
+    "prune_all_guard": false,
+    "pruned": 19565,
+    "raw_score_max": 73.60556030273438,
+    "raw_score_min": 0.0,
+    "requested": 19565,
+    "requested_after_protection": 19565,
+    "score_backend": "unweighted_high_error_pixel_count",
+    "score_candidates": 1,
+    "strategy": "fastgs",
+    "trial_renders": 0,
+    "view_loss_max": 0.00943395122885704,
+    "view_loss_min": 0.009204523637890816
+  },
+  "peak_cuda_allocated_bytes": 340683776,
+  "projection": {
+    "camera": "IMG_4036",
+    "colors": {
+      "candidate": "#d99520",
+      "intersection": "#7751b8",
+      "protected": "#159c95",
+      "pruned": "#de554e"
+    },
+    "depth_order": "far to near for center markers",
+    "in_frame_counts": {
+      "candidate_mask": 19320,
+      "candidate_protected_intersection_mask": 2,
+      "opacity_mask": 19319,
+      "protected_mask": 49,
+      "pruned_mask": 19318,
+      "score_mask": 1,
+      "survivor_mask": 119093
+    },
+    "occlusion_culling": false,
+    "point_color": "degree-zero SH RGB; no view-dependent SH",
+    "type": "Gaussian center projection, not alpha-composited Gaussian render"
+  },
+  "protection_semantics": "this-event actual clone parents/children and split children surviving native cleanup",
+  "provenance_note": "New run with matching source initialization and configuration; not recovered original-run intermediate Gaussians or a pointwise-exact historical reproduction.",
+  "python_executable": "/home/wuxiaohan/miniforge3/envs/DropGaussian/bin/python",
+  "render_dropout": false,
+  "render_metrics": {
+    "after": {
+      "mean_absolute_rgb_error": 0.012229051440954208,
+      "point_count": 120440,
+      "psnr": 31.779273986816406
+    },
+    "before": {
+      "mean_absolute_rgb_error": 0.008025560528039932,
+      "point_count": 140005,
+      "psnr": 36.71218490600586
+    }
+  },
+  "replay_git_commit": "fc2b24431410335e0b1a9168eff117b6b22e48b7",
+  "replay_training_arguments": [
+    "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/train.py",
+    "-s",
+    "/home/wuxiaohan/wxh/data/nerf_llff_data/fern",
+    "-m",
+    "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/article/pipeline/fern_llff3/R5_pruning/replay_run",
+    "--dataset_name",
+    "llff",
+    "--eval",
+    "-r",
+    "8",
+    "--n_views",
+    "3",
+    "--iterations",
+    "10000",
+    "--test_iterations",
+    "500",
+    "1000",
+    "2000",
+    "4000",
+    "7000",
+    "10000",
+    "--save_iterations",
+    "10000",
+    "--seed",
+    "0",
+    "--port",
+    "0",
+    "--density_control",
+    "vcd_vcp",
+    "--mvs_init_max_points",
+    "100000",
+    "--vcp_strategy",
+    "fastgs",
+    "--fastgs_prune_interval",
+    "8000",
+    "--fastgs_loss_threshold",
+    "0.1",
+    "--fastgs_prune_threshold",
+    "0.9",
+    "--fastgs_opacity_threshold",
+    "0.1",
+    "--fastgs_protect_egd",
+    "--mvs_complement_mode",
+    "coverage",
+    "--mvs_complement_max_points",
+    "100000",
+    "--mvs_complement_total_points",
+    "0",
+    "--mvs_complement_candidate_points",
+    "500000",
+    "--mvs_complement_coverage_pixels",
+    "2.0",
+    "--mvs_complement_depth_scale",
+    "0.02",
+    "--density_control",
+    "vcd_vcp",
+    "--init_mode",
+    "mvs_anywhere",
+    "--mvs_init_strategy",
+    "replace"
+  ],
+  "seed": 0,
+  "source_git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+  "source_git_dirty": true,
+  "source_manifest_sha256": "6097add22d8af31580dc7c92c9509863c984ac114199069177e0a9eaaec457d0",
+  "source_recorded_event": {
+    "blocked_by_egd": 4,
+    "blocked_opacity_candidates": 4,
+    "blocked_score_candidates": 0,
+    "candidate_overlap": 0,
+    "candidates_before_protection": 19038,
+    "constant_score": false,
+    "diagnostic_views": "all_distinct_training_views",
+    "dropout_during_diagnostics": false,
+    "egd_protected_count": 56,
+    "egd_protection_enabled": true,
+    "elapsed_seconds": 0.6997005079174414,
+    "evaluated_views": 3,
+    "event": "fastgs_pruning",
+    "input_count": 139620,
+    "iteration": 8000,
+    "native_opacity_overlap": 0,
+    "opacity_candidates": 19037,
+    "output_count": 120586,
+    "prune_all_guard": false,
+    "pruned": 19034,
+    "raw_score_max": 63.15087127685547,
+    "raw_score_min": 0.0,
+    "requested": 19034,
+    "requested_after_protection": 19034,
+    "score_backend": "unweighted_high_error_pixel_count",
+    "score_candidates": 1,
+    "strategy": "fastgs",
+    "trial_renders": 0,
+    "view_loss_max": 0.009402642026543617,
+    "view_loss_min": 0.009161454625427723
+  },
+  "source_run": "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/output/mvs_complement_egd_fastgs/coverage/keep_base/llff3/fern",
+  "status": "captured_replayed_event",
+  "stop_phase": "after original DPP event log; before iteration-8000 optimizer update",
+  "training_configuration_iterations": 10000
+}

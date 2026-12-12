@@ -1,0 +1,5007 @@
+{
+  "source_policy": "Local completed runs only; no copied comparison-table screenshots, no inferred results, no legacy TBP relabeling.",
+  "aggregation": "Arithmetic mean of all configured scenes for each dataset/view setting, recomputed from metrics_per_scene.csv and checked against metrics_summary.json.",
+  "module_semantics": {
+    "GCI": "coverage-based geometry-complementary initialization",
+    "EGD": "multiview error-support gate for densification, not all shared support computation",
+    "DPP": "pruning with same-event densification protection; original density cleanup is retained"
+  },
+  "blender": "GCI is inactive; only the four unique density-control configurations are shown, using their own ablation runs. EGD+DPP is the full active configuration on Blender.",
+  "fairness_limits": "Manifest checks cannot prove identical code in dirty worktrees, execution environments, or every evaluation option. Recorded timing is not a controlled speed benchmark. A comparison with/without GCI is not an equal-initial-point-count experiment.",
+  "csv_sha256_at_collection": "fde2d01e442b81979b11aafb8fb7eb6cb273a1ab1e88fcbad6a47fcc38fdf2c0",
+  "protocol_differences_or_missing_evidence": [],
+  "records": [
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "0c46bd83cee1e20f75826758c8b48fe5cfe40031047e3eaa4f32f5178e5a160a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "ae16f5042603bc4faafc016ba4cbb78591a0db3d6925cb477b365006ef8dfdf4",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "3b39490bd8235b94f4b9390b54e01d64b81b88f9aaa039cf009c32e188a0db7b",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "88063734d604c6cc4c5bf60d44357e1e2905611080792700613234e376a732dd",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "75eb7bc766aba17505d26c527bb47cee73267ed5fa1d6275ee5e5d0ca60f7eec",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "25e7d4ff761fc55b7870f925520042720c16ab57b4fc6d9bad01dd1c76d71c04",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "ad8aabd50e20ec6cdaee4b5be9cb11dc20805ac3e310db268bb48b4eb637fbba",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "d0c5240c4367585580765b8cbacbc9f662937fad28d30eeeb097d78105100342",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "9d526d6cf5f5055ce7e34d2984cc6622b187b50507b528678baf50d3d9ab5e96",
+      "summary_sha256": "61e78c5e02738b6c6e502d602bd883f4286c54d0487240c874e04eb5b80c39dd"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "4bc9ec8fa7a951e37b318b16b634aaccc7e6cec73d2400ca579949828ee0dc7f",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "d92914aae8ddc01540fedff730b91b6219f040c304978d63a27ace82383a3846",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "cd57ed29b6ba941fec990f4b6114298d4cf4b97ca249b535669f969f0eb4f507",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "531845ec047775a2ac83085a73364dc9b834ad820db8f8bc9713b1f2d6a03a42",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "7bc911facf3cccce152e3c16c73949a84c21f1eb305521158eb274966b0d1547",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "ad9030c63c2f4134f67888a03a5c40bab45d6edadf320099fb42df1ad987e651",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "dfa172ab41c1f5d829717ae6867f79bfb16ebe39011947cc837a0614e70321c3",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "c4222400b490a5545f75bf8376899b55f13a944cbe49104f14ee4596b534dda0",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "b3ec8006576b88891c839a425eaea6bb529243051526bea5dd1af8cb9a9aa4c6",
+      "summary_sha256": "93c07534245ee1a26865037762ba68ad8544ee8ec76c424b66c777a2d86ef02c"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "0d127c143796525c1bd48d329099a44d5ffbcd53cb981e8cb4abe75d119f7543",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "79f8b1013f888fb19125ea163993eb22e12576c73054587e9cfe26127bfe7883",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "ba9e3fa87d97e30ef31b2cc1eb2f400b2988f2d26408bd56816750930745d4bf",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "7f884aa0247efbd6ab6bab6db9dcae158922aa9b6cbd01c3ece37bbf51870861",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "dff64722550aafee58f496274e3c1103060251de7a0c51374611b859409e1cdf",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "2bf464470167557cf7953c5a8a2748d212fd44151ab1d0bbe72dcf9dcd11a2a2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "13674a5344f8d16ef69adf3a447dcbbb6965b8fe9838c867f52896b6db48a9b1",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "3e0becd7e0e99eacb997290b5345606850d3335e04dfcc65f4872970fc5e9758",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "fa840b15e895c1e7b2233195538e1b1f607f1c934cd22a6dd9b8e2e284470c6a",
+      "summary_sha256": "fc4c6d59b3fc595a5edffa29addeb9bc3381fd23c4166c4b9308bd827ae2f26a"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "938d0c18c8e339a3efccb61235fa4d407de8d680ee5aa9b1c151dee8a29a3207",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "7d3b112249f88ff094e65b4d9d25056c5f1b7249cd06b4ef78bbc2be3a8fc884",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "3350d5ef7156d743896d57afbc321d7d9838efda33034de1ca57d82acd157db4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "76360b913de9f9a2ea72ac6a6e66807368ed81054b8889e0fafc1a7c229c2620",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "3f79503e675d41031ce97ccb45ca8b33461c8cdd11f7aa18cf9c236b4a1d11b1",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "aa5bc135ce15ee1b36898b491563ce3e2fc9ac1e54cbe1e9e3c91318feb98b69",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "9ac1bcc7234548cc76945a065f986be82b8f0ba5730647d4e941266d9dda8012",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "61b61a02c212d2dfb56b7062380735fc4c808ac8f89727201a5954feedd1f064",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "fb1e019749c49f60e0730e6edd16699152d4c1a6f0e0cae8adef53f16648652f",
+      "summary_sha256": "7a1671aab6e50e16540c0d8522590d25ce899668fa545261d4790cd2666e8919"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "dcf78c23d78dc2ac47aa84e0fe49533b9a493ede21cb54ee35dc95b3149fc823",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "515ebbfa63e19e45c10b2c2c7e7e934b99ec004ea81850db72c6c7908b8e5f87",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "e2aaf40b4e2aec9d7b482ecb43637b7215a7ef64cff84f9a94f2c630622ba75f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "2f7f7973928abac5262a9f5cf7643b58a6d0681ebb831d4e5750b97c362d0e0f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "c67ee1e8655a5cceed468e14be0e9e2166ac0482a890bfb8f36430b28e5f128b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "562102a1c2bb74c7ed7fbd1dcf02cdcd8a0cffdce1ef201349a230514a837a87",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "82a86f1c2751b04e7e64fe40d8f95c300123c23c5fd08c40e776507de224d146",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "6b9925d379d16a229d7d121bf604826652449f4af967a44c307acc1be3952025",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "d62f8ff1d46448fb8b7261e48da3452d7b44c6f897b7c1f30ee687a58cdf203d",
+      "summary_sha256": "3d419cbae9006e4f64e965279f62e5c05dd8a682eb6d654dd4797a53253cbd10"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "93dff248d424a0fee4740026b8c2f7e571a71b085e0020776300906b0cb4c614",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "b73957fc42ff015c338c5b1059ca27005f7f9f75fe5634f52ec9d03ca9fb8726",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "e17d277ffd32375d283f367199afab003aa335fc8902bed62b19e4a18f878d26",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "b73b2d0909a8fcca08d163b82971926669b99e12b39cdd15c99f87da9e13a520",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "684e0d4db5b29e498d8b2b053de011cda67b24420785fe4fb286a7fb92569a4f",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "09c54fbb0705d6d168af2446712dc6cae6395032272dfa6cf86481a21929de3f",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "190f841218af4f941fc421f2718bf29092fa5a9d4847d40c8b6e06e16fb18d23",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "6f655ade1fd130f9781773951b10bbd453c2fe1385c11d9077d922beb898b263",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "5b9a65f83420a287e0842d549eb3f44f4ca6e6a50429559e3963939e39a38343",
+      "summary_sha256": "af4d096ed9c897a64e5c22c6de2b248747d6dd983520387423e8b4ae8dde1cd0"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "4fad87d8ade08a17c937d8bdee7d75f7a7a322b6b8698940bb384127f9d49e8b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "d362a8de85819072c087f512fd242840876c242d9b34aeb6179180e2eae57479",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "587e0eda09b1f00246fb751d9588f4217915359ad4161e4e84f2e518a2ae61ba",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "2ee687038a48646339ee602c5281a2051a1efdd1f09a5a3513ee01bac314176d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "2ef4e399b10df449cdb9e6a21224af2c05974cf7cac90da9cb492c25605c94d0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "5e3050f79c721b3b1683f6022ce952f71fb553f6dd8efccc5567d652ef59ef56",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "b03872239fc81c998e15bc961bc060ee9e0942a539eb275eb07df7519c676433",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "5680639e8dd8e4d6d8012ea18ccb772d64e1ef6c7db51984d996492994e1929d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "e4a18ac9818664a8dfefcc952e11f547797b102690969355cbb6186192c40e5d",
+      "summary_sha256": "057c4f632505f31f457e93f5f2ecb5f5a4104b5c6d84c5ac65ce540401d699b8"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 3,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/llff3",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "6097add22d8af31580dc7c92c9509863c984ac114199069177e0a9eaaec457d0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "46eef696698f839d4f9230f9ff135b67ad475dd68cbb326ba7be94c0e7fd4a1e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "ac51a2695477b2434bb4edb8511cf25335b8dd2ce503b71d7f84c1bf5832e4a8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "e48ac0d066f8080a42f19144d8d73a3f7499c11a91f0586fee15db6f32ab70ee",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "01a4a6c6d47e0e1cfe9f8745d0e5ad7c3149de5cb787363e34f9927f58bfbd91",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "94f3f77251e95e60f3d801c4e7e9c4870ed3a870fb0ef2051fde9649113fe190",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "87b2c5f2e9d4f9f44694a1e3ce0e211953e0265b3193e605ac6be34df5dcc6b6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "29628d32d7b2d2f8745f0a03c43f8fa42e39916ef07f2b631a0a95c55b444bb7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "4817f33c17047ce6d556eacca78cf161b5da32a3ffe9df2696caef4ecbe385ef",
+      "summary_sha256": "3a595a536f636a8ddff1b529d72ea701f23ae2c1207d3af88f895135f5e6a304"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "0fd2e30cde710acad0963f0f5037d6fa3d9f56ae8271638c9f50e41bff226902",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "ee2806cf7c47d8bffdffc7c73f215391f56c1c181341f59c8bb1e0f6e74a597c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "81205e2727398eee4bfe1536ac14a44ba4935684338e36bd3b7e466958731250",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "5e73510a02d3abbc82a14ea9ea35841b2424055109877275a4e042a9c696e7a7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "e092681eb3dd32cd99c0092d3e3fc577b68eaa0ef733305795979139ce7cc401",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "6b30cf0e912139030e597a52753b1d9cc364a4eca44347acb2ee4510570ace01",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "f1d6168b1bb69e95ff8e52cd018f15f0c7247ceb1bcf6a17ae560f5ee6c4d5f7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "fcebfae5918e80620f3c1d9f969724b3af5fe5edeca6ab24a74d06e4f1d408ce",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "52a8d42c1a36ccea77f5a82d7d3e87740d0bd9d4416b9ca89d318b910bd5c435",
+      "summary_sha256": "5689e28c53af0de2b62c1f647fc7d87af415bbbfc704655b064640b6638c8582"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "adbc8d7c0a0f877880e1bd51834e5100ebc1db104486c46c12d95bc418ad4b29",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "ab3f73f3d2a4a7474a3eac4065b2a784cbac2d3c38591faefe192b87e5128043",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "d9e8bd5e09f54953661de367ddfc4d99d81b1b9c952ad675d6aa2d1433482dd4",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "b18ab6cb2ddcc9bb2331eea7c5919e922b0e429d536714d28addd2f5a230442a",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "00145263d086ee349ad436b89da9db51012b7a39b2563764e98398277bae881d",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "e7453aa48e61e460ce34cd9391fc7256aecb88fbdb2b14b328ec7e5079c9f68b",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "3cc4603b91cd18328db6f3ebc8382734cb4fbecefc0329ab3a84e73ce09cb1c1",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "b1f4c9b7eafb89ba15c35e1a198086a50ac2357858850c4ec0d53e6674b0a408",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "f1511d27cfcc24bf2cdb98249ce28d45a40ae72bc681a8e78b076c91fc26fc2b",
+      "summary_sha256": "d494e1987819c90c6d7e10d62a715364c562f566e339ec8f376a16e0a4634275"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "3728338f814eadeb02b312f2274fdaa5a77148013a373b510ea87c0fe64e5030",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "640a6dd99a26bdf207e2769c6b0d0e8ee953e6398f38821afef01cce4682e3f4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "8a4b4b1a7446ce4ecd3e28de21c83b9f696aa00b7564b7a02ef9c8a000bcfdea",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "0c3e5badc58f4b5b761d6187cf4947d308534c88d6348c80a2a95aef33818a55",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "2a29cc7beee39f9ea2c0179abd4bd43d09d55922170bc279fd64cb71253579a0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "2b4b37c836a4d3392e745f014b356e2a1830f1a687676bf876024803bcb8e990",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "e81698f1ebb2c34fa572e8bbe1368427bf69c2c1e3decd9136d59b0ec61c7621",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "ca885b94c195a8692b2957db026d1ccaf23dd53717bab899834ea927c4c25d78",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "d0181d0f8d2c63e539aa407726ee97dc470029f6782628eaefabbf690ad16b2a",
+      "summary_sha256": "6fe66f017831ead13d2fcd37072910a0b3074a9af72337dd7d53ed411ed32bd5"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "e9adbfbdaa5490f08e47816b30acddd30bc6e361b20d6be011a7173d925e35ba",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "5224b815f2e1a9d803fb81ce00e27ec66094039e46b1c6525fa1dc70f92e29bb",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "c8e14911c66351983263c9931d66ae36fdfb164bdf2b3e720ac49a1a09ed4522",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "2881352860fee6dabd3afdb83cb1564e42adcfa22fc31cfb70140f4b4dc6604a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "023322c1c233091b17b1e8c1d70c9999e3eb1bfee3c926bc4f7df7b569baf2d8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "a23c6cde77e3662f69c66b687394f19dc360b6743ae35ceca9496915dfb3b0c4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "74ee25722bd98714b5fbc1430200f9e5002b24fb496f8e7a6e959cccb6788774",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "077e3cd858f9f1e7c6183a8832c15ae9a568509ad339bec5890dfe1f1ef92361",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "d7fa5bc74308f7c1f8e7e808b381b2b72663359af3f58900f9bc90f5b8bef92f",
+      "summary_sha256": "31aa5850cb8a88a2006b9d5803a185636a2c7e495cdc810f0bb0cb6ae12b7380"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "5c570993431d759340fa0f8f4d8b86a352caabc2576b8d81d8469631df86ecf2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "a0db4c5d24f86f1dd0a7879984ec426ffdd559c034e8af4bbffdb47e245c4380",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "7b4d55e46127265bc3948f9e09b650aaae3b12bb142093aa1e17de2e1bbfb266",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "cd86ce7458ed2506fa51730e3892f9e155cb76f9408ea24ad7e46db659933270",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "31b89b9486c50f95c643ab283512edb352adc0b784c4f392be85acdddc235784",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "97bf1409961e90f847ba851d5942f9b0853dfd6ccf26e6f907fd846f4f15db4c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "2a5603d4734d66c3e12912ffebdca504cba39f73b3107f0ec07e8e3a09acf471",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "2535ffdde874799f16d4b06220400eb212e5ed9c522f103e6383d412f467ef1e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "b8cacae54874b248c4915fa76ab66b5296a0fb00061577a68270b0f723425e40",
+      "summary_sha256": "5519ad1d9b14b5f1dc830f2bf2b8a6f412501e74ff135af2e980774e4464bbb8"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "ae77362a6fe9e31f227f593588af811dbcd5bc6545a6d1db0e6a1ae29a25f934",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "eb4c65b0d54d1cd7b823bece6799a2149294b93aeba8be604ec8ad6b044e1081",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "c33213c715afdf219c43a17cb4961e6e2da3927cee5d095e00df3cc6afe1ba1c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "f09db3b8d8bcbc25a6ae699a12160f5ec7d3a7286f7a3a0b211d76e0d363fe16",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "34bac6d88b6f5c18fe30589bb7241a502dbb19472400d2fdc5adb3f9690c47ba",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "05442c8878afd86f3986f62f649e045423a0bab62b0b8a76f3104e08260ed99c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "ade55b79561327cb54ee28d413d66689327d2e78799d12ca8444744f6988fc4e",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "1c92b5395aa784363e00b1acb48662aaff0ae04960190bbaaecdb2ca91430c84",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "59526c7c434a8c32eb1cf7aab66190040c2df7d3c76dd5a71a56666939ef0f0e",
+      "summary_sha256": "5a96b33b990681fe9264b5a1410a53916f2c4b8bdef5d6819b2ffb3fd4d4e531"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "ba9fcc4c55c2a29cb5acd0cf9474d7de468fc75f26cdfadf80031cb1a099352a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "d000bcea957324175ef3169d566eb4e7a13c0a0bf118d51f157347aae0570fbe",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "ec6aebd9c3043a580b73d2ce727ec49228ac49a87dcbb1cf685c77e8996b2d66",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "59ab43e38306a7f7fca60739dd6b1347fd8d73c954c6a5d862dd8107a728c79a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "2e8b03f1fe32344b74e072e3ca915648179a82106d10306823d1e8e31914d5fc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "0b7060c217070b8cfaf4326b3ac209f23a80978c6828879c73d0b150c9559214",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "ce03625e4bfc8563f654593b798adb92de7a1e3353e3d6aff546733d4ebebfc3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "86432769dd40e7ae8079dff32c8de0060eb0570772cbe8805046da7ff50c9809",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "aa95491014f825edba35a7357a633085f97319d462166a133ca731e381ee437a",
+      "summary_sha256": "d28364240b890bc8c82de3f18a51a89d0cce2c23e8e22722c00c3009a66fe3ed"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 6,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/llff6",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "fb4f433e3421d97c3eb4d2991280b8b895b7d344f1dfcca674e36ee6f7d2b883",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "5d70202dee1c94b6b8f7ecde4146f5d84db871f0a99b99f2b9c6f1f1d0fe522e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "0b13abcaad21c71a786e1a1f18dc32fe17f2542bba626b2bc40d314b17226b9c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "aa3846de377da25d5c09d80b314d5cece59bf7c8ec48829fcb97339b7d867c91",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "752b53aa8e22fa5e12644042e39455d8ea1760c2d873fe1cc335c01e70c86f89",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "4d041b6e41b3e6d75658738393bafa7c32da374389c80c6234732236cd93e141",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "7ccb51f16a531ff32f7c336db4a5044f84cf24c87ac157dedfd4f671daf5ae36",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "388bd98ea56159878c699d8fe1571dcd222066963ca1a4a720703b39d6a82417",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "c469eac1e0f501b6a2bbd2c47fe8235069987dfabe7c5dbcbb783ee8a15c9150",
+      "summary_sha256": "1c5103082d797ad27857e8b5cf7c60b2bf54ecc9cc11ed0e9316944a353602d8"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "d5e88767086ea706b984415e39efd79c52cd4d24838b3ea05e69c149e92c6607",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "973cc0cc3f895b531b5c56215f0a15b130cb90bb07408b067d166d2d3a86df8f",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "b7c0444832bb792ec44e2f1a5f30895371459d1977ab75d42c8fda12bd996674",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "07fcde1cac10030deb9b64efd80dae38b6576e516479491e5c79459dad7b96fb",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "8fb5a4ba9a8779116d92b1ca5730394c7cd81592bc078d682058ed684a8abee3",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "12b5b079bbc5056c56ca7101a43b5ab106fc0ea0a4cd5f68f2a4a50d452ac289",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "4eb9fefb367a0ddafd37d4eefeb9111789e5cf0659c9a895e5869d26859db623",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "1836b9b1ab9fb01b0ad99de30ca1e7297c82d72a65306a1d935d986731b3cff4",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "7fe3d7f6f7a861a70ae223e24d61aece2aa057a06c752d4b90d48128d9c472b3",
+      "summary_sha256": "84616ff0d877a53693692e6090970f93c1881fa8d726d64acc13aec226e8e47a"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "d8eb7ecf22e26e453ebd9d1386e0d3cc1584bbcff79f0ecde866a80da8fb9bcd",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "13d5e46698797e91de5aca4d3b2a603c9fb3d914336673da85e5cb47dc82a342",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "3564617a055ffdc6f655cd1f6a2d061c68e5931bd7b436b086b5ad2d50387afe",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "2148875efa3169ab375ed998937a61d42387d4beb75bfd404731415623d04e89",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "19399835f2b7bee9a0f69524eb73884a9d404c49288cf8f4e532e2f82f1b71b8",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "1ca23a832ec946addc320b872b8f0f41b7fd857595a0471783377ec8d95dec21",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "be259eec63eb7ff2a5374c5d834d3be52c8406d6005c0c5cb0f90ba070043773",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "164d4e5b2b91bf6d7e49acaed8dbe4b5fab7448582068db834e21773ba9face4",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "166b511260a53bedd4ac4bf405112f1ba89339833de3d9022c607bca5ac8ea08",
+      "summary_sha256": "cfdec42378bc50317836ecb08e4c378390d01e827fca868f5d03e0ea1808e04b"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "33859481b17f74f1ab0003ff21960fa4e20ede7f8977941941982466f5474193",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "5bcc63e390937dd979fd6eb2a4627d53b77d824461a1ee87f1c7590ca92ab3bc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "5f830b6054b2f32b42482c0074f6bccf817cadea6a7f74b19eb99e4416831811",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "fee6cac83d270eeb9411a9e4a745a1b411dd84969cd664258568e2626f06fa1c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "7a079932612fc9bae4163e2c7a0f643cbaf30256f27b00f19945a8598873085f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "b24bab7fdf7d45bf641335107d2a301af7b08fdf068d9c84246312c80a547f2e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "2d9751c20335edc106b7e0eff832cda7f3d8642edb883943bc1ed7e933b6cfbf",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "1143210b5bf9f490317eb5a201d8038625b62ce2ace15641576ff1d5363ff670",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "c106bc2ad4e6d8c3cb8466e796b9eb900d4ce88e5d1c9dcf21d682854d28388f",
+      "summary_sha256": "eb5861e7424cdaa82daca5d1cbd8082a1fb7c0d4ef8625560e83621193b6f581"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "bafab5ca96573128ea2f152c4de02815dc23d1de1d168550c18b90e680efb2c0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "447cdad49b23b2217ae11d0e44f4a938603d06b60766402c4995f226d9629297",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "df0ac7607af8f6d410a57a545b06ae8b3c2ceff3eeac278f9c543a49456e1797",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "b26f5149c89038f39ea86388fe527705edba35c0de31b6f752b9fda25121fb78",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "3c4a7a4ae719c895314c1532bfa33af3831e12a8d19de4d7c4d112dd889a4d2c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "aadb55305416a953232cdaaebb5ee11827632fe694e7ad3788b2fef9b10671a8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "ff39def86a8b1a2f33dd824a8dd9e4097d9b51b82695176a777ed34a02f44c02",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "66fad27e9d32780f539e23a440fa07f917cc9a07ab0d076e6c7617404697d4f5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "f10ab5d8f03b395e3b53557ce7b88d46690bb8eb1259f478acab3a94f171e6f4",
+      "summary_sha256": "d36290d9a5a1f3e5cd9f744d720cf97f08e68d9fa5b636b5601a2aca3d8b1ca6"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "fb1b6a70f13203962e7b275d8752eda539e7a4d249cbb77de79cad4a53c0dd8a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "a8b3ce787c125da3d8da66f1720c7c8f3272d452505ef10143e2fe047174dbb9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "dfc89153af57a49e412f24f0d3afeae8423a5b4b2e9b2b0d6c6f60b936bca96e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "9a573dfb1698e7e4a65b809c65a65655ed81d57d9a375add3160f1eacadd63ec",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "d7c110f3b5f503c7729cb678cc4fd4ffa05a794649a50af1fe28324e8ca8de4f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "9676fd63dd16fb28fa356821fce6a6b8880056a1bc55bc90eb497a05418111a1",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "02f0bf70e665c5fcf6543fc79e25e4fff85dd0fb4b601b71bd3db71da5b8536b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "bc11f1edfa93d5c986f6a78cf76589f8f0d6ccc134ad53b93c46fe2c5d088f0f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "255c668b5ede10eb658a08a7e2a66d5a6fa2787070980ececa7752ec5299269a",
+      "summary_sha256": "2feb57447399c82b047df34bd9ac2e9d7d70a088647704bf2ba648994fd67274"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "78bb3f4c52055a6c73ea76e4a6056f3238bc47ce5224dc266dddb592c6b2539b",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "aa27bde4708628784f0349757f4b2ca038136b17e1e0aae3c42b9824d99efed9",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "2a42e60178229432616225799674adcaf05352f0dcfc89c6cf1a699994ed084f",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "c62f5b3163d34288f0cea8f7a609878a0e8894d59cdd52a3b7a0023801b3c714",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "de6d391bc074526bacce7cfb09d1abbd97e2c292214c1ec28de6872dfa444773",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "6b418483d3614af5b128a394909074d0a74a4d51cc4f6cf8435a545238879376",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "aca8495c112d06913fa67d283a4cb4d61c036a83aa9ce9c8fd8974cd6cf13686",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "e40217e2af76925b995d01ba00d27bf63c4544dce9611408c1078d5ac4155ca9",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "1663f25b4767984c8b277bb66f1e576788eb06169a9768357b308629819d7d84",
+      "summary_sha256": "fd3bb876469345ae7b8fbd24a2f11b6950f47bde1db9e4774422de4a6036c52a"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "51190a010082e90efe8b99062aad12527d3a7fb623f4ec65cee04b2cd4911df5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "7a6abc8b1d74f8043d262a4faff148856772861e516b8c91293f5496ef5a6ddd",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "7d8864f8932ad30ff242e0a6c966cd4f901e5013c5ea69a94f690e5e423f8707",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "90b9636d04da671a5e507a56ea55b76117ea3764e4a71ad500bca4f322be4d04",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "94d561b29080fe39376706c5ee008d27b7880a76f3213bf5ffa22616de9b8a43",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "a0935c9d9c79a6e554223dacc56dd69256bafaa19d39b40bbaeb19d54e0be07d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "1ab15595176cb05beafc2f1300c8bcf85c223f2f84bd4b289f83872ec39b0f5c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "4c26ea33ee4f700c525ef93c8af3ccfc66b55a198c637997d1529e6ccfa70be6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "2fd1b66c9079a75a553820106ff333c54364662044e5d3ed6858bbeece980c0f",
+      "summary_sha256": "2b55d8bc51bc73c3889c0b9747f8f06d7e62f7d53eb7f8dc2102b8e1c010914a"
+    },
+    {
+      "dataset": "llff",
+      "n_views": 9,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/llff9",
+      "manifests": [
+        {
+          "scene": "fern",
+          "sha256": "3b430fa2ce0325514bbe3ffb022ba9df0413f5e62e90a8a8e9aae49455e724ff",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "flower",
+          "sha256": "db0520c207669c05d1ee39de294ab117cea4309f4d662c574e9cc8374e912fa0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "fortress",
+          "sha256": "5f834fe689d1a3f3672a8c18943dbbb7f5b8fbd9548ae7f370eeeffc82d53738",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "horns",
+          "sha256": "f4a8835b66da6608faba76ae7c0e39f6f05870f95d41abf4ac08f75ffc71007d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "leaves",
+          "sha256": "634d95e55bb497ba10d4a2b7462f03a68efb969b7335b56f0f2b5d6cf3d31791",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "orchids",
+          "sha256": "587592a77acf5447bb20669a93afd7296c22fcabbb495a3406a9982eda35d2d4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "53a78c72e5e26a1b9c791d54c3342bc10275b8bcc48c1c4d74b20eb62561d602",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "trex",
+          "sha256": "84e5b6bf2981bd55d2303e30a1cc13f2d40c7569d47488d1a6c798bc2c414f6d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "28b306191eb7d6cf9530713ca9dfec6e1e5cd68c92d94ed80c410c974826132f",
+      "summary_sha256": "29cb6b767739ccfb784a516cd94ba64bdd92518eac1f881822c52628a940d26a"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "4850b66f9304a5599b4c7901e7ef0efd5e1ed3b4c0cb9e66c05e2b0f463f1d77",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "f77b85b1f1c6cb9f606802216f3a610642c241bb88fa4b56246d127dd482417d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "4785951466712369f819708279c0ef2bf99a32d40256a2042e570686d19dffcb",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "2be902fd5a9544db996df089027e2411ba03d3fb7ff0e77c7d024aeca0dec7d7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "985000cd422481334cc790ce38b8d8bfd59b5ad18cb23570ea7dab269f9d310c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "cd558879f28500e158661341ac12e87ef1165718fdf9419613b113d844d2d632",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "627f3b5aa18118e075de3049f0c644a0bcd6261a91e9671d77f3401f91adb20e",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "2914b8da84cb4f9d18c2a204f1dd9dd8e4fc814a4d093b50e8399faa16ea2833",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "b2cb2671e0389f3d8adaf8048f1173ef9fb3949d86e294d70de67b07787e5343",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "36da5ffe1d84a61865c14c60219f5add1d6d6906eebf78199874b7ebf319f08d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "b92d180a9a4fb0597438f98bbe2f97232615e74c3383c183b21fad810b8a48f6",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "871edeb1d05b8140779a36bcf3f2b5b69dd5522b9fed0d48768539c583a1d764",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "fb386d1465adceaaa708063211828c9c6de455d64651aae45743d62a44747938",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "0a347fce2c7d238caeb8976012517a98898b0588e308e457a19e97da0ee7929c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "fa5b26efe1c262ef39c65d43efccda5639041dddb89d9b2765807a186c9d491c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "7e9be6cdbab6b83d05e9c55a28e1a2ea95c22400a4dc251c4e4c082e03894f70",
+      "summary_sha256": "05aa747d5cce81d1fa2653909d48093f1250bf9567cdd73b69a16a2c65d5ef5d"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "c85a1714db5a0ace4c4cf65f2df271c98e77e6fcfd0147463c0d26b6c18a52f5",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "a7f625fa166bcf09f5bd18277c4f4f812d920074606c827646f8e7de9d4781fa",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "b4d5c2b2d88f099ef3144c41e0a4697c21a4fa22ab81935fdfa50ae1f05db671",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "a774cebc62ad86b9118b17c68a9ffbb0fc933b57ab8a3ed254627128f7640bb2",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "86173bbd0b814c6f8d2e8e891e210cd1b12d67702bcad182cb4240cf41e6055a",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "ca475fc4fb1142cac2e6142f1874c6468b4d3946696365c20a2023f583814483",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "a954664c5154897d6925ef2903e15cc70ad263fda4916b9b1436cde08ba72249",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "fd7f09b2fafbb2794211b695736c633adcc27c18572c8e58554facf875dfd4aa",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "845f1996cf8e81a0f026a516a3143bf4aea2aa4758b54ca70e80bcefa4bb207d",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "cca0e5810e5de2c105f870d12b2ea91fcbf87d2c0e239d896252fe5ea1ddfa3c",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "0c9f578b1f50226626ac074845b27b62f6bf3c8d296d92df3b97ba1e268ddd0d",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "7ca3627c5e3391c23875006264ce7af094f960ec5d5c83e5ba93e04843dcc95c",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "d85afdc38d7c04a5258d20bb8d8ca0ef373b05551f06e31fdd91b29b114710ab",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "1d32d2ef24d21d6f9ba4ecf868e7860097b5d90fe4529a5fe86bf795f9f7f5eb",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "0a72d4ba0c8dc859477a4430f4d256526d74ab745114ee756fa48f105cffec74",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "15803e0f2712c0a8dc9055779129bc132a9e9e5b1a24de28bcc23206f5451d23",
+      "summary_sha256": "47d425a5dbc982213467f7d38880fab7087e14adc4de4e334af5d5afd4c34d7f"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "81f422d9758ce587f59cc409b7c4786aa61f3aa683c68ab905e1ed85e964a21e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "388e0474114569998191f9ffe76951bbc7df12e1d7e87dbe800ef10f1de0a8a6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "d7f796776423d6b79d1bd59f8d6099937d7761bbb8e54c8dd555bcd44babf2b8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "a1fb9a55cab805de3742d5c8a855a1c5741e51d351d1e2eab3186bf583e06054",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "4d3536c4d61f4e92a9e5a5f2d03062cf933d3ae80d82844ebe3c22453be72fb7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "39dfc78054575ac139c4c2b328b78581ab57d74d309ccd985acfcce8c9d6346a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "641cc0cb31e4cd7b7bfdab0adf6e05bfd36cd26865995b950a3083e67d84e3a5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "8d7cccc84eb3a0e42617a68d112a501d02e9e58968cde65089d50f91a00fa098",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "ab5aee5c5185cc1edf4f748da4da7503bdbf1fa6c94c0da4c2d807e7d28cb526",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "1008bb63d03e199573763672165a739ed08f4a1b6a541b059cd3b29f33784b60",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "55b13a83327d6c78721988a9559d833bd70cad207b8e02b4f94ee92e35082417",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "8dc75c726431a4f60b8d6043fc074424eada3d93a44aead20dd2e474d7855e11",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "4cca19d9efdd07549ddf8951a6e634a922670f57ca79eed8522f0770e8a3c050",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "06e8fc98e2a28d9a9a7ddd987a3be5b061fbf34d9d7b51d01bf94fb937d0e9d6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "861be59473bc4f2ed45310a725af693eb80f666a231e59b2c52f3516ecb3d859",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "46f679681eced55603a7a39771a24a84e4cb13aabcc1995abc68d1f137bd75d8",
+      "summary_sha256": "9ca9a08bb0f76732d8bc893af40c294a245d42ac21016b5a131fd21a53879882"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "ff083b51204c9490948470c591e2a570b299688f0116d757f106ef444314b716",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "4fbd1b19fc422e954e37c8bc51db2fd425c9896150453da873cd5edbd0383cdf",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "b6c85a40769819f3bd4192cffcdeea0a8dcd71c4241ae0e36674047f004f0b3b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "cdf00613bfa7cbd3cb02d03ddd1eb30e48c10c14203401a352b0d4c3b417b909",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "a07fdcf80728cd69af30a101106b46ae4f92071acab8bd9e5537121049773c76",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "0be8adcd15ca373bc4014764d70bf691c3bfa91d8449689f97e9cb587738506d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "d427e11d9effdff28fd3eeb24167d223005ff777d8b652bf9606804258398e67",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "785583512aa101b8492fc91d09236d6e5864f12ad884d330e291aa852751912c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "482d5c55774972d6f4b8d3f1ffefea65e5a5e5d77dc4154cdfa72392bb64e853",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "88e101fe16eff39d0b822271eca5304351e9a340eff1498bd223b50b5985ceb2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "4c8641199d7dfac3ef876e73879d296572d1a3314ba2e6bcb2ad406eca33cc84",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "5e02bd8ac5fc4db5e37b1fefb18575a62c62f87a1968268d3a878a1e6b6c1a20",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "a42d6ee4075766b3c45e436b5eab94a18388a170803e96b47ee536a0fda440cb",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "0507ae36a8e0f9f9a171beff084a623872f0556f7c908ea6349b14013ccb45ea",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "3b54b59275da787fa0c090a5ed2e0e042b62e8efe6e17fde40d73b6d4f2307e7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "bb6844178e9549d978cb91e0cfa33d1118d2360dfcd40db7629d3d9d2a28a458",
+      "summary_sha256": "78e87a5fc73e4875a72498f0d9bd620d34bd455e17a55fb13d9b99e243f4dd87"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "8a69f7824bdba842cad204a31617f1e6196762d92b06d13294a2f75d467d6809",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "42ab0c4c3194c1b8f96b60f9266887c6ada1847cb688dfeba772ce1cabcfd73e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "fb7669c0c47669bbddc882b5b0dbf63048ba627c539af6cd978b3b47d0b81cc6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "df449a0355d72e0c09c0303ecf455b6be5d35f770011c670e006f57535f55678",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "0464eabbffe6c2964703cd03c7c307b4c7fd0c2b26c1e944ad91f1e678d41155",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "47b70a39eaf92630733ba3e24767dc16d1212202a6b9157cccfffc63f36852e2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "8198a82b4f06ca8cfff8e3242250c350a7773d2b9678660ce0dc427ef4600b7d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "8e9f651a3faf33cdc4186550de4c7676eaa92b8410a349ce9e31b76ab9446680",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "f76a05b86e54987ad0f7edd81159849f9fd4da70b458a05c6012fc6d4ec586d0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "68e56d1463f292ff1ccb12f0b9145bcfae2c77ce9361ae9806204c65c26167ef",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "e28b5ee2f83e6e7718fc0ef6a71f9333889027c7c74f8a626d537322b592f4a7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "630764052b0867d87f28d5389b40bfff27099f58745824fa63fa9e0dafa04ac2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "8d0e0090f8af652c5f4e5253638108be92f4bdec388954fe45d58c6500534981",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "002efd7fd61cc95d1e9edadec450777af2cf1850fbab3653dc975aca1537f0a6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "d549118bdaa35ad6ce4dde5e7a483cac9483d693c5928db8595d3e0e4f2174d4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "efe5314f32914854effe3c9e618b43f79b13febd799319d03333fb6a726f733a",
+      "summary_sha256": "ee6ec79afbd80b561fdea3c8db35b0752250acc6f9aef185ccdeadf65d6035a0"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "16499b04dc6805ffb7e2b1f6d2e90f6e415b1794063db99aec83aac0bcaa6899",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "55c5ed9f83dcad917d63710a24bd153b0e9ee79888716c7c77b6db29fd0bf645",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "e258bf09c252a0c0ae449d8d4f8633d4bad7862985297cdaea63ee3eced38b03",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "ee863bf2ceb675d149731676502acddcd63890fb49cec9afc601effd4a67293f",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "bb4ed911ecd927a2251c120de4c9350a30493ce3189a93de6abab2a16c57aeea",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "b9ca2672f584ff5b94e634eaa49579009ac5e1eabc2b8bd957c6b40db89e7ae1",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "6e33a31f779417af22629a351d43d429563cb6d867460394b2cd14d2b00f44d7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "b65f400dd0e7adc2304f9d17e6ac5aedc7fd8b1c39176a0dc8e17d16aaad778d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "be9c60e84451c54b7b7a909481784fe6bd5fdce2399fc4b16d968842d0557255",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "ae4a9064fffcfc0233dcb56c030bc8f896c5a4bc6f6cdc63cf763b3433eef86c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "a696450beb182928c4d6070eaaf271bbed6213f6161c5dca49a3dd3d93546b6d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "9863c0766970b1bdf6225c1d9cc98a9e19a0dc6e2e8c19bf50e872852fd2dd24",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "62157409c12e4e670446ce52c461b71f68472330a959968904fe1375ac0e4098",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "09461cf57a86508c2f71f7b1a8163d6143e49868db1669e086f65e35b64de366",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "b4d614d7e3845eb436a297c9d51e05565402a56efc03823643a5705eddbc4fa7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "1da609cbc45a425ebb37b318450a41ba6d7e56f3c6fa28cab665b79207371ad5",
+      "summary_sha256": "2ba1ba929e17f50ea6aeb5e5a87c6f51be3e0a9fb78778c0f1c19d5ebd28984a"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "92fe66e0104b8f9374e32ffea394c615ae214166be74b5dc281002ee7501df82",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "08a11fe44121f75cf079a7c68fdaf20407528bcbd57a901df7357c9be782bfb3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "4244d7aca069465321862afb7d2571938f845ffb2e3bab3fb1f688f1bda6fabf",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "6d309851c754abffae042f76a87c993ab89ed48a207f614756f11c15ec997881",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "8770786fea30f9a649530f440279db14d11557181bcf12644dca042b6d3c2403",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "c71849151de98e43a6c5f5e347d20eabeeb9c2bfce77617e3bfe3b74a573ac54",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "f7bd16d98cd490f299afe8d600c2254c72ef10b9b80298ed2d2cd4b986a31b2f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "2161b5d88007661c6aa161442fcf0281fe6362c7c24a41e9339187b59931766c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "70e79b2d4800232aa6f8ba54452b279778ca9754eb8a1733e3067f0424597dba",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "be69149cbff919d3e39260d267ce1ec81867d99c8e94ba2c92d0cd71104fac1b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "0f8ebfdaffcf225f1a17bf7d4ac50ba800cea313073857f482830e0538501ea3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "1ee2ea67866e37f8d9d8d4ceaab4a386eaa3b8cd316ae5d4eacd8d610b08fbaa",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "357dc20de8980f0605e129eb756ccad94e029f8df5db072ec5474aa57d10847e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "8510144bdf9baa39742b6b5cecf7edf71ea75cf6f1081402c160f510029fc2b7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "2684eb6966ce70a8a408709de94bbfe4eaf54b94b5141ec734e9d383deb31201",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "89b5e3aa1fa20fabd47bdd77e14954414815dfc5beb41718a9525c77b70164a3",
+      "summary_sha256": "dea46a2a512cdf447edd4552056cde05df6cdfc4c4a72d70218744eab7eae552"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 3,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/dtu3",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "bae775a33033e52e3253a9a146c452039ab2171c30f865ace691f1d11a644ed2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "b85c9929c94abd9441bb747954399998317cc45e506297e526bc5ad7511c2021",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "9e2c95291e9d5cfc3becd42f9134b6c7232b351ad82b8f62621eb9c82bbecd93",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "f4296624182063d1b0e89906087cd24ea0bdcd9a157d6dabd88c176d2f49d922",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "a0bfb4b67ebc9295d603119444f5b2b3ed24e9d2bd39e1a3fdaaa922926fe6ec",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "ec652e19b8b3b8d3c951f6700f4586fd174292311d1d0db11d9c777331682d18",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "09168a30da55bf370774335fec3360644b3939bb57e7904008be6445cdb41386",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "e0a23798f868f41fb2958425a8fa11bd3a5548d24ec065d19ff2efadf3f48d1d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "446375969cf15718c0387b422f6fd2660da813a337d228b544d5f7125082cc01",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "22667358c796298f9441ce2269e77ad502f95a0de6df52a718490abde80d5788",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "159c2fc8e839c64237ca2bcc65e9e8faae0caa25819f1fbe3ab02acb17444855",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "97296e9202035551fd13e19f674d3aef207caa7542c6f5a883edd991a4aad3a3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "053e8a712b9aa936459da8a74e223b2addc1bdb3730b2a9c3e7b0be91b43b10c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "bdb0a9efcf83d7c957051cfee90fc45175c5f63bca5b733812e497f8ef5915e7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "240a4c5def039dd5663d4206c95a249a5627a0c4463f57a3003838bb00ec70d0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "0c28ee6bf99571647b6dfe392fdb197882eae9af86b63f9dc7e831c2cc63ee78",
+      "summary_sha256": "0b71982c24dcc3b52a364cdea05bde935531868cfb706692e33be9d909e15dde"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "280b8a46ec031947dec0780e9e1b2ca87229e817320f4542c26a24463b4ec93a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "6bd0fe82dbc06c60e92284363a0ce932efc04c3baac71eca6ce59d97e66c5460",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "e4b7042601d1c524f322efe7504bbb3446fe9f6ea25848290927ba2140de2710",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "2830e906c3fb7fd17f7e641bee12021c849748b40bf784883b2ab2eb425389eb",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "75fc680b4feb9f069a32f586c9a8d910678f27c508812da14f8223b2cbf63b78",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "97de659858b9d132a9530093ea2f1d4557a84fdbb80622e2a70ed1c2cd9a70f2",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "83ce9da690bfe2cc06a616e75ac7ded76a1fdb409c953263ea7f8a3ddde9f568",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "6df74ae2497e583a9926d57441a573ffde81820d786acbca6217a9c9f40a27f7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "c9a1592e2868574eb49d88f0096c793edf4469497601bb2ffb77a62bedf5016d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "78f943a84f8f114e43159349e7f15dea5a34ecfe15a0c96e643c4dabc1e7ab58",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "fd03a82e89876b8700cceebf1dc2c847bd26cdddd7748109eebf2c27faf59b64",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "42618201d31ddc6f88ee135dfb9c9592b8aff0870ec8765d9e450f180d7afb9a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "f64b6607cdf397bc303b784d853c427f814befb6e60a6973693c4a135a86fd01",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "bb01aec76ce006936f5c805af22f680c319b2ace31757edd708134c5435f5364",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "14e2170aad2152c153cf35bdc8812e9143ba6a2920af4a8b5d690586bd8e9442",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "6c8769b782ce44d6e2e76d5d326f186ea874225b70ebbdaca82b01d65075f58f",
+      "summary_sha256": "78143caad780ccc11b46dd14ce429eb30ec5884fa9ac408a966b903f07b5e668"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "24c9d14ce93779f703a3ed2a8007e53fb64e8374f20632c13eed5314ac2ed388",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "312f956a163fce4563384d8aa43ff7e0903b0d085324e19dd33e3bd27e5148c3",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "9997ea3d477fce014f1d7e32d6ab03ec094f3b8e8d0c893a64057730caf78277",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "fc5cf4df4b371e78014458875184fc605ac2925689cbf531b11e654bccfed628",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "3f572fe645f6277993f8421b2a577f888b80aa976463c27b95876ef11d7b542d",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "0282d358e97bfbce82769cf6a68c2cfe0de0b221c92f13ff95cd79765ade52b0",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "aa3c32684a04f82fe94f21c6854a120cfa206d7eab9f3a86b5741407c8f685be",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "0199a98e53acb1028cf116ae7665a86fa6996cb4aa5d81e8712f078aa5630f81",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "629ebc88d05c094469942ec708e4a6feb1f9e57d8a8abe443d22b6351d3fabbf",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "6f9d31683bce3851e6da7efcdcbd140d7796b1be0b5e34b3e40e2e2055e99439",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "7031e7f62873886ca268e554dc08f4b8c1c2f33add2a114e61c45424bce31b1d",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "6f0c6c35f947d6fbbf5b9df75b2b27fc13ee2eefaaa2ffe5204790cae4eb6284",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "9f65f9c9e813325128d3e2b3f344e5f582c65725e15e7315049828b21fb98862",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "6c5374d5e0daaaa017bf61c9aff0f7f3797167ee63ab7cf10e2f367c8d48599b",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "95608ac02a1c25cef55c3e039af43f3fa5fbb48e386bc452afbe9055f656bdfd",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "3cfa780dd8febce7174974014ec8d8e03a538de3773d1591f53ce690431ced8d",
+      "summary_sha256": "18748f40f8b1c99dcca1828c25f386998b92928bca7a26fede37c1f836ac0ea5"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "fd9bc213025bf13abe583cfea568a5a7e81f9341ce5e7bb5fe9c9d6c7e208db2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "0fd8570ea2a25615e3914bf3cf27cdddf0666b867a3c6372449841f09b2ec06f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "4b3acd4cf26957d077f4afac2aac4d4d7d9984055bd81b6e823d0dd55ade6945",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "bbf29c8cd8ccbc9a412cb15bca4a5222dc93a5e206a8546c8f2ff8e0d7927ed5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "dc7fcf0e7614c6b415132803506230fb9029978d70756ef4b23e61f193c8c5c3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "8de75ebfa1c0ef081c6d38893991e135dc041f1829770c631abf6dd90306bb5e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "9460d51f10dd2ab5c307dcc3c14aa5696081e034ec4c562cee85c4fd4d71e11f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "138c5cda4265cc4184ab94579602384dd8396183b3e7d94450c93e2527d45892",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "6ab1c29d23928a14ae1770c34280870dc2842eee0df8c2176caa349c08415b71",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "dc9f5b0403c7655a806f95d4720da32ea67bd9785599e47cc55946a1ae466ef8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "ac65437b109d7f1d14f0ec1d3daf0cc806fdcf49228f0c4e4ab0f6ae2ab9e6b5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "a85f2aa361a80dc0888a5b92ddbdba48131a2cb365654d550a4224fcee63b47c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "67e323155fec26c3a63ff0d12dff0d3b3b5d93cc6f0cc1076f95f4cd49e2842e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "e6c713c09d8e3039ce04c556c9c58130e803d3c839fcccf4b779ab0bbf5c86e9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "4d36502731945bb2ad8f72676d4d564daa0257c44d811c28e440aeac2c95718b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "b02b5931efd21ae2b2d7558fae3ac4d13c06aba0f7c728d830c5cb09e18bfe6a",
+      "summary_sha256": "11dba01e6770f97f7c10c6bc0adcdcfd7fb34b213cbf26598ed5b38d96eae569"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "5e5139eb592a721f4b305331e23546cee43887e5aa91ebbc4cbc6db96f68877b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "e8ad0aaecc7984d9be2f1b5c0384a9dc6a74685018d38ffe753df94fe89807a4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "9a8a517136fc2f48b2c8824e9ff28169c3973d5829c3e62562ee4c7291ed4898",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "21288fce9854b567feec0dff2dce46f0c86dfc6a9e042caaba011737d68b9051",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "66015e97396f96539839acb0805d5afefd9334b0336ceb7d42deb77bd8637dad",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "b57e0d08ca0036beaa540b6b02cf88764e73d35c82dd39fce8de47ad7511d24b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "b47c46bec0e7bd6051706fb8ee5d288f9e1f33becd32ae4b9e94911ac272ad6c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "d08d90287244adbdf2babb597fd3432c253d2deaba6d3fe07ad4174d989f25e7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "696db78a7e427614edaa2fafdb066749437c50763ed68c600a7f91a71d2f76d9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "bc2ebd1fc5b230e46fc10528d26c77ed8b1e492a9176b36c3001926ee0946286",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "d5bc18c20662668372a4e63795cc99e1f154af8f32be9b7add2a2919e238c5d9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "576cc561bbbe7656e0e46604102cedc84ab54201a7c25e5d4685c2c2d258b370",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "827a002dc7d369748f2075f80d32f9d3f1ea019168985f51a4988e4bfd6f8e71",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "bf49e99411a80c3523723f503e8e04fedfa1759cc502a2dec6ca504c50ca27f1",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "d42e4f4f171da304a57e5d7157cc87e13c5ecf36274564d29ce1c38520d02174",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "593723a3443273882fd0dfd1e976be0e0d70d66755fb2dded446c0e3c37182dc",
+      "summary_sha256": "56ee52876a29b10b2d577f67b2d50468a037561639e3d6da38af82427c7303e7"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "e7f519d3085cafc334246f1b13d91052ce6e1b38fb7d16248fc4258d81236f96",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "f70ed5928ec4f466e4e4ea9c476838679c0c7313180723c7f9440e6a31eede3e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "d3735b3861e9e4dd8f2218153991ef436715feb8bf097494ad8fd282f7cffbe4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "d74a9dd52ea9cf036b367f77b4a6b90becb4dba0a0792a9c86a4b8a5817e8176",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "729111799ecb4c78ba65b68c1f6849566c09dab67af9d22925bf253131671566",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "797fcfd9862f6f9f379ca8d0472004303dc5560cdcbe33947962ae05a9ecce71",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "1964199c4cc4de136bf96e1fbb93419680c7c0382a95c17f6fed7e021e49979c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "68bf50be7613992b4dd6d1e105414244a3ed0b319694e14af68b6cf8a14b439c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "cfaa3d40e7523ee11a5dd67daa47144f3e6370d58e60c03ddd7733b6e69b2bd6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "b63109d478f9f40c080d76abdc78196da4e740cd07f069854a5be853b1170d71",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "61c0c1db27edf369ecf5089b51eeb0e68402ea5694f2327a6729ee6795964714",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "b06bf4a023d1b9a2ba4f4fcd59009c808a2229a119952ede16b2c3dc21afebc3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "eea7cc995757ae209d15bdfeaaa5c5c107eb52292bd1ac20797204ce5d5bc9c2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "c1661110e947de365101fb3a51cb9dcf7b3e0aa2801355255a7ac485b67d4df7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "9b5af069795a16dfd756d471452e29f86dd4d898c6ab8a5020af05f5c5dfb5ae",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "f560665dd295dd56903e6b9ec9cf03bf6cd43675982cb400db7846655393bf15",
+      "summary_sha256": "2eca448a3865c882968464af1e204586398884b444af03a0cdbeb4f599f3ee07"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "7397c8c00458fe0b170df5a96e2695a1b11d922acb349ffc00fcebac52573c1c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "f3d75276349a68de20a06b41b645a8d2de264b5ca40d03aec59d26ac020d3647",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "810aa0671c9e0864e8766790b0b3e57d03205c84dd7c91475339891c126b494e",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "73d2aa50ac0078a74753de88769a8ae0202f0fb18e8298401913b055c9c4c250",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "57e09b7a20b5524f77bd6646227284bfce28516e1a082670a240cbb0a8b461f4",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "e0df3718d53762e242dfc29bab3f88676a9dbf0bead721f5a043bd51f191e47b",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "1063559dc9b48fedb8e0e7e7503dca7d5ca3f334032f868b49ba95ea218dbfcf",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "eea1c5b6fd14b806f14c205b760e27153ef209f362b5e845128231d6717179d1",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "4f3fcfbb0915d757f51f021a744741a3af27fe13ec004cfa85ba32780bc2688a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "2dfad38390d124731797616c5056925b52ec8a4e1f155a84e6ceba8afb530a01",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "8dbf6d6a3a5cc4d73876de4442cc8612fb3a0188b8ebd08c7149114a8d7364fa",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "815f8400c0270330675153e1631579dad7559a86088d5675a8c9dd512677af33",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "e5e7189e95a1013c675c5c0600ccf30e2f466cf161d9a13988b56af133a758b3",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "cc2b52465e1a87e534d72e44312c532718bc38a6bc3bda3b7b8f5c19f580c390",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "fee55c249df53bda21ba093e806d32132cf869d8421ec400c667a59c2a73cb2e",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "5c1a626a1eaf5d5d40571390fb7fb97b16a07414f85d144b13eb78f06b71d01c",
+      "summary_sha256": "712def5bbc395e095c023761e35c11b77cbba5f5d41d83cde10b5e6908ec3e9d"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "2f20d4ceb985c1c2791b343126870a2cf45b39fe921f9752da33d231c92bd502",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "ac09f715955fac05af70845cb61ecf0f646b666494fa15ed116221e12dd3fcbd",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "51a4fe7176c1ab28366c06d386abcd4998d7080f4e2e91ac134f456f6c655308",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "b442ab9148a993ee28e626bf7eae3c829b923fb752672ed8530a0ef02cdab803",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "f5106b852064615ce28aaf2534de12189f9f509bd9ca2876e9563e364c72e210",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "dc8b22d705f4a0ebb4d6b50d7f4832b22efda88e3f18d5fbc09a20b7dd00bcd2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "ff0ed9457371405c796a9ed3438c95cc7b1588909b2fa529838192d17d5cb4bc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "63ed4cb2659c54e43418041c9606515d9f300936935b731b59b804e7b6d0cad7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "20b91ac88b641c75297a49d00be68f9d08709623377d35a40dbd37b8a8c4d68b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "c32fa79bb18a7434851d6b21aea9dc31fcff7d2b5dbe86836a5e0cf81a57a7d9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "f0d71ca4125deba0d30a76bd09fe8d70b81e45dceee1e108547109467bad980a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "3c7c9d8237b097e3fdf60dcd5b43b0912693022bbed8bddbb9bafe9240057e87",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "d02f5bcf1f4a0747b1400f03bf1f00ee23cd42276c2e4c9ec2d1569cada1a682",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "34c575b2412e52ebd318c48c0a57948da06063590b780a8834032c450a6e820f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "c43aa2484f4dd572fce72cd4b360acaadc94b3a0bb2dc63912466a825afed573",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "178d2d624c8de9e4169798ed0190b9d84f5304ae58e8d8a882508a20031437fb",
+      "summary_sha256": "23a9d8b6690000c2438558580733fe4c6e34c941897ad3ef23f241859218db55"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 6,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/dtu6",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "6b0c1b57b94490f49f673b09e4bb7edcf48443e38cc97d3643ff1040a23cc30d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "5bfc05d469555f9781ce0602e656d331e2db55a1f112e4f3f0584a9a89409040",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "2f80daad58b74b0d56424d006464393bf0c149633a942fb5afb83b39b79e6cb5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "64062e0193b17c3c3bad6b51fdae32025abc65d1d53c1abaa5a07d915d19eeb7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "cd7d9d639c3910821ba9295c55821f587c1f3af4ef47237d6efb2afc78c34603",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "e80f3bc8fb553f5f02eb778b02a630ef6aeae97d779f409a4fc12560e4f2fb9b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "3dc717feed6e647c1c715ba2478854b43e61708baf739cc9febc020214cc3f37",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "a4bea4e1d38a7c2e8cf15f532e40256f37b5630580a7d63e919c36e5facfc958",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "de1b289cdd3b4a873e461e4977bb2447146d0633a439041dcdde28693d045248",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "49a2f4277faeab2946b201497112256b62bd71fb26f476f169104be5959c3a0e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "0c47b1fb5f83bd2f1d2fbe4e1729aba61ba7e86931b1b2a1484eaf784a91d643",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "321889a98a53beb43240a8eba52a89f03f4c4ca748d1ea521c3d9866b11c9818",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "1c0fca2b8c6ec3ef89490bf558c9efd4a6347bd8440c2794ce8b5fc1760ab146",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "931f132f90cb37176ac03ff9b90915571b1706d6379bf49866f2c5dde704ff71",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "63d415cfe4a5811aaf2f2208ead054f7f0fa091ab4e2ecf8adc630896ca0b19f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "3274013c068f05c632cb20e3c917943d7b97887b7faef63ecca9cbd715ea493b",
+      "summary_sha256": "df3592d32e3fabab93ab3b8d682d95acf4c4006120b9ea1573d546d5cffe20f7"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "b4dd6edb78dae40c6bbc2504900a290d6b20473bf26e59ebd00373c1cfc15239",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "5a263d1852d0d03067a6882474c3d9397db70e58d12ff292e09e6c3cc2838c18",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "5ed7025c3c78d3687190e5427e9467f20621472fa813588e3118ff0d3f348027",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "44bbd549d571a69825b53ffc63ed4545bb72f10cad7235f6b05fd5d87056b652",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "b62902c935b7da1b0ba5e1509c69629196bd96b28b1c34f78c108e44ce80a8fb",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "1f0f16103a3733e96f990bd71c48fcf0c00e016f8c9f7714a23bd702956449e5",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "6997e4205ce49e1528f8bc114daf59dd73955df113db8b5a0d05ff660e28aba5",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "d34734499f9f6baab4bb0310bf17719edaa1ca06186986669935872d55755efc",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "f0577ba5f4675877ed0699bc67111fbf26fc97d75ceb41f0622530e61fc338fe",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "0ddd54166e1709b38d2a4d21e1b96dc2bd4b189d2a750a88b5dab31d96e8aa4c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "923f2576386a4fa0ab67fdb4d7fb2b105d50727cd196492c66a963b2758a31f8",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "6c2cc4ed266014530e4eea8584492077cbb81d481a56b96838eecf195fe33fdf",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "4cdad92989aa760af598237cb4fed30e3911be008d2b545f01c43ddb1df9a7d2",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "023112bdaaf758fd05919b67d52e0ac3d9eeecd0b778430e162d029f81a941b2",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "ca78ad3bba3d4035c907b8a61e5e426010a6f7bcf2e3dc7ffcc4c4ad83c89f40",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "31ee3aa420ae6fb39ccc1fc337217f5ceaa3b4ed40a381b8c99dc791104f2757",
+      "summary_sha256": "ee08d4fcf60dc7edcb0be97833e2640e8f2db0e3852bb1bf074a9c3af220555f"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "b43b1d7b2a37294a0a03dcb2466efcbe97c430bf0a2086024584d56ed320fdde",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "07646e94ba9f4f63ac5b18757a050867adb24e59215702dbd7c15dd68f383c73",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "96cd496aad2734189c5c340f9da43c41973e669c0424ecc950021abe6512a518",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "7654aabf4c448f3de9bebe3c1b646d9aaef72b70cbf3ab1d2a3315c0e1c40d81",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "779cbbe4d7b24e1c3b26fb77f0063ede306cb457a7bd66368f60b32f041f2c39",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "5094801821832fd609694a1146bd99612843d6c47c1444575c2a04eb928cef5d",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "e8bb7b35348c5b55ac133af2daa26388c19f2c008f2f32428d2c3fd6215369f0",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "e41fd61b73c764d3887c22a8aa93cf98d3590f7cbf4f0f3636fbb241b9b40d7c",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "b65d5ba132d2993e0da37ffd756f347dc7d55802dd29915881693c7182c5aba3",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "79631b3af2f384c51e7da829efa49b8dd4e46c1d5d1b04adc5b38979a3f28d6f",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "7f7faebf95ded0d00bc0dbef3e164f85f93e9296d9b23670016bc322e77398f4",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "6f633e05ddb7a8a29a58fc38736d5a62293962b0afed6bd44f5c616449e59cdf",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "261aa66bcf5319266fe288484c2e88ee8c686aa1a385ba5510c413e940736c38",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "e4494f5c86ad976f2464de30fd9bafb2b1d8f5f3ca5966a738414048e9429ae6",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "47be1af32a55f8db083506338ff38ee78040d385d21719d6984b83db57c74352",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "c7f979d148ff9c19770e5c495233dc9cf259e8d37fc317d4dd0d14dd8730c360",
+      "summary_sha256": "296f91729c537ebf27831e1aad48e28476af893f70f4c17ee3e02a154b9481e3"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "99b5a39d9b4165a9069cf7e48a2bf88a5c2880fd83128a55b7ba91782c09dcd7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "c974ffc05e976e6445502c32d54ce615d3c8dcbae05a428dd6217407d59133d8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "1be5a86e1f5378cb0e0581bbc2c3e5a2620b70ba2dafa120ff52c769b8cdc520",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "ac784888ff9493fcd9a22c2d588644ac5c4488303aacc80f396497c2d587d75c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "32578184bbc88195c5732cad76fe1e0a5c025e807c9bcbe8193ec3dd89b46710",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "cda156f3ca10844089546be11a00647f866076404a87b1611e31eae8671c99c8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "a1f0195f5fd994ad85d581a91a57c2c588a0d61b81b6e5f33f1161ffe7e7d7a0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "c167721bb5eaa4dfe95b8ce2e0f10aa61686cf4684e3ab2e92330ff808c2ab57",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "93c82603d8880909bd2c4dcf283f5cc5f2ac76ddd37b843b5b41e27b95315cd0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "d42572a8827ccdb78b057bf9901f0450b6eafba82368742cef744d4c077c7910",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "ced33439b7a2db9755c5040645adbe068ccf37a5e80dec933f0641ac6e743cef",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "5e640f373391c76fb2eaa688a02657b11ae2c342489ceee5e700ae1d4098d590",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "c3db9ad4c48d15d379776f81dd64a25180b3eb2547e91a582bc1cc3192c5096f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "7145756db4cd9fb26ae259b0178cbbcc4891f9d9a350807307e14627eeebc202",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "47755fd13ff2b04af3bbdf917f050498bd2f75f85bcd599c31090b83a45621f9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "db9200345917c88d706307decae75dc8af102f8a22ae2cb13f344d1ee841bcab",
+      "summary_sha256": "17428f09f7d6019134213a03ac1a141b6f90ca747be0f99821533cb1f85615ed"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "834a27c473863f57df88d8009e27441c3548c5f8b25f3b0e78a41deefea489b0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "10b57dff5921e2be5f9680b02036e4f386fb0c68172be602d35bb649dabb6bcc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "e436ff0810743acd3ae483b4af1d430d2c92d16820992fe9c0f251e7b8e702e1",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "22982a9d16dd676a84f6931a3c48dd0448b5b9e3233afdcf4eb4ff25d85a821c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "6960bd5c10915b216e43081b28856f507b79cfbfcc9c28409236fedbf7544714",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "b32ce38c38a2b6420cb3a0419c525decc819a6bce3bcd6fc793b19f1f00f013b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "3d71f939e7726d975c0947a12e0a63ebf52779512f144af281c75e16610f7199",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "6b8a7b3393ed4717b0bbb9dc1dd97fac6b030738bca75ecdb5209149e09e715c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "c96710f99b5121448761167fdc4ebbc87ccd51f35a033d040a9a6a161382a824",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "39798de6e4d071872e87a110c47318ec5f390aba6ccecb8f44434a12afffdd6a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "369db275ee71682eafaece7f9e24ab41e1757d4cb50c9a5c427c690514a043c1",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "24b622c2cc76f09ceb01253ef0a2fb62e09f8131f5db6a32fe25286ff4a70291",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "76db6aa5eb008120abfc9d4f73524872115374a1a03c62e576d5c3c385169c29",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "686f84dad575417d32d3e8daae03b7c1bd93ee18dd5e3b019535e3ce046a5a33",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "02a99e83b6e48a9e662c80805d4986f1ac90f93a5b0f8e8d6b7250f5b2cf280c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "b3a7129c21081c88a952933f88b5fad1df5c91bb8097c0e7cabdd51d4adef44c",
+      "summary_sha256": "6b3d3d3e65517c2c44634ffebf29c6f372fca86ce26b2fd206cbf537d5335f7e"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "4470a4415d7bc62548b1954972ecee8e06917cfe28077ce08621e7b2527fe8b9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "d41544006135066f42db252941f06ff608cc627ae8438ad6bcc4af7688e739ac",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "a0ce15db0739b3ad960ce2bc742c40f89366fbdd6c623876a36492030fa6f0ef",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "57878f87efb4b7613c686aa50f16dc74025e53097f648a02d9110312970e0c59",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "635b004a929ba1bf55237e1c8d8fd827e2114a6554f91b596d8e3e17224be22d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "983472aaed392db1771a0943026c24a745f3ed51179559af28ded16ffee5e063",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "86f0f842835392df96d61ec187a5d0a7d6e6e1516f9a5356a0a3b2475a32b2d3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "7deae15a0a26ce74e57560c5526bcfe0deda985cd5772dde9f15e26518bb538b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "125d60eb6628868e4844277220c56b853c92427969c94f9a0b4d11c08161983e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "1600f80578bb774604003f8b6199828a1babcd8baa13bb140f106870d7968944",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "fd453cfe2d81a606d16dd0efe3a0b8967c44db80cf1a2fc0421ad98efbf9f178",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "d8e0e2af289c4eddb243c36874566ab13dd440698e19eac0c7b41c977611e866",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "71bec3fc831e30ced60a6d8955051e507d724e0dcedd64ca8d5b0b2b0309bad3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "34ae3543f19a498ae61707ca2b6b6496b1d165a3defc49da623277095ce57f9d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "4bbb7d040bb92e6d290c1549608e0d3d6a15a35cb37f7716d79a0c8ddfaa5c30",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "6cb9d5430edc2ff6ba0defd6f42cc6f5b84a75970723e61489d35c08674e59b7",
+      "summary_sha256": "28a4b288cb955471af7149a34fdbb27376fb8cc03648bd0a5324b66183aa0eb2"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "b1f7d116407b422651bee11df262730a48ae5af80dc5b86cdd8702840c6492ce",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "183e28ff44b25bfa64e16accd2b526b69b5c0ee1f1cc67bcebdd2731fefa39d0",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "969b4b55f6daed0a04e45bd81ffb52f61c6f2feeaac16ec0b667388bc49e5720",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "8361f3758c2988156376aa7e80fb7992f8bf0a7d3e2937edab7467aea4861a79",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "29ace9a3c26e6b3498157ae43fc6dd53223d8ac83ef93dca3621c724d76800de",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "1a3459f162b61e817a48b50d5e35aa10192f5feb367d5b097bcc27648cdc62f8",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "8db84e2eef5c93071cb00c578ab8040aa28234461719ca2b7eee8e1e09bfea28",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "51b2aa2fcaac94d29b0b0fb987c8f925648fb1a6f3d92f8e806a6fbc6cd38c38",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "9cc541002f8b7563031fa11a41107d5c8f4858b2f67a2984fe478b6d66319343",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "47390a7a4b6f4a30a80386e300dce9f871c8f05a7f66d9bd6a3aaa473a27b45f",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "683ac813ddb163d483fa70b2164224cf668961622f922170761529d757ff47a0",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "51359eb5d08c4e65ea63cdfb91441d28db09ddc0c75405a79e5bf9dfe5c3fb2a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "28e43b0bc52a9f2205c9c540bf93c3946d8e80f07558365fff2c8d5149fadbaf",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "6d9d12c334c417de5406a2a8ee29281787542bed39ff2b5fffa7e4b8a1a8c78e",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "775c72723bfedc2eae4d0bbb732601a3b447c80e55e39299ad9466260112b867",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "5539dedb490c1962a48493163af490fbb1ccfefcb9a30b37e07597b08985d21c",
+      "summary_sha256": "c05106c287e0b00281f486f20bb53dd11b771e7f384c460d9e808fab488229ba"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "4d1987e2890e494b09da8812d49e7bb3914c6cea4a4cfa01755da2f17809f5fa",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "dc6983e95b3d0d107aad6b18d2c792001d12577791973fdcb8629622fdb05faa",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "e3d7225cddcac93c54556a07a688bc97f6a3e6bdfda574d1984c13a0b9f519f3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "adf608ea34bf699773eae3375a3eff0e5f8052fef58a944ddc905e0d231f031b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "c553b7ca5a5d978a19f7920c10159075832b036d5c1594d80530c73fde58e9f8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "4d6da9c537a3ae950a800aaee33035e7e376c6a604ccc9b51cf58bf69fe5e4f7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "e5db0cea20cb657936e5e7271b619f77fe7d7da1603f2aa0db984d7a4677b27b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "23a31bd93dc32eaff6e6c1061761acdedffad9c5ded4c4a1b8c503500ae1bc1b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "9495d489e618d20674839e30aa1d2d2a86d12c5abe6e9e7cfe1853626b8d7582",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "c7d8e5326c57383dbd5dd04b4d9b2db07aaefb443dfe0e00ecfde39191af8e93",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "d00e958e26a6bf0abea27fdfe8a77ec0f834b12a45d0a89709f26440727c393d",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "99260f7452643ad201496707a540c63f164d05792f492935b9bf0cf359d5ad2b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "75529042745896fd24fdae6851a6516dd9bb63794febc0cda86ba325924f7fe7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "af1d796dec1bd046ce44e92074b619eea64bcf0b2d804e3c64b9fae081d0f58c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "2cdfcf4e86302310260e0999135dcd9785e1194337d88351572628d92663c668",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "c62a3d4b19e7ae4ecb69ccdf46d091e10344d3dbdd06a7da3a0db69f63383313",
+      "summary_sha256": "edc39663a0c3d2aa67c1bdd277c5a9015506491a3a45865223467702e678eb02"
+    },
+    {
+      "dataset": "dtu",
+      "n_views": 9,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/dtu9",
+      "manifests": [
+        {
+          "scene": "scan103",
+          "sha256": "699dc64930f0bcc9a07bcaa8df69a7e6aefb8580f167101b1c603f01dab52116",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan110",
+          "sha256": "a88439e1d26500935d8592c3df9168b9ac019c761c3a06b8fabafcee8a1eb7e8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan114",
+          "sha256": "3d19113d7330acceffbc91e3ecbfad14d4750ac956f1111b8124f270dead2af5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan21",
+          "sha256": "0765a1a3ba08b74e1530cdfba3609d49658e7716660c769147e871147742ff9f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan30",
+          "sha256": "d9d1ac11fb1123a23e2253e89ab4540d1c739c81af4c05dd409843278b562a8b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan31",
+          "sha256": "35b60681a64206a0a6545e0f9079aae2edd2726f5310fd1b27f0e970b149bd73",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan34",
+          "sha256": "c9999480ca54b71b6f204897077f8e444fe88000d94810e3667db4d172e91ae5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan38",
+          "sha256": "42614bea831eef61eaa266a897327d192399cecf764bbacebb7c23689f5b18cc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan40",
+          "sha256": "ea0adfcd82699389508328283147403c3e0697e4e28c3a659f310c83207c715c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan41",
+          "sha256": "d096e4afd5b10e919da3af19913eabeb18af6cfae98464dadaea8c6c77863a43",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan45",
+          "sha256": "7f52effb2b85cb244092f25a20a6134fd697867144a7225d12b89dd90d01d511",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan55",
+          "sha256": "72971222dd3e28a4f6e591f270ce9a1b467568de4e16202eb2095d95de4152ae",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan63",
+          "sha256": "429edb4df1540f319b9c6c139fca131172f9c1093e8cce617cadcd98848e7cfc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan8",
+          "sha256": "611e4f5d0fb82249bf77c2dc64da3a5915966a1ddd77904f66fb33e10c01f2ab",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "scan82",
+          "sha256": "64256faa79af37c90f2d0edf42c0610815a8ae90cb427dc8b625e865db723380",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 15,
+      "per_scene_sha256": "d7c743ad36a4481eb28dbfff77985c0a44cb09a4be075265c2f0775f28913c1f",
+      "summary_sha256": "540a75f37fb5898e5cc9011a90280a91d0361e55864148882bba4aa308aebc01"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "b7168fe0fa250fd1067d80bd2633e13cfe2ae19d3b6696b3a9ceebe3e2514af6",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "cee4200810ab87977749248ba113cba1c9dd66b9fe8062660f1d99009b5f7c9d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "0b65949e7e99528356266fb2fba9bb8e6cec09ec69202780b6874a949d4dc8df",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "8ec40175009a2d18371aeb4c04a85766ef604ee018e99e072737eeed930f85a7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "41e0320d37bd889f4839f904fea8b8bf2f3210b883ddaf71447066c93f56794c",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "fbb40ef9dd19bb0ea5169280780260cd2ea48541eb48926935559961817b071a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "f83b45ee6efe2ea95f65a35cb7804e16087e28201b1dddf851c8792db4bfb363",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "2d0880b56b0d01a95f8ca8ff1070615e329322be19f6f8b0d835fc3bb5a006ff",
+      "summary_sha256": "425fc74bb8fd1f2bbda1c70a673ae3da915b94c2307f975ba8442977231063fd"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "e74b69503d43bee907075315eb54cce608febf96b80be8dae271a8dd9cfb24ef",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "3249bbfe8271f334562e122482a1bc48d5a0c83a35b8142ec05196d14c900819",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "0dadcdd542dd013fbac319b7d4b21c593e6da1fefbe7895c5abe900974e4aa7c",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "61be37f509f2d1a5f25c7b202b346c70be203b26534d52065690be4644151fbc",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "5c66a34ffe8a85bfe338a01cd2881ac2132c0c7b6908c7ce20a056bf18ead91f",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "b995c26b59e400cb9622df4d9a1f1c0d3fa05335aeb6a355f7afc1b27ed263f5",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "68a01e3cd1c8bc433d79bbaa9b47dd0e45fec60ad5c370a4520bfa366ca8ab25",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "a6258889ef7fadaeb72b382367a6e7203eea1f7fc4df50b83dbb5c1958878aa6",
+      "summary_sha256": "5a95f8979cddfc5942d1f86659ddb28a9229f6d8ffe39c4cc198da6361a18cd1"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "5c078e69f8ada5a51613162959e68c515d556bc80010fd32c03b4bb4a02753a9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "809ee60db2eb2b4358e8395392544711e7e20be482aaca92682017652ca9c571",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "3fbe58caadaadfb809beb9aecabecf2e1c1a3a71aa9ce03115f16307fee88184",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "9a4ee915a27c2ad57284834881b0fbf499c2cf50c4cfa8953f3a651d803bd1fe",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "31cb5015c5b2a448a2e2de8baaeb53de3c0065f089e822aef0a7061cb24cae0e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "102c4a168951d550f47123f54b7a3d468e1f7b06dd7d5eef62a9af6a75c366be",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "25e733e53060391b14a87de3dfd1cca3bfd668428ec71203f906023e35eb420c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "22eb1abb9652e2bbb3a57ccdddfaf4374786fa80ea86b22766fa49917c47ab4b",
+      "summary_sha256": "390bab69fae02dd8a0ab1e536c1f2be750dd794230f6994580806bb8b2db78a8"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "58e491d86bdbbfd475e5ebc84fac349df89c26e8d2b4a4fd406a505ace7425f6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "fd0e29a6b92443fa273252130d35ad5bcaa266670f36b675919eeb123d91f9d7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "5a9f319530fe7774d257ff2771a2cfb9375838557238f0d4515b2256bf169ec7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "03e01c38cbab6500f86838d5653339099cef0265821900dcb7e5e02cbb6fa777",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "92fb58f4239187683144b4d3c81438db71b3482d1343a2f72feaa208701752c2",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "3974c0e6400808d3f9e559002bcf233dc68bb0fba5316e70cffbb353a7a926cc",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "0a9ef1fa131f01ae802a2300f306e443d4e82d0f18feea497ac74c0a73941e59",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "cea0b2498a4b4399b17a24a22539f4016850ddee0255afbf2dabdde362a1baeb",
+      "summary_sha256": "c3a1ec3fbfae2c3d94779018128f9b45abe87ac444f326fe08a7c09e349e3112"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "8a0d6eebb726ac503bb95f9a025506afbfc62fb194fac82228bd4b131c68c596",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "c118e14c9f896aef025b7c297a53f5f18bf8e92f8fb08957d56ae22312d07f18",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "aa40e7bed7537662d2c1bed818ea0f1174e9567c727ea446d4f9b65758bb2758",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "3c967889a55f83506098beee083a2b4dcafc71a9ff20853f7d11558336f0c356",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "c9cab1c2bccc2568b94e08d7d56c72aea057839d047cc88d3b0843728c0e78cb",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "e4d4d099ea8d26d4a8d6cee60e6f3094b6be3e7d85765769554e87e77de7b29e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "c0f81623cd2102ac8270a69cd488ec97dfd5139639a453f4d3ba09ed322851fd",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "95a3c7547868a0b642b3a9cec5f2e65adefb084ae3dfb879d06fb9aa7ecf42fa",
+      "summary_sha256": "7319c16d3f181e67624f44f55b68d7436069917ba4975c3225e63c8591d893a2"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "e24b4333dce76bcf28da3036ac7df560014723d6ef80a31920f528577bf7cde7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "6f837993ad1d4dcc084d01b0b135f73eae73167deac5b2c4bf7b37a7eca13405",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "837ccd2fbcbdc31c5ff4e842416d7567b59b05384df4607986a3b40a91cbd727",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "faeb29ac1e9fd634e3b4d11995f1d132ea0b1e0d1100f2c70907488ab369ac9a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "d183b240858fa68239e15034bbfede77f8061b5b92f8a06996a1f5f69819585d",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "75c2cd7af005f23320678d2c0da535fc3b8bba23c56fc8e5b226b18582770898",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "8bc75dbf8081643f834213bb6dd16d24c162a6a9299bef8c40a4e7339554e55b",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "8b6fd396ecde7d13bb4e084b4af984f351fe9581d2b27ab6f10558d19c4ac279",
+      "summary_sha256": "eb2a1b7e67611e828adaa707b25bb1658bc7be6f2db3310a815f7c31a9379d0f"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "490ef473ed609aaa2090afb3bb9be4464aea8667bb69fa999c697d29c2456fd8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "b2b91eb59c9d0eea99c9de777975bcb95c83605fb3d43c798a7995cdeabd02fd",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "e9ccd72f96e9a632dfce3632538012b73ee8cfb7ec362871a3ae98024e725da6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "a3d1f4850cb86194bc6c49a5e789c51882cf8d875b852a6d42bb03d49923a07a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "88b5c98918adce2f2fd1534a33ecf13e683846587d6de384f568c48f7b12f5a6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "3ee0f0f86fcbb3997f4807ba7fdba95176d939eeed0f037bbf85384cdea47fd5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "01e9215984bc758de02b650ea010cfe8858761989a62e7efc022dc40fe906ce6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "fccee05abee5972b8219923caee331298ff046200e3bec8e74baca17454d82a4",
+      "summary_sha256": "2c2bd8b9d30d253c906a55c25e1cc6e73b64e51fc66a45abff0f954b5339db8a"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 12,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/mipnerf36012",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "8c4a131fd2e9de1a5aa1e6be5cffc033967b19a69187a95ce39f380b4f6118b8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "985caef99b486cbfb2ff28868ea23c00611f6cab3ce97b5deda306f33ddc2847",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "b312dd57b3d7eff47b66f201f9ed9680f660f7d2de2c5e07b21053fd32d1b9ae",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "ac5cd209bb3673a9ea7f3557c0a0c58e9795f57ea50fe12caa2a5eb629f71fd9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "c7dc110eba502be9669b45082066275490883aa88d291fd3fa500ab5a5471a80",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "90c94c1660ce61040b339a6885d56af2bb315eba0c5d46bc0d6680a6aa7b9960",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "e7216e0ace85483dc4ae7a4d891715794d9150af297a0353c95815a6b8b13bb5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "aef138ee0d50a989ef7539c63fcae759a25cb882f6099fdf26f84d979643f67d",
+      "summary_sha256": "d5fcd3bda70b1c7652d928064f715f4dad4269fe42c95d8f0f0c4fcaa010b652"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "0ee7c416140b5cc84c769a85604edf684304e5709181105c1df6de755df4fc7e",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "3742b9d3b931d3e1f35cba805cbb2bbaa88d7f2e5383fa3ead2957e4e47a67ff",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "7970095f7695af370ca995a418dfd8a70b51254a5c4658eb82125064b285adea",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "edc8e6d4eb148d59bcd43f79892e903160de986db49057f84a7b854bf907d3ad",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "a52c017ba186700112679f32f8092eb464308498a27a84a9768b5a333de3a36a",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "a911f7315b76950927069cbd7bba94517a76ddb7cab946c2571a612ab51247aa",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "6c361ef47b5fac174a6aaa0b5b749f78131f0e5b6b97d60708274bca5642a6fa",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "03c3a07d308bd7fa53e79a7b9fee4ba7f5bf3e5acc3ef44bf213757e57e0bcbe",
+      "summary_sha256": "12f5b53df8864ddefbcc44ddc7dffb10d040ff07fa6758249e864df55d37b0a8"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "complement_only",
+      "source": "output/ablation/complement_only/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "52925d8f8d32f577cf287d4e13f60ae85e0769c0c6714584e56ec6f804546276",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "709ac829324b0ad4ba7e72ccd954b59492c00b02408678376fc6a57996bce908",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "40d08c115af654b990d009d98516091975a247eab4ef86eaca4f96fc61b1fca0",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "a69748b367cb16a5255537b8d585520e94cb667fb74d7479e58923cad340b8f6",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "540882bd57f983041caa0bdca4aa446a447f50d080fbda4f6305a5774e594182",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "fc3aa8de86846253d5e42dabdae7bbf4423a4a54f247d4e0d198d1388367a4c3",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "1e25b7ed55c2f526cb9b94a7eabba1fb6bfc2df730452db19ce904e0e81e2599",
+          "git_commit": "372318efad268d2b9fd89d2f3112ed73e4663db8",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "5e33e7ba8716c3eda5a056c2300c451028b1d3afa6e108b23e12504ad5dcc6bd",
+      "summary_sha256": "37104229fb46e3adb229d60e23fc8c1da1a2d63e124e4f59a45e67ec28d94991"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "e2495d18232535aa67834352afb381b7c3922f2457a17c421a0d02faa6c2caf4",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "293623cd3cb7e348427b9b9432e87ce408a881b5ee81147ab22bba20252af9a5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "ab93bf000c738bb34d786f8aee52b1690fe5526734ecea37cb14e8f41a485e18",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "bd2b72445b75768de0e7a9dffb4bf2bd7611b611a8a09d362af4f01c7e574f57",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "18f7f68face87d7f22d6b7e07e2b18f5ae639cc2cd4ee624495a1866dd78755f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "64d6b73e3ef1d8600d86aebfda620fa7312155983f8d5a7aa0b93091c1b554b6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "ced2bc2d1fa7fd2d293dd7120db7152777288c9842d967f60d1424b98830d807",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "8632ae25e518b775d21fdef091b0f84c438510962f847e04536c7a67f40c08f3",
+      "summary_sha256": "a4db8e6980fb34b9aba2f7ecbd3e48748c7841aa549c62db92d497dd4c65c377"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "2beaf1a0a4cb1a19c8cec3c03d442e478f271584aee0966917ed7393cec196a7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "4c5c5536797578dfe997622aa18d1b29cf026e39a2a30428f2b22d8cfd18e414",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "b7eac41a1617fe9c57c883c5de9268edd91d32d9fe9a85ac83d253a8efc5e937",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "c6f249b9c1cbe8defdc9523ca71cdf0e588142ca4390e56c8817faa10ced4166",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "0e8a862fe0f3e0fdf322e117bb6facd80c6e3151ef2b769edb0115164e1849b9",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "c6d57e10fd0ddf72c386a6435f176a0361bdae960983c7234765b4c16d160e83",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "b2f8e92ccb1c159778b53c35bd1c474ff1f2bf98fe4b05aa3a7bacf08b590737",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "8d9672832770951154d8acd0e1ee1ea1abe0aa7d8fc2e7a33628482739d594b8",
+      "summary_sha256": "73c8a0f1cfa57a805f99933c5c286f6f14457ca35adbccf0caeed4ca2d51cd01"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "complement_egd",
+      "source": "output/ablation/complement_egd/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "2d618e68ff636f21ac87463a6edf6441be1c2be0e11feb73c42e27153990b89c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "eb94b9fd5403193b061db61a0d737ae7536d8ae85807ea7506f5cf8e1f9d848e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "ba8924b6cd6e05d9f0c3e81c748b25ed03948082672d0d7875374b4f550b488a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "ade44eb9a6eed6810fc7e28e91697a9d916dd55347b1e5866ee3b8d84c5d8ab5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "138f38fa3042dd131b951dca85e8e9183ebf3ea81b131c90f38dd34e380deba5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "5173c3412678161526d90198b6343ae50e5742c6b167c5af7297e5b5fcc92aa7",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "1ee72af4792339fbaef0017a8bfc590bc7a9454de6cbf592ed792a7eb3cc1ca6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "7a27714b72ec515ce257cb8c93898dbc4f3ff6f7e419b84284de540378b76651",
+      "summary_sha256": "664ae80b7d9f7281bca9388223d4376681535035a8997cf552a4e3b3425c951b"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "complement_dpp",
+      "source": "output/ablation/complement_dpp/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "1e882a0e1437ceb67402a986d79770e5b6b86269cd134598deaa0cabc047b1be",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "8b768a4bbcb931623479e93b51d23c69a19f4e285f2cab9b879b854bd14acf48",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "66de120e02dde896b261029ebcf3a50cb04d85af04a08e618ea9733346ee84e6",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "894dd7804c305ab2eab12a8fb3a725afbf389321a605b2473be939e577d71e08",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "cca9c251c819f32fae3410b50630f309fafe92b3098cc02a77827fb3c7cd5247",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "9813d8dd1f6a794a419a82f8fecd4cee023208fd22ff669ac6b44e9acc788339",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "9d7fdcca5ed052a27605f1c1e3afabfa28464cd83f0f7cc426e0f73ebb573129",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "1b677f2325e764c3ea98f458128d3c1d42cf7cc8ae18a5b828aa128d2fdebc79",
+      "summary_sha256": "e1d6c52a3f197204e04d5bf19e3b33de8e366a9450865ed09f10a446305e4fe8"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "1fea769236e9a48aa9842cccf9bc23997e21080e57b5f9e410bfa2b467b7302b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "5e491b07e3f8bba3d2089d83bf01b33a6f424b7c41dd40e920dd0b8e3b57be8e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "31617aac7b40cdcd267f16a8949df5ab638f69a78afd82591b5a15675c5f7a69",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "e11ba7ef59365754ad8a61093dd943b818d1df101952604d60e0c3fba8f441f6",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "de9f816dee179728398ee2787cc0153be85e4f64eb2e7d1ec6b2e24baf5f5945",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "be28dd92fa8e30be6aa88f4f34013ca581f5afcb048d02ac6f35fe1dc3ca8695",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "6a0861e4b4cc6ec55f8b74ce6b748648337552181934c133a9c1e92a3abc7ad5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "9c2f01da117a2a5f93f370ed5bfb03596314269c20018c2063f8f8830836adc0",
+      "summary_sha256": "f5e359fbea540563cfb96ccb62a966c6d91dbe836afe484ed7b0cc8368759e1a"
+    },
+    {
+      "dataset": "mipnerf360",
+      "n_views": 24,
+      "variant": "full",
+      "source": "output/mvs_complement_egd_fastgs/coverage/keep_base/mipnerf36024",
+      "manifests": [
+        {
+          "scene": "bicycle",
+          "sha256": "dd96eeee0fbaa3ec82dd1d8238940c9cc3a88532df816a9284aa64487005694b",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "bonsai",
+          "sha256": "6b3c5c9e203e83c265c4a8bfe969d2a784cf6ec9695d8caa3be703ef48123620",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "counter",
+          "sha256": "4eeca98ce6a232f6cc8c0a8886629d52d7b91e4a59ddd67cbe24e58482775214",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "garden",
+          "sha256": "a4eb68fd330fe37487e79a8c3cfe10915e2872a68656b83d0175fb1834d133bf",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "kitchen",
+          "sha256": "a550755ef180831b1f26aa1305a08f0de0d1aef9270df36a6cdd0c6af5ae2d35",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "room",
+          "sha256": "1a2616aef87b75937fb083a899de33360ccd518a7578302ce73b0c6dcfe9d5ff",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "stump",
+          "sha256": "3652def3fe4179b7b9797c697860a13638598968c9207d465b159b494a5458e3",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 7,
+      "per_scene_sha256": "24e1930cf46fedda455dfdf590047c79d89089146e4afeccf41614b76ac5cad6",
+      "summary_sha256": "b529f7264caef89d5d87acbe1a17a579332280e2be58a4ad19dccc75edd36d8f"
+    },
+    {
+      "dataset": "blender",
+      "n_views": 8,
+      "variant": "baseline",
+      "source": "output/ablation/baseline/blender8",
+      "manifests": [
+        {
+          "scene": "chair",
+          "sha256": "a99f80a7cc53f981b0b76b8cb1a2b1d3251f4817c62db7e576a92abd27029889",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "drums",
+          "sha256": "07b7239851fd25336b2df020341657bd714fc270945ad35d403c16b0b05430ae",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "ficus",
+          "sha256": "b73f978a027d860ff49a942ccd4cab2cdba141bca54ab0fb74bdcbbe384314e7",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "hotdog",
+          "sha256": "433baa5649b34794362aeb48a52b2526a028499f07c99cdd4233535cdc19d2a8",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "lego",
+          "sha256": "1b64b0aa1433d7c4ee0d706a945e3f5a6b13506ca3891102c220de84af469fd8",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "materials",
+          "sha256": "81e66060612a8f4ed30ef7094355a350ca27ce6d536b3f1db3fcff197547f6ab",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "mic",
+          "sha256": "7143cb2ef3d10e6f511f71e371133362aac3dfc2b7896f881b94e73bdaed73af",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        },
+        {
+          "scene": "ship",
+          "sha256": "eae14d0a2f1e67ec52b90e25324bdb7451ce6d8ebf7fad3a3eacf932001d1f70",
+          "git_commit": "4970e7d2069b2388067acba5fb693a660211a283",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "b8e0db06e862dae01148d20d924b25cb3bb4201f651e70fed457243847f48696",
+      "summary_sha256": "231b2786c28ac18feb0bb2525aa29b271e2037f3c72608672a54a6426ba8c642"
+    },
+    {
+      "dataset": "blender",
+      "n_views": 8,
+      "variant": "egd_only",
+      "source": "output/ablation/egd_only/blender8",
+      "manifests": [
+        {
+          "scene": "chair",
+          "sha256": "c47ee61f4d2d6f4f192308f3787850fc3d31947ba03936b86e463a569588c38c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "drums",
+          "sha256": "7b1ef92f794cb0714c8f5bf70d611c3d5b45e08c35f472cc31b3009803e4d05a",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "ficus",
+          "sha256": "64e5792fa762db00151e4da520f5e868e72c3f3fc6b14a2e0e286712f4369736",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "hotdog",
+          "sha256": "694b4893b0e96dfa5f40bfe2cedd4a53dc931ab3e3b84b86cda4d18c409e5238",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "lego",
+          "sha256": "7aca25c34f781bca54863730bbe9801ec6aaf18c1a0b1b6d3e45fe118eac6880",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "materials",
+          "sha256": "090109b3e412edee4245431d236862bd5267249bb0165a77a6446442b17f7f00",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "mic",
+          "sha256": "71ff604a8127fa13a2d0170240008db6f5749071d1e1e9bc85920135e0eb15ae",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "ship",
+          "sha256": "f3cd5edd18d723eec0d2a1a1ed95bb55f118c0fa6e33e869a5d7dcb627e99160",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "55eca78546367ce43a0756aa179cfdade3ec073e12df173c7c2f52b98dadc608",
+      "summary_sha256": "baf6a2e88b0a3da8dc59a91de909c05b7de65c95045e9310e85b97916ce5880b"
+    },
+    {
+      "dataset": "blender",
+      "n_views": 8,
+      "variant": "dpp_only",
+      "source": "output/ablation/dpp_only/blender8",
+      "manifests": [
+        {
+          "scene": "chair",
+          "sha256": "84852bda211343aea962dc9aa809674b7d43c2eb8fadd97b8a2173133b7eae4f",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "drums",
+          "sha256": "ff453a00b9a7b229244e96b6b1517c6c5922b391d3237a0a76b57ac23ff410a5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "ficus",
+          "sha256": "ce1b0b1aa110cb3b9ccf0aef1846b7c9fbb002946ecec28a31634fe81d5df198",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "hotdog",
+          "sha256": "0e1b5e5a2cc1b6ef329be202161a2ae3f117cf87f4517470e67f829e94400149",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "lego",
+          "sha256": "00ba25d1efcbfbb05d7ee92d94255791b7b500a9e9b532590f51a2f926df34df",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "materials",
+          "sha256": "362ce6ca0d1c591a4c00378473dc590f301146214202cd4da29bce80a5a57515",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "mic",
+          "sha256": "11e46ad6c05f959bdf2c8585ddcbca353be7e94b43082cf44746ad5759d66518",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "ship",
+          "sha256": "c77179c75a4a95ab339996f389427c976262a29c347718ce7422f2172df23fc0",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "c0d7c467ab15e14fd794709c098bb475ddc3340bf0fcfcc7dff74044756424c6",
+      "summary_sha256": "6877c18fdbef949d555fae0c899d3899fd97af051662c60c9a1aa931491352c1"
+    },
+    {
+      "dataset": "blender",
+      "n_views": 8,
+      "variant": "egd_dpp",
+      "source": "output/ablation/egd_dpp/blender8",
+      "manifests": [
+        {
+          "scene": "chair",
+          "sha256": "ab4a7a269191e1895d0c14962bef829b716a1c114558599901eb9ef5294ddc1e",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "drums",
+          "sha256": "1c8f3bd11c0977145d8c861d39a1c1b3517bc59f4a1df7f45549f375670a71ab",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "ficus",
+          "sha256": "2a82433929ab3243f8445c1d601ddadc9ca737ed397d4fea111a6636a8fd68a5",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "hotdog",
+          "sha256": "16b1cac6d853b4136bb2e144be4e343bb235caeee1b761cca014ef9043ad82fe",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "lego",
+          "sha256": "2cdbf6f8a714600e4c38eee6500bfda608f6cf5d487b79be85bf1f4690b368d8",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "materials",
+          "sha256": "76b7aec140ab9dc51c62a0b86d2f15d3c223036b227ce609511b9ab1b7328b89",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "mic",
+          "sha256": "fc4b080af148bb8b9571407cca8d4878c5cc7977db320c49958e68821b38ab99",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        },
+        {
+          "scene": "ship",
+          "sha256": "4364447b280946862ff768d9a067a05384b18a56a909b4e812f82cae7d281a8c",
+          "git_commit": "a33e9f8276f073257421605481dfa036be473c66",
+          "git_dirty": true
+        }
+      ],
+      "status": "local_result",
+      "scene_count": 8,
+      "per_scene_sha256": "d233c135cd8ee12e446a21f40e7f780d146258bf57155d89d36dabcf63ee4007",
+      "summary_sha256": "b7bf81425f65f16270a936cccdafb544534944a9687824fe8571e89231c2428d"
+    }
+  ]
+}

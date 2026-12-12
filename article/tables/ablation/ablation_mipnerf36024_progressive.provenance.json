@@ -1,0 +1,55 @@
+{
+  "dataset": "Mip-NeRF360",
+  "n_views": 24,
+  "source": "The four configurations and displayed values explicitly requested by the user, derived from the local ablation snapshot.",
+  "csv_sha256": "522eae5ce0f07ae50fe0e1e8057f1fb0436c132f7d8f720839477fb51fcec630",
+  "local_ablation_csv_sha256": "fde2d01e442b81979b11aafb8fb7eb6cb273a1ab1e88fcbad6a47fcc38fdf2c0",
+  "gaussian_unit": "Millions of final Gaussians, averaged across scenes; not the initialization count.",
+  "ranking": "Best only, among the four displayed rows. Maximize PSNR/SSIM, minimize LPIPS/final Gaussian count. Ties are all bold.",
+  "best": {
+    "psnr": {
+      "value": "24.48",
+      "variants": [
+        "complement_egd"
+      ]
+    },
+    "ssim": {
+      "value": "0.787",
+      "variants": [
+        "complement_egd"
+      ]
+    },
+    "lpips": {
+      "value": "0.193",
+      "variants": [
+        "complement_only"
+      ]
+    },
+    "gaussians_m": {
+      "value": "0.742",
+      "variants": [
+        "full"
+      ]
+    }
+  },
+  "local_snapshot_checks": {
+    "baseline": {
+      "source_directory": "output/ablation/baseline/mipnerf36024",
+      "matches_local_rounded_values": true
+    },
+    "complement_only": {
+      "source_directory": "output/ablation/complement_only/mipnerf36024",
+      "matches_local_rounded_values": true
+    },
+    "complement_egd": {
+      "source_directory": "output/ablation/complement_egd/mipnerf36024",
+      "matches_local_rounded_values": true
+    },
+    "full": {
+      "source_directory": "output/mvs_complement_egd_fastgs/coverage/keep_base/mipnerf36024",
+      "matches_local_rounded_values": true
+    }
+  },
+  "style": "Black and white; bold metric winners only; no cell shading.",
+  "interpretation": "Progressive ablation, not a replacement for all eight module combinations. Observed differences do not isolate pruning causality: pre-pruning trajectories differ between the existing independent runs. See ablation_sources.json for recorded protocol and dirty-worktree limitations."
+}

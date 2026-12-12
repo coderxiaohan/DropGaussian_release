@@ -1,0 +1,102 @@
+Mode: built-in imagegen
+Reference: user-attached combined pipeline image in the current request (style and scene only)
+Layout: one full-width overview above two equal EGD / DPP detail panels
+
+Use case: scientific-educational.
+Create ONE integrated, high-resolution research pipeline figure. Use the attached reference as the visual style and bonsai-scene reference, but RESTRUCTURE it into EXACTLY THREE panels:
+(a) FULL-WIDTH OVERALL PIPELINE on the upper half.
+(b) EGD DENSIFICATION DETAIL on the lower LEFT HALF.
+(c) DPP PRUNING DETAIL on the lower RIGHT HALF.
+There must NOT be a separate lower geometry-complement panel. Explain geometry complement INSIDE the top overview itself. Do not reproduce the reference's three bottom panels or its old (b)/(c)/(d) numbering.
+Desired canvas: 3840x2160 landscape, or highest supported native resolution. Generous spacing and legible text. Full figure inside frame, no cropped edges.
+
+VISUAL STYLE:
+Publication-quality, like the supplied diagram: white background, fine rounded dashed outer panel borders, pale blue initialization group, very pale lavender EGD, very pale mint DPP. Clean moderate-sized academic headings, consistent readable body typography, attractive small bonsai photo thumbnails, blue/orange point clouds, restrained translucent Gaussian ellipsoids. Tiny upper-right legend: blue dot "Base", orange dot "MVS", snowflake "Frozen". Use short labels, diagrams and arrows rather than prose. Not a slide with giant title. No logos, watermark, DropGaussian, FastGS, TBP, VCD, VCP names, metrics or fabricated performance statements.
+Panel height allocation: top 49%, lower 49%, slim white gutter. Bottom panels exactly equal widths. Clear title bands inside all three panels with ample padding.
+Arrows are continuous dark charcoal, consistent thickness, clear arrowheads and endpoints. Purple dashed arrows represent protection masks only. No line crosses a word; no broken or fading vertical feedback lines.
+
+(a) OVERALL PIPELINE:
+Title "(a) Overall pipeline". Within this FULL-WIDTH upper panel, allocate roughly 9% width to sparse inputs, 43% to the expanded initialization, 37% to optimization, and 11% to final output.
+Far left: stack of three bonsai photos and camera icons, label "Sparse views + poses".
+Next: pale-blue group labeled "Geometry-complementary initialization", small subtitle "Once, before training". Its internals MUST clearly explain all three actions: preserve base, verify MVS, fill gaps.
+Two lanes inside this group:
+UPPER LANE: fine blue bonsai point cloud "Base geometry" -> a long clean bypass arrow labeled "Preserve" -> a union circle "+" near right edge. This is an existing geometry input; do not invent a new online SfM network.
+LOWER LANE: input photos/poses connect by a real arrow to a snowflake-marked "MVSAnywhere" tile. Show two small colored depth maps and an orange candidate point cloud, label "Depths + candidates". Then arrow to a compact "Depth support" tile: the same point agreeing with two tiny depth maps, two check marks, tiny "≥2 views". Then arrow to "Coverage-aware sampling": show blue base points with a clear hole and selected orange points filling only that hole, caption "Fill uncovered regions". Then selected orange points arrow UP into the SAME plus circle.
+A thin reference arrow FROM Base geometry INTO Coverage-aware sampling shows base coverage is used for selection; this arrow must NOT enter MVSAnywhere or its depth maps.
+The plus node -> blue/orange initial Gaussian cluster "Initial Gaussians" at the group output. Clearly connect this cluster by an arrow INTO Current Gaussians in the next group. Do NOT replace or deform all blue base geometry, and do not show all orange points being admitted indiscriminately.
+Main training group labeled "Optimization", light neutral background:
+Top row Current Gaussians -> Render + loss (render/target bonsai pair) -> Parameter update. Continuous return arrow from Parameter update above these cards back INTO Current Gaussians.
+A thin gray dashed line with actual source at sparse input photos runs through the top white lane into Render + loss, label "Training-image supervision".
+Lower row inside Optimization labeled "Multi-view density control": lavender "EGD (b)" card, short note "Periodic"; mint "DPP (c)" card, short note "Late events only". Current Gaussians -> EGD. EGD -> DPP state arrow, label "After cleanup". Separate purple dashed EGD -> DPP mask arrow, tiny label "Protection".
+DPP output must follow ONE FULLY CONTINUOUS bottom feedback lane returning to a separate input port of Current Gaussians. No feedback arrow into EGD. Initialization and feedback must not be visually conflated. Timing labels clarify DPP is not executed on every EGD event; do not add a complicated bypass switch.
+After training: output arrow to two bonsai rendered thumbnails labeled "Novel views", optionally one small optimized Gaussian icon if space allows, but do not crowd MVS explanation.
+
+(b) LOWER LEFT PANEL:
+Title "(b) EGD: Error-Guided Densification".
+Three main visual stages from left to right:
+1. "Multi-view error support": show two different training-view bonsai images, each alongside a high-error heatmap. Highlight one corresponding Gaussian's projected participation. Small note "Diagnostic renders: dropout OFF".
+2. "Normalized contribution": show two view votes with checks flowing to "≥2 views". A small note under the normalized score: "Above error-area fraction". This uses compositing mass, not integer pixel counts. No long equations.
+3. Eligibility and action: support flows into an AND node; a SEPARATE small "Gradient condition" box feeds a second arrow into AND. Caption "Both required". AFTER AND, a node "Scale" selects two distinct rows:
+"Small → Clone": one blue Gaussian becomes retained blue parent plus orange child, label "Keep parent".
+"Large → Split": one large Gaussian becomes two smaller children, original parent ghost with x, label "Replace parent".
+Unsupported or low-gradient points remain unchanged; if space permits show a small gray "Keep" bypass, otherwise omit the bypass rather than clutter.
+Both action outputs pass through a small "Native cleanup" node into an "Updated Gaussians" cluster.
+At bottom of this panel, a compact purple-outlined callout sourced from ACTUAL operations AFTER cleanup: "Surviving densification lineage". Small text "Clone: parent + child; Split: children". A PURPLE DASHED outgoing arrow from this callout crosses the bottom-panel gutter and feeds the DPP protection filter in panel (c), labeled "Same-event protection". This is not a score passed to DPP. Do not protect every high-error-supported point. Scale is NOT an input to AND.
+
+(c) LOWER RIGHT PANEL:
+Title "(c) DPP: Densification-Protected Pruning".
+Small scheduling note "Late pruning events only".
+Left input "After EGD + cleanup" with a small current Gaussian cluster. Independently re-render this current population.
+Upper scoring lane: two tiny training-view error maps -> "Pixel counts × view loss" -> "Aggregate + normalize" -> "High score".
+A SEPARATE lower opacity lane from the INPUT population, illustrated by fading ellipsoids, labeled "Low opacity". It is NOT fed by the aggregate score.
+High score and low opacity feed an explicit OR node -> "Candidates" with red-outlined ellipsoids.
+Candidates -> a small funnel labeled "Exclude protected" -> "Prune remaining" with surviving blue/orange points, purple-outlined protected points, gray deleted ghosts and x marks. Add a short exit note "Continue optimization".
+The PURPLE DASHED protection connector from EGD enters ONLY Exclude protected, never the independent scoring lane or the OR node. Put a small purple "Protected lineage" callout on this connector, label "This event only".
+Bottom strip: "Prune = candidates − protected". Small secondary note "Native cleanup unchanged".
+No trial deletion, no before/after loss acceptance, no shared EGD/DPP score, no guarantee of loss decrease.
+
+CRITICAL COMPOSITION CHECK:
+The TOP already explains MVS through Base preservation + Depth support + Coverage-aware sampling. The BOTTOM has exactly TWO spacious detail panels, EGD left and DPP right, not three. Top miniature cards correctly cross-reference EGD (b) and DPP (c). All photo/input, initialization, optimization and output flows visibly connect. Keep titles and labels readable; never copy explanatory instructions or paragraphs into the image. Preserve the reference's coherent blue/orange bonsai imagery and restrained pastel grouping.
+
+--- Wiring refinement ---
+Reference: /home/wuxiaohan/.codex/generated_images/01a1e797-b46d-7d82-a974-b6fb6e500087/exec-b8e83c3d-8ccb-42b4-9b67-c151dee30d39.png
+Use case: precise-object-edit.
+Edit this integrated three-panel scientific figure. KEEP the exact layout, all typography, photos, point clouds, panel boundaries, colors and labels. The top MVS explanation and the two large EGD/DPP lower panels are correct. Make only the following wiring repairs. Coordinates refer to the supplied 1672x941 image.
+
+1. REPAIR TOP OPTIMIZATION STATE WIRES.
+Erase the redundant overlapping bottom feedback wires below EGD/DPP and especially the arrow that incorrectly RETURNS from the bottom loop INTO EGD's left side around (1005,391). NO density feedback may enter EGD.
+Erase the UPWARD arrowhead touching the bottom-left of Current Gaussians around (976,283). Keep its short elbow path but give it only a RIGHTWARD arrowhead INTO EGD's left edge near (1005,371): this wire must go FROM Current Gaussians DOWN, then RIGHT INTO EGD.
+Now draw ONE continuous DPP state return: start at DPP's right edge about (1411,384), go RIGHT to x=1438, DOWN to y=449, LEFT to x=937, UP to y=250, then RIGHT with one arrowhead INTO Current Gaussians LEFT edge at (954,250). This route has NO branch into EGD. Keep the entire left vertical segment visible.
+Preserve EGD->DPP black state arrow labeled After cleanup, purple Protection arrow, the top Parameter update->Current Gaussians loop, and the training-supervision dashed line.
+
+2. REPAIR ONE-TIME INITIALIZATION CONNECTION.
+Keep the plus-circle output feeding Initial Gaussians. Remove the tiny stray floating arrow on the LEFT side of the Initial Gaussians cluster at around (821,283); it incorrectly duplicates the true plus output above it.
+Draw one continuous arrow FROM the RIGHT edge of Initial Gaussians around (906,280), RIGHT to x=920, UP to y=215, then RIGHT INTO Current Gaussians LEFT edge at (954,215). This entry is separate from the DPP feedback entry at y=250. Both must be unbroken and have clear arrowheads.
+
+3. CONNECT THE SURVIVING-LINEAGE OUTPUT IN LOWER EGD PANEL.
+The purple footer callout "Surviving densification lineage" currently floats without an incoming source. Add a thin purple connector FROM the BOTTOM of the lower EGD panel's Native cleanup node (roughly 718,722), DOWN through clear space to y=835, LEFT to x=580, then DOWN with an arrowhead into the TOP edge of the Surviving densification lineage callout near (580,860).
+This depicts the tracked actual densification lineage after cleanup. Keep its existing outgoing purple dashed Same-event protection arrow into panel (c), and preserve the protection input to Exclude protected. No new box or text.
+
+4. BASE GEOMETRY IS AN EXISTING INPUT.
+At the far left top, remove only the UPPER branch from the sparse-photo output spine INTO Base geometry (near x=177 from y=285 up to y=228). Keep the actual Sparse views -> MVSAnywhere lower branch intact. Base geometry remains a separately supplied existing reconstruction asset; its Preserve arrow and its arrow to Coverage-aware sampling must remain unchanged. Do not add a reconstruction network.
+
+Do not add any other nodes, formulas, paragraphs, scheduling branches, numbers or annotations. All other lower DPP and EGD logic stays unchanged. Preserve the same high-resolution white academic style and original framing.
+
+--- Supervision connector refinement ---
+Use case: precise-object-edit.
+Make ONE small connector correction to the supplied 1672x941 scientific figure. Preserve everything else exactly: all three panel layouts, text, diagrams, colors, shapes, initialization connections, density-control feedback, and lower module details.
+
+The top dashed Training-image supervision path is disconnected. Remove ONLY the disconnected right end of the existing top dashed path (the horizontal portion beyond x=943 and its short dangling downward tail near x=1150), and the separate dangling dashed vertical segment above Render + loss around x=1197. Keep the existing dashed source path from Sparse views at (93,101) UP to (93,75) and RIGHT along y=75.
+
+Complete it as ONE continuous dashed path: along y=75 to x=943, DOWN at x=943 to y=162, RIGHT at y=162 to x=1197, then DOWN to y=175 with a clear downward arrowhead touching the TOP border of Render + loss. This route crosses the optimization panel's top border near its left edge, avoids the Optimization title, runs in the empty horizontal channel between the top solid parameter-feedback path at y=149 and the Current Gaussians/Render panels starting y=175. It must be visibly continuous, not connect to Current Gaussians, and not obscure any title or artwork. Keep the Training-image supervision label in place.
+
+No other edits. Preserve identical dimensions and framing.
+
+--- Separate supervision from parameter-feedback line ---
+Use case: precise-object-edit.
+Keep this scientific diagram pixel-for-pixel unchanged except for a tiny connector separation in the top Optimization panel.
+At x approximately 1197, the vertical arrow into Render + loss accidentally extends UP from the dashed training-supervision line at y=162 to the solid parameter-feedback horizontal line at y=149. Remove ONLY that short vertical black stub between y=150 and y=160. Restore the same light gray background there. Preserve the horizontal solid feedback line at y=149, the horizontal dashed training-supervision line at y=162, and the downward arrow from the dashed line into Render + loss at y=175. Thus the training supervision arrow connects to Render + loss but does NOT branch off the parameter-update feedback loop. The two nearby horizontal lines remain visually separate.
+Do NOT redraw or rearrange anything else, do NOT change any text, arrows elsewhere, panel, legend, style, resolution, or framing.
+
+--- Restore parameter-feedback destination ---
+Precise scientific diagram connector repair. Keep every pixel and all text/artwork/layout unchanged except restoring the missing arrowhead of the top Parameter update feedback loop. The solid black horizontal loop starts at Parameter update, goes UP then LEFT along y=149, and currently ends abruptly at (1014,149). Extend that LEFT endpoint straight DOWN from (1014,149) to (1014,174), ending in a filled downward arrowhead touching the TOP of Current Gaussians. It crosses the horizontal dashed supervision line at y=162 WITHOUT a junction dot. This crossing is not a connection. Keep the supervision arrow into Render + loss, and ALL other wires, intact. No other edits.

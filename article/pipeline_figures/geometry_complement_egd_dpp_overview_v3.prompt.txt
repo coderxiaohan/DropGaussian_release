@@ -1,0 +1,38 @@
+Use case: scientific-educational.
+Asset: a polished, compact overview figure for a computer-vision research paper, wide landscape 2.5:1, very high resolution.
+Input image: the attached diagram is ONLY a reference for algorithm content and the bonsai scene, NOT for visual style or layout. Completely redesign it. The user dislikes its oversized bold serif typography, glossy ellipsoids, crowded boxes, huge colored backgrounds, and sprawling arrows.
+
+DESIGN DIRECTION:
+A restrained contemporary research diagram. Pure white background, generous whitespace, strict baseline alignment. One clean sans-serif family such as Helvetica; medium-weight headings, regular-weight small labels. NO large figure title. Upper left a discreet "(a) Overview". Thin charcoal arrows with small arrowheads, stroke consistent throughout. Pale blue, violet, and teal used only as delicate card tints and slim header accents. Navy/slate text. NO gradients, heavy shadows, beveled cards, oversized serif fonts, thick outlines, nested glossy boxes, clip-art shields, thick rounded perimeter frame, cartoon pills, colored full-height backgrounds, or ornamental numbered badges.
+Illustrations are precise and understated: small realistic bonsai image crops on white, fine blue/orange point clouds, matte translucent small 3D Gaussian ellipsoids. Not large shiny blue-orange candy piles. Source image colors: base = blue, added MVS = orange. A tiny two-dot legend in upper right reads "Base" and "MVS". About 55% illustration, 20% labels, 25% whitespace.
+
+LAYOUT:
+A single horizontal composition with four aligned regions, approximate widths 12%, 32%, 43%, 13%. Group headings modestly sized, not dominant.
+Region 1: "Sparse inputs". Three overlapping bonsai photo tiles and small camera frusta; label below "Images + poses". One rightward arrow into initialization.
+Region 2: "Geometry-complementary initialization". Slim blue accent line under heading, otherwise white. Two neat source lanes:
+Top: a BLUE sparse bonsai point cloud, label "Base cloud". A thin horizontal arrow labeled "Preserve" travels over the lower lane into a small union plus node.
+Bottom: a little snowflake beside "MVSAnywhere", two small depth-map tiles and a fine ORANGE candidate point cloud. Arrow into a compact white selection tile labeled "Depth + coverage", with an icon of blue existing dots and orange dots filling a gap. Base cloud contributes a subtle thin vertical reference arrow into this selection tile. Selection output of orange dots rises into the SAME union node.
+Union node -> a modest blue-orange combined point cloud at region2 right, label "Complemented cloud". Do not display numerical thresholds in overview. Bottom of region2 small label "One-time initialization".
+Region 3: "Optimization". Very subtle light-gray grouping outline, almost invisible, white interior. TWO rows:
+TOP row: small Gaussian cloud on left labeled "Current Gaussians", then rightward arrow to a compact render/target image pair with small loss symbol, label "Render + loss", then small white chip "Update". Thin return arrow from Update across the top of this row back INTO Current Gaussians, with no crossings. The complemented cloud feeds Current Gaussians directly.
+BOTTOM row: two equally sized elegant cards, lavender left and mint right. The large acronyms "EGD" and "DPP" are the primary visual anchors of the whole figure but not enormous.
+EGD card: two tiny error maps with checkmarks -> one ellipsoid dividing into two; under title only "Error-guided densification"; below card a small timing note "Periodic".
+DPP card: show three candidate ellipsoids, one purple outlined, then arrow to the purple protected survivor and pale gray deleted ghosts; under title only "Densification-protected pruning"; below card timing note "Late events only".
+A short black arrow from Current Gaussians down into EGD. A thin black arrow from EGD to DPP represents the post-densification population, tiny label "After cleanup". A separate short PURPLE DASHED arrow above that connector, from EGD to DPP, labeled "Same-event protection"; it conveys a mask, NOT a shared score. These two connectors must be separate and clean.
+Only ONE outer bottom feedback lane FROM DPP around the bottom of the Optimization group, UP to Current Gaussians. It must NEVER terminate at EGD. DPP is conditional at late events, already stated below its card; do NOT add the old full bypass/switch diagram. Timing and native cleanup details belong in the caption, not extra boxes.
+Above the Optimization group, one SHORT dotted annotation arrow "Training supervision" goes down into Render + loss. Do not draw a long line across the entire canvas from the images; this is a schematic supervision annotation, not a new model stage.
+Region 4: "Novel views". After-training arrow from the Optimization group to two clean offset bonsai render thumbnails. Label above arrow "After training". No redundant extra optimized Gaussian cloud here.
+
+IMPORTANT:
+This is a high-level architecture, not pseudocode. Render ONLY the quoted labels above, plus the legend and tiny schedule notes. No formulas, explanatory paragraphs, thresholds, numbered algorithm stages, or large title bars. EGD and DPP are INSIDE training, not after training. No DPP -> EGD feedback. MVS augments preserved base geometry only before training. Protected Gaussian survives the DPP cartoon. No DropGaussian, FastGS, TBP, VCD, VCP, logos, watermark, performance metrics or invented components.
+Produce a balanced aesthetically mature publication figure. At thumbnail scale the left-to-right story and EGD/DPP distinction must remain clear.
+
+--- Wiring refinement ---
+Reference: /home/wuxiaohan/.codex/generated_images/01a1e797-b46d-7d82-a974-b6fb6e500087/exec-b5ba000e-6696-4315-bccf-3f385cafd92a.png
+Edit this clean white scientific diagram with ONLY two connection corrections. Preserve the new typography, all positions, illustrations, headings, card sizes, colors, and all other arrows.
+
+1. The "Complemented cloud" currently has no explicit outgoing arrow. ADD a thin black right-angle arrow FROM the RIGHT side of the blue-orange complemented point cloud INTO the LEFT side of "Current Gaussians". Keep this initialization arrow separate from the long bottom density-feedback arrow. It must visibly start at the complemented point cloud and end at Current Gaussians with a small arrowhead. A short vertical routing lane just to the left of the Optimization region is available.
+
+2. The downward arrow beneath "Base cloud" currently points to the MVSAnywhere container, which incorrectly suggests the base cloud feeds the MVS network. ERASE this downward arrow. Replace it with a thin elbow connector FROM the LOWER RIGHT side of Base cloud, through the whitespace above the MVSAnywhere container, then DOWN into the TOP of the small "Depth + coverage" selection tile (the inner tile on the right). This means base geometry supplies a coverage reference, not MVS network input. Keep the top "Preserve" bypass into the plus node unchanged. Do not point this reference arrow at the MVSAnywhere title or at depth-map thumbnails.
+
+Make no other changes. Keep the EGD and DPP cards, their separate state and purple protection connectors, the Update feedback, and density feedback ending at Current Gaussians exactly as they are.

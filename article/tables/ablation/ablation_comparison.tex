@@ -1,0 +1,35 @@
+% Generated from ablation_metrics.csv; sources and semantics in README.md and ablation_sources.json.
+% Requires booktabs, multirow, graphicx, amssymb, xcolor, colortbl.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{ablbest}{HTML}{FFC2C2}
+\definecolor{ablsecond}{HTML}{FFDFC0}
+\definecolor{ablthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc|ccc|ccc|ccc}
+\toprule
+\multirow{2}{*}{Variant} & \multirow{2}{*}{GCI} & \multirow{2}{*}{EGD} & \multirow{2}{*}{DPP} & \multicolumn{3}{c}{LLFF / 3-view} & \multicolumn{3}{c}{DTU / 3-view} & \multicolumn{3}{c}{Mip-NeRF360 / 12-view} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ &  &  &  & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+Baseline & --- & --- & --- & 20.60 & 0.712 & 0.199 & \cellcolor{ablbest}18.15 & \cellcolor{ablthird}0.880 & \cellcolor{ablthird}0.112 & 19.62 & 0.574 & 0.365 \\
+\midrule
+GCI & $\checkmark$ & --- & --- & \cellcolor{ablsecond}21.30 & \cellcolor{ablbest}0.755 & \cellcolor{ablbest}0.161 & 17.94 & \cellcolor{ablbest}0.883 & \cellcolor{ablbest}0.104 & \cellcolor{ablthird}20.15 & \cellcolor{ablsecond}0.610 & \cellcolor{ablbest}0.323 \\
+EGD & --- & $\checkmark$ & --- & 20.54 & 0.702 & 0.215 & 17.84 & 0.871 & 0.118 & 19.77 & 0.578 & 0.372 \\
+DPP & --- & --- & $\checkmark$ & 20.40 & 0.710 & 0.202 & \cellcolor{ablsecond}18.12 & \cellcolor{ablthird}0.880 & 0.113 & 19.34 & 0.566 & 0.368 \\
+\midrule
+GCI + EGD & $\checkmark$ & $\checkmark$ & --- & \cellcolor{ablsecond}21.30 & \cellcolor{ablthird}0.753 & \cellcolor{ablthird}0.165 & 18.04 & \cellcolor{ablsecond}0.881 & \cellcolor{ablsecond}0.107 & \cellcolor{ablsecond}20.22 & \cellcolor{ablbest}0.611 & \cellcolor{ablthird}0.328 \\
+GCI + DPP & $\checkmark$ & --- & $\checkmark$ & \cellcolor{ablthird}21.25 & \cellcolor{ablsecond}0.754 & \cellcolor{ablsecond}0.162 & \cellcolor{ablbest}18.15 & \cellcolor{ablbest}0.883 & \cellcolor{ablbest}0.104 & 20.12 & \cellcolor{ablthird}0.609 & \cellcolor{ablsecond}0.325 \\
+EGD + DPP & --- & $\checkmark$ & $\checkmark$ & 20.50 & 0.702 & 0.216 & \cellcolor{ablthird}18.09 & 0.874 & 0.117 & 19.66 & 0.578 & 0.380 \\
+\midrule
+\textbf{Full method} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \cellcolor{ablbest}21.35 & \cellcolor{ablbest}0.755 & \cellcolor{ablthird}0.165 & 17.79 & 0.871 & 0.116 & \cellcolor{ablbest}20.25 & \cellcolor{ablsecond}0.610 & 0.329 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Module ablation on LLFF, DTU, and Mip-NeRF360. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:ablation_comparison}
+\end{table*}

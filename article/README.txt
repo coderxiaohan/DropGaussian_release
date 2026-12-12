@@ -17,8 +17,25 @@ The density controller is adapted from FastGS ideas; renaming does not remove
 that provenance. DropGaussian remains the underlying training baseline.
 
 Current pipeline illustration
-figures/geometry_complement_egd_dpp_pipeline_v1.png
-Its corresponding .prompt.txt records the built-in imagegen edit prompt.
+Combined figure: figures/geometry_complement_egd_dpp_pipeline_v4.png
+Top (a): overall pipeline with expanded geometry-complementary initialization.
+Bottom left (b): EGD; bottom right (c): DPP and same-event protection.
+The v3 revision adds the non-pruning return path, explicit EGD vote criterion,
+and the precise target "Prune unprotected candidates". Base geometry is labeled
+precomputed; ordinary Gaussians use a shared neutral color after initialization.
+The v4 revision represents protection with one "Same-event protection mask"
+box linked directly to the DPP candidate filter. It records the surviving
+actual clone parent/child and split-child lineage after native cleanup.
+This is a Boolean flag for this event only, not a second Gaussian population,
+a transfer/copy operation, a freezing rule or a reliability probability.
+The candidate-minus-protected deletion rule and model behavior are unchanged.
+Previous combined figure: figures/geometry_complement_egd_dpp_pipeline_v3.png
+Previous standalone overview: figures/geometry_complement_egd_dpp_overview_v4.png
+Standalone EGD detail: figures/egd_densification_detail_v2.png
+Standalone DPP detail: figures/dpp_pruning_detail_v2.png
+See figures/pipeline_split_v2_README.md for captions and interpretation notes.
+Corresponding .prompt.txt files record the built-in imagegen prompts and edits.
+Earlier combined and overview figures are retained for comparison.
 This is a schematic illustration, not an executable event schedule. DPP is a
 late event, not an operation executed at every EGD update. For the exact order,
 protection scope and Blender protocol exception, use method_innovations_zh.md.

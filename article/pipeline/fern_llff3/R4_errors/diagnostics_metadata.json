@@ -1,0 +1,51 @@
+{
+  "diagnosis": "Post-hoc final-model iteration 10000; NOT iteration-8000 event evidence",
+  "dropout": false,
+  "render_source": "float32 GPU output before PNG quantization; renderer itself clamps RGB to [0,1]",
+  "array_layout": "render_rgb and gt_rgb: H,W,3 float32; error maps: H,W float32; masks: H,W bool",
+  "error_definition": "mean(abs(render_rgb - training_gt_rgb), RGB channels)",
+  "egd_pixel_mask": "utils.view_consistent_density.high_error_mask: error > torch.quantile(error.flatten(), 0.75)",
+  "dpp_pixel_mask": "gaussian_renderer.fastgs_pruning.fastgs_error_mask: (error-min)/(max-min) > 0.1; constant error maps are empty",
+  "mask_scope": "Image-space high-error regions only. Neither mask is a Gaussian deletion mask, EGD support-vote result, or event-local protected lineage.",
+  "heatmap_scale": {
+    "vmin": 0,
+    "vmax": 0.07526428997516632,
+    "cmap": "magma",
+    "policy": "pooled RGB-L1 P99.5 across all three training images, identical scale, values above vmax clipped in PNG only"
+  },
+  "views": {
+    "IMG_4027": {
+      "rgb_l1_mean": 0.008879601955413818,
+      "rgb_l1_min": 0.0,
+      "rgb_l1_max": 0.462911456823349,
+      "egd_quantile": 0.75,
+      "egd_cutoff": 0.010256032459437847,
+      "egd_mask_fraction": 0.25,
+      "dpp_normalized_threshold": 0.1,
+      "dpp_mask_fraction": 0.02239753926261863,
+      "heatmap_clipped_fraction": 0.006960191484001008
+    },
+    "IMG_4036": {
+      "rgb_l1_mean": 0.008746080100536346,
+      "rgb_l1_min": 0.0,
+      "rgb_l1_max": 0.4184255599975586,
+      "egd_quantile": 0.75,
+      "egd_cutoff": 0.010464629158377647,
+      "egd_mask_fraction": 0.25,
+      "dpp_normalized_threshold": 0.1,
+      "dpp_mask_fraction": 0.025389476778365668,
+      "heatmap_clipped_fraction": 0.004377676996724616
+    },
+    "IMG_4045": {
+      "rgb_l1_mean": 0.008585520088672638,
+      "rgb_l1_min": 0.0,
+      "rgb_l1_max": 0.2301461398601532,
+      "egd_quantile": 0.75,
+      "egd_cutoff": 0.010505056008696556,
+      "egd_mask_fraction": 0.25,
+      "dpp_normalized_threshold": 0.1,
+      "dpp_mask_fraction": 0.08467708070882674,
+      "heatmap_clipped_fraction": 0.003663811203493743
+    }
+  }
+}

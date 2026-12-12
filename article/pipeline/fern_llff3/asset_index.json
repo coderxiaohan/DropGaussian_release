@@ -1,0 +1,1025 @@
+{
+  "created_at_utc": "2026-11-20T06:58:34.349109+00:00",
+  "dataset": "LLFF",
+  "scene": "fern",
+  "n_training_views": 3,
+  "source_model": "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/output/mvs_complement_egd_fastgs/coverage/keep_base/llff3/fern",
+  "training_images": [
+    "IMG_4027",
+    "IMG_4036",
+    "IMG_4045"
+  ],
+  "all_test_images": [
+    "IMG_4026",
+    "IMG_4034",
+    "IMG_4042"
+  ],
+  "novel_render_views_used": [
+    "IMG_4026",
+    "IMG_4034"
+  ],
+  "initial_counts": {
+    "base": 16828,
+    "MVS_candidate_pool": 500000,
+    "MVS_selected": 100000,
+    "combined": 116828
+  },
+  "final_model_gaussians": 120881,
+  "r4_iteration": 10000,
+  "r5_iteration": 8000,
+  "r5_is_independent_replay": true,
+  "r5_event": {
+    "blocked_by_egd": 2,
+    "blocked_opacity_candidates": 2,
+    "blocked_score_candidates": 0,
+    "candidate_overlap": 0,
+    "candidates_before_protection": 19567,
+    "constant_score": false,
+    "densification_gate": true,
+    "diagnostic_views": "all_distinct_training_views",
+    "dropout_during_diagnostics": false,
+    "egd_protected_count": 56,
+    "egd_protection_enabled": true,
+    "elapsed_seconds": 17.571820082026534,
+    "evaluated_views": 3,
+    "event": "fastgs_pruning",
+    "input_count": 140005,
+    "iteration": 8000,
+    "native_opacity_overlap": 0,
+    "opacity_candidates": 19566,
+    "output_count": 120440,
+    "protection_evidence": "actual_egd_adc",
+    "prune_all_guard": false,
+    "pruned": 19565,
+    "raw_score_max": 73.60556030273438,
+    "raw_score_min": 0.0,
+    "requested": 19565,
+    "requested_after_protection": 19565,
+    "score_backend": "unweighted_high_error_pixel_count",
+    "score_candidates": 1,
+    "strategy": "fastgs",
+    "trial_renders": 0,
+    "view_loss_max": 0.00943395122885704,
+    "view_loss_min": 0.009204523637890816
+  },
+  "preview_composition": "Aspect-ratio-preserving thumbnails; no crop; originals unchanged",
+  "preview_selection": [
+    {
+      "panel": "R1  Sparse training inputs",
+      "label": "IMG_4027",
+      "source": "R1_inputs/IMG_4027_training_rgb.png"
+    },
+    {
+      "panel": "R1  Sparse training inputs",
+      "label": "IMG_4036",
+      "source": "R1_inputs/IMG_4036_training_rgb.png"
+    },
+    {
+      "panel": "R1  Sparse training inputs",
+      "label": "IMG_4045",
+      "source": "R1_inputs/IMG_4045_training_rgb.png"
+    },
+    {
+      "panel": "R2  Geometry complement",
+      "label": "Base: 16,828",
+      "source": "R2_geometry/base_projection_IMG_4036_compact.png"
+    },
+    {
+      "panel": "R2  Geometry complement",
+      "label": "Base + MVS: 116,828",
+      "source": "R2_geometry/combined_projection_IMG_4036_compact.png"
+    },
+    {
+      "panel": "R3  MVSAnywhere prior",
+      "label": "Predicted depth: IMG_4036",
+      "source": "R3_mvs_prior/IMG_4036_mvs_depth.png"
+    },
+    {
+      "panel": "R3  MVSAnywhere prior",
+      "label": "MVS candidate pool: 500,000",
+      "source": "R3_mvs_prior/candidate_cloud_projection_IMG_4036_compact.png"
+    },
+    {
+      "panel": "R4  Training-view diagnostics",
+      "label": "Training image",
+      "source": "R4_errors/IMG_4036_gt.png"
+    },
+    {
+      "panel": "R4  Training-view diagnostics",
+      "label": "Rendered image",
+      "source": "R4_errors/IMG_4036_render_iter10000.png"
+    },
+    {
+      "panel": "R4  Training-view diagnostics",
+      "label": "RGB L1 error",
+      "source": "R4_errors/IMG_4036_l1_heatmap.png"
+    },
+    {
+      "panel": "R5  DPP pruning event",
+      "label": "Before DPP",
+      "source": "R5_pruning/render_before.png"
+    },
+    {
+      "panel": "R5  DPP pruning event",
+      "label": "Actual removed centers",
+      "source": "R5_pruning/pruned_projection.png"
+    },
+    {
+      "panel": "R5  DPP pruning event",
+      "label": "After DPP",
+      "source": "R5_pruning/render_after.png"
+    },
+    {
+      "panel": "R6  Held-out novel views",
+      "label": "IMG_4026 (test)",
+      "source": "R6_novel_views/test_00000_IMG_4026_render_iter10000.png"
+    },
+    {
+      "panel": "R6  Held-out novel views",
+      "label": "IMG_4034 (test)",
+      "source": "R6_novel_views/test_00001_IMG_4034_render_iter10000.png"
+    }
+  ],
+  "source_manifests": {
+    "manifest_images.json": "c375b66a2c995dcfa2b50f855f1a220e3d8f900b549dd6d81d391dadf6e0e36b",
+    "R2_geometry/manifest_geometry.json": "e0b9e618d19cb1acb9c15c74b7b0a0d08fa8f6a4b971ed11c9b75cbf843a2ee9",
+    "R3_mvs_prior/manifest_depths.json": "411fb52a385798e99963fe1ab4d86baf1d0c34432acf6a66f4cdea8fe756c33f",
+    "R3_mvs_prior/r3_candidate_cloud_manifest.json": "cad76f4a2f9c54e115f68f1f6bd46c6fff1594bcd09979063ef6ce4bd59495f9",
+    "R5_pruning/manifest.json": "bef4e0d64e484ba8a4c92c9be1864a7add8241f230e8c78870bffc938f84dbae",
+    "R2_geometry/manifest_geometry_compact.json": "7310d60ba52b4ca10be5f194ca9eb5c2c73369cedcca03512887d05acbb6994a",
+    "R3_mvs_prior/r3_candidate_cloud_compact_manifest.json": "bd82fa022aaba3e366c33b05600e6239a36a3c24802420503ad45e2738e0a2f1"
+  },
+  "png_count": 86,
+  "png_files": [
+    {
+      "path": "R1_inputs/IMG_4027_original_rgb.png",
+      "width_height": [
+        4032,
+        3024
+      ],
+      "mode": "RGB",
+      "bytes": 14516202,
+      "sha256": "e44d6a729a6b24d283fa708f595e0f7841549f360ac9130c87904f455c1f90aa"
+    },
+    {
+      "path": "R1_inputs/IMG_4027_training_rgb.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 344661,
+      "sha256": "fdb50afb768ed52573d7e3e3f00bdeec41601e0058d424a85286df9ec5591042"
+    },
+    {
+      "path": "R1_inputs/IMG_4036_original_rgb.png",
+      "width_height": [
+        4032,
+        3024
+      ],
+      "mode": "RGB",
+      "bytes": 13376225,
+      "sha256": "ecbae17302ec821b2bdafe57a0f065f2a7cffc4e9826101665981c2b89eb7d69"
+    },
+    {
+      "path": "R1_inputs/IMG_4036_training_rgb.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 333051,
+      "sha256": "c1e845c699ae5908ca4df6c3eda61a48cfa146c095615c8319a734b62a4f4553"
+    },
+    {
+      "path": "R1_inputs/IMG_4045_original_rgb.png",
+      "width_height": [
+        4032,
+        3024
+      ],
+      "mode": "RGB",
+      "bytes": 13795554,
+      "sha256": "6ba04f2fb4e42c61a56d716d21b2c8603c056226928fd158a5b08b9b2a637f82"
+    },
+    {
+      "path": "R1_inputs/IMG_4045_training_rgb.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 336745,
+      "sha256": "bda405753243d80315f0737494d0fdaefc4952e4a99ac59ede60ff79a6708e6b"
+    },
+    {
+      "path": "R2_geometry/base_orthographic_full_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 177703,
+      "sha256": "a2576d866715585abcef7967b1c6270a37937f9cbb71662b804e44e215954b59"
+    },
+    {
+      "path": "R2_geometry/base_orthographic_full_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 97765,
+      "sha256": "2995fe9e2352746cd5446b6184b80478256fc3c97d0d28d02c00547ff85c7f06"
+    },
+    {
+      "path": "R2_geometry/base_projection_IMG_4036_compact.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGBA",
+      "bytes": 137199,
+      "sha256": "9ce54963dc4cfe7fa40c7a33cb50b70d97ba7f2365cbb74a5ea7814fc9df9346"
+    },
+    {
+      "path": "R2_geometry/base_projection_IMG_4036_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 4225797,
+      "sha256": "09a63116afbcfdd4f0f493ce4ffeb99196d374a272d0147f9424e93cbfa3d095"
+    },
+    {
+      "path": "R2_geometry/base_projection_IMG_4036_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 279160,
+      "sha256": "f7390d9de816a8edb713151e908c39aadb5f6b666ffa7789d2c581aa457eb3a0"
+    },
+    {
+      "path": "R2_geometry/base_projection_IMG_4036_white.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 350975,
+      "sha256": "c0844eac7621df97a0fcabdbe17212daea1c5ff5d6eb6d378c414b048476c29c"
+    },
+    {
+      "path": "R2_geometry/combined_orthographic_full_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 468945,
+      "sha256": "246af519c8f0d82f7a5646ff78d6c6cd9ab780cced5c0fc0e907904c09365754"
+    },
+    {
+      "path": "R2_geometry/combined_orthographic_full_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 350131,
+      "sha256": "55598abdd5831a4e7430cfa2f97a5000cfbf2ed71c692baccada6a664e2115cb"
+    },
+    {
+      "path": "R2_geometry/combined_projection_IMG_4036_compact.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGBA",
+      "bytes": 447434,
+      "sha256": "ad02feb291d02f0e39dde8ad55b4300b64ebdd59518abe36af820c28a466ecaa"
+    },
+    {
+      "path": "R2_geometry/combined_projection_IMG_4036_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 5491672,
+      "sha256": "db8f6deaff8342e703b450496d777d8776ab763a1bf2035ab9039fedc60ea3c4"
+    },
+    {
+      "path": "R2_geometry/combined_projection_IMG_4036_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 1786913,
+      "sha256": "f7387e78a55817014161dc6c94a979988cf1fd0252feca1a607ed53481ad2882"
+    },
+    {
+      "path": "R2_geometry/combined_projection_IMG_4036_white.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 1565579,
+      "sha256": "13ee2cb382ada6c42d73b69bdb2de5d67d7ab5b3d6b8b08e2a2bd94d1dce4b5d"
+    },
+    {
+      "path": "R2_geometry/comparison_orthographic_full.png",
+      "width_height": [
+        3000,
+        939
+      ],
+      "mode": "RGBA",
+      "bytes": 315804,
+      "sha256": "e8b2a00bb690b124b1c5f123c79ee3fe056d5801cebc97fba4893593d78a0d19"
+    },
+    {
+      "path": "R2_geometry/comparison_projection_IMG_4036.png",
+      "width_height": [
+        3000,
+        939
+      ],
+      "mode": "RGBA",
+      "bytes": 2776109,
+      "sha256": "ba3c1cb7f4eaf8a11de87fa98a43a84b535a2421f89f49b0c0bbfcc0b6a00cdb"
+    },
+    {
+      "path": "R2_geometry/mvs_orthographic_full_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 434446,
+      "sha256": "64a45a8bafd0f8be4b9c8840d256c1cec63b4c6b6e85043050638d05ee69d46a"
+    },
+    {
+      "path": "R2_geometry/mvs_orthographic_full_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 269042,
+      "sha256": "d3a6700b418820cfad967ed090c656bd1c07dece7ab5ee678c7b1c577bbc74f2"
+    },
+    {
+      "path": "R2_geometry/mvs_projection_IMG_4036_compact.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGBA",
+      "bytes": 413567,
+      "sha256": "f56eecbc92e2c6adb16d8cfeba79c62e21c0fd22449188d7eabbfd53ee72b011"
+    },
+    {
+      "path": "R2_geometry/mvs_projection_IMG_4036_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 5394686,
+      "sha256": "809d9f5a407356c87f2d292ea29aaadb37a4838b5c4b7b0e558746d8f88c0b7e"
+    },
+    {
+      "path": "R2_geometry/mvs_projection_IMG_4036_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 1526054,
+      "sha256": "832af963b69bfa62ec76c764cfcabd37f79adf482809dfde5f0f8a0cc098ed12"
+    },
+    {
+      "path": "R2_geometry/mvs_projection_IMG_4036_white.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 1348533,
+      "sha256": "cfcfcf0ee282c152db83b29c3118df3639478f31bbaa57f08f3b6550df8f1fb2"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4027_mvs_depth.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGB",
+      "bytes": 688082,
+      "sha256": "2298672aba969561a2e7b9fec96287d3dc0513be626de0b2f15ea55ef61083dd"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4027_mvs_depth_labeled.png",
+      "width_height": [
+        1536,
+        1248
+      ],
+      "mode": "RGBA",
+      "bytes": 994333,
+      "sha256": "bdccfb2edd2bc81ac2e6182d0a13c760701b7719aff3471979eb339bc7105589"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4027_mvs_depth_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 741076,
+      "sha256": "29fecaf8c50f4d31153517f00773dad37e0bf424a830315c75c9b28ae2bd1b83"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4027_valid_mask.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "L",
+      "bytes": 168058,
+      "sha256": "5739efa6174769310d5ac32d25a5fa97ceb014a488c30edf750ba66e3448942e"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4036_mvs_depth.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGB",
+      "bytes": 882672,
+      "sha256": "942965286d7419aae55696de7cd9e3fac927c768db184488361369132e783fb7"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4036_mvs_depth_labeled.png",
+      "width_height": [
+        1536,
+        1248
+      ],
+      "mode": "RGBA",
+      "bytes": 957632,
+      "sha256": "f0c3c3d8b642d7c301ed2652b7f9fb3abf148ea5d566642bb3c940df86d02135"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4036_mvs_depth_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 954920,
+      "sha256": "a6d6e28e55a8e72d11313691eb58e290a2a5ed4b9799c57279807d70de1fd6c9"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4036_valid_mask.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "L",
+      "bytes": 134121,
+      "sha256": "6fc03b84ae3bfe42f6b935fc1d6abc1cd53c844a0578ca26503c27aa1fe0f6fd"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4045_mvs_depth.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGB",
+      "bytes": 878801,
+      "sha256": "8d19f279be73b97029ae71f07f40a68a24e32eb5f2a63b7cb5e8f29c94444937"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4045_mvs_depth_labeled.png",
+      "width_height": [
+        1536,
+        1248
+      ],
+      "mode": "RGBA",
+      "bytes": 990986,
+      "sha256": "e28c25de31ad9115c8bc361f9e7d97bab6d760b560478d1e89b957d6b0073224"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4045_mvs_depth_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 945824,
+      "sha256": "7248ec69c40d7d6a10aeca311e65e0558dd5011d4e47e04d55ec1ac9d4ae1b97"
+    },
+    {
+      "path": "R3_mvs_prior/IMG_4045_valid_mask.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "L",
+      "bytes": 134943,
+      "sha256": "b0bba153fd1571c5b08a0831c08e2e11f5c6ff6f13f655981cfedf9f0d1fdb8d"
+    },
+    {
+      "path": "R3_mvs_prior/R3_depth_contact_sheet.png",
+      "width_height": [
+        2700,
+        792
+      ],
+      "mode": "RGBA",
+      "bytes": 1635678,
+      "sha256": "ac54dfa4cd54c5c388987e6ca97286fe6718b02539852f548028d6d818a67cf7"
+    },
+    {
+      "path": "R3_mvs_prior/candidate_cloud_RGB_orthographic.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 516993,
+      "sha256": "131157aac0641d85a10aef17751d6abcc0c0dcd96b8ba5fa55d88941768be6d6"
+    },
+    {
+      "path": "R3_mvs_prior/candidate_cloud_RGB_orthographic_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 539166,
+      "sha256": "9578d91edd8cc47a731f13aeacc6f484caeb8dd7c91105804eb23350af75325e"
+    },
+    {
+      "path": "R3_mvs_prior/candidate_cloud_orthographic.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 334520,
+      "sha256": "26a4592648a85bd5b120654bea128839c36c1daea12421396f83bbca546ca76b"
+    },
+    {
+      "path": "R3_mvs_prior/candidate_cloud_orthographic_labeled.png",
+      "width_height": [
+        1920,
+        1610
+      ],
+      "mode": "RGBA",
+      "bytes": 385020,
+      "sha256": "4f8de3a9b10104d210423800e953b8dad45c6bfe94468dc8f4fc1d66ba42aa80"
+    },
+    {
+      "path": "R3_mvs_prior/candidate_cloud_orthographic_transparent.png",
+      "width_height": [
+        1920,
+        1440
+      ],
+      "mode": "RGBA",
+      "bytes": 268777,
+      "sha256": "5e42c490382d74b8d89427c7577a2a3982c81f49397e72c73d39343ffe8fa865"
+    },
+    {
+      "path": "R3_mvs_prior/candidate_cloud_projection_IMG_4036_compact.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGBA",
+      "bytes": 100603,
+      "sha256": "9459417460e57338e7608c9b8f050d69b01b3e2a1fda4a32715a3345cae86200"
+    },
+    {
+      "path": "R3_mvs_prior/shared_depth_colorbar.png",
+      "width_height": [
+        960,
+        192
+      ],
+      "mode": "RGBA",
+      "bytes": 16251,
+      "sha256": "3ece1d84b280d39b2fdd9240b5d20919d9b5b8d9d25951c2f30692c47c03c36a"
+    },
+    {
+      "path": "R4_errors/IMG_4027_dpp_pixel_mask.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 5725,
+      "sha256": "46e14e1797a6bfb8f0538ab366d76ec3b1fcf72f3deed9ea23ec600a16570703"
+    },
+    {
+      "path": "R4_errors/IMG_4027_dpp_pixel_overlay.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 326444,
+      "sha256": "dfbb5bbe3b2f4b0962969a66dd7288e1b63860dbc150e45c88196a671dc0d57a"
+    },
+    {
+      "path": "R4_errors/IMG_4027_egd_pixel_mask.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 25225,
+      "sha256": "102fe2800dff54d30fdc7c8e849200fdede4bbab19a0b4991a379746691874c9"
+    },
+    {
+      "path": "R4_errors/IMG_4027_egd_pixel_overlay.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 355952,
+      "sha256": "788d522836dfe811125133adc491a8fab1a072f7ebeaa0835011e078516b39f2"
+    },
+    {
+      "path": "R4_errors/IMG_4027_gt.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 344661,
+      "sha256": "fdb50afb768ed52573d7e3e3f00bdeec41601e0058d424a85286df9ec5591042"
+    },
+    {
+      "path": "R4_errors/IMG_4027_l1_heatmap.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 412620,
+      "sha256": "76c5e39e0192a4f3a178719e57a1fdf29a14c08b0f9a328a5ca1127bed7a50a8"
+    },
+    {
+      "path": "R4_errors/IMG_4027_render_iter10000.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 320726,
+      "sha256": "bb5b62ec0ec0dfc2520629d1c4c79192e8df86989b8d8a24e51581e4dd99a202"
+    },
+    {
+      "path": "R4_errors/IMG_4036_dpp_pixel_mask.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 6343,
+      "sha256": "cd691605fd39c7f9b042ccdc0e9838d3efb65dafc2db8d9269f49115fc6f4335"
+    },
+    {
+      "path": "R4_errors/IMG_4036_dpp_pixel_overlay.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 318740,
+      "sha256": "e0f7cc7e6661e177df1272a4411c87b70bf7e55412aa6ea57ee7f2981deca6a0"
+    },
+    {
+      "path": "R4_errors/IMG_4036_egd_pixel_mask.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 26211,
+      "sha256": "29fe958e22e3c58480637bb2437379fc2cb9965f921a451560b11146af836151"
+    },
+    {
+      "path": "R4_errors/IMG_4036_egd_pixel_overlay.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 353229,
+      "sha256": "e3a6a8b550dd6b6e2fcad54557173bc3a5300fc4a74719ac8ac22eab9f35f52d"
+    },
+    {
+      "path": "R4_errors/IMG_4036_gt.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 333051,
+      "sha256": "c1e845c699ae5908ca4df6c3eda61a48cfa146c095615c8319a734b62a4f4553"
+    },
+    {
+      "path": "R4_errors/IMG_4036_l1_heatmap.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 417957,
+      "sha256": "78e7cb669265d11084a2230c94155f497abec569615a6cc1a2645514526ee784"
+    },
+    {
+      "path": "R4_errors/IMG_4036_render_iter10000.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 311476,
+      "sha256": "a28e215017f028f8bb25e6871e7245f633be41f7e4fc82de1ab0696bdf050d43"
+    },
+    {
+      "path": "R4_errors/IMG_4045_dpp_pixel_mask.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 13282,
+      "sha256": "641b54dd93635ed6af76e2f0bf7cffcad171e863e5cdff77d7e8989eb3fbd4bc"
+    },
+    {
+      "path": "R4_errors/IMG_4045_dpp_pixel_overlay.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 334880,
+      "sha256": "cd87c8b464ce007e579ace90b8a9b45cb63cc121fa6bae24d0e18e878384c8d2"
+    },
+    {
+      "path": "R4_errors/IMG_4045_egd_pixel_mask.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 26598,
+      "sha256": "af95834c7abd2b862a5f455de6cd403b60934d66d2c835aad1e62f33b1fc1a59"
+    },
+    {
+      "path": "R4_errors/IMG_4045_egd_pixel_overlay.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 357099,
+      "sha256": "d228a02f458d5d8145454c43f7e2eb41c160474460c6f25d5bc13a81d79d7746"
+    },
+    {
+      "path": "R4_errors/IMG_4045_gt.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 336745,
+      "sha256": "bda405753243d80315f0737494d0fdaefc4952e4a99ac59ede60ff79a6708e6b"
+    },
+    {
+      "path": "R4_errors/IMG_4045_l1_heatmap.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 421673,
+      "sha256": "cb55c4d559f339a410642ee62116a4badd51cd6557b938116dd666e2933f7e50"
+    },
+    {
+      "path": "R4_errors/IMG_4045_render_iter10000.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 315028,
+      "sha256": "8db6138d0c6e35cb25405dd588652e197c708092fb792f454087fed22ebd2289"
+    },
+    {
+      "path": "R4_errors/R4_posthoc_error_masks_contact_sheet.png",
+      "width_height": [
+        2700,
+        1332
+      ],
+      "mode": "RGBA",
+      "bytes": 4521428,
+      "sha256": "6a294b894d7533e77422096b28294cde9f5ea5e535607ce941f410dea9ec64d6"
+    },
+    {
+      "path": "R4_errors/shared_error_colorbar.png",
+      "width_height": [
+        900,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 13188,
+      "sha256": "e37eb7db57ae56fe0577636753a88199437fed514b887e8862c84e3fd2b405f5"
+    },
+    {
+      "path": "R5_pruning/candidate_projection.png",
+      "width_height": [
+        1440,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 545445,
+      "sha256": "f2d1864ee731953544f185804d6e0d1380a6684066afdc239f1ad1e3e87211a4"
+    },
+    {
+      "path": "R5_pruning/error_after_fixed_0_0.2.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 127304,
+      "sha256": "43efc101a8f2f9f59cb48a7cbc7bd87dc1e3abfaf736e51ddd3905d984159765"
+    },
+    {
+      "path": "R5_pruning/error_before_fixed_0_0.2.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "L",
+      "bytes": 119887,
+      "sha256": "10ccd1bc5844b77800291b59c6e9bab9bb5ec7af0312406d8a53cb9b723dcee6"
+    },
+    {
+      "path": "R5_pruning/ground_truth.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 333051,
+      "sha256": "c1e845c699ae5908ca4df6c3eda61a48cfa146c095615c8319a734b62a4f4553"
+    },
+    {
+      "path": "R5_pruning/point_projection_after.png",
+      "width_height": [
+        1440,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 2372083,
+      "sha256": "afd403147b01a93c65f625721b25af9a3cfe17cfb7fa5ac06fa9a524550fae3b"
+    },
+    {
+      "path": "R5_pruning/point_projection_before.png",
+      "width_height": [
+        1440,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 2539279,
+      "sha256": "ce43367fa8aa4fc90e77457cbdf76ebd160a1355447c49b83fb505f506696d62"
+    },
+    {
+      "path": "R5_pruning/protected_candidate_projection.png",
+      "width_height": [
+        1440,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 31249,
+      "sha256": "81121270c31ea0a998060fe5cb5620ec9b12c96cec5177260620d2a0005dd054"
+    },
+    {
+      "path": "R5_pruning/protected_projection.png",
+      "width_height": [
+        1440,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 35321,
+      "sha256": "23d312132410a3290abad979304c90ec9f9ad9f0a3f8b8293a103febab335bfd"
+    },
+    {
+      "path": "R5_pruning/pruned_projection.png",
+      "width_height": [
+        1440,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 551401,
+      "sha256": "156f5d5161f7a91e8089c6f1397652e300430dcf7aa1be625e6324eb9460c91c"
+    },
+    {
+      "path": "R5_pruning/pruning_triptych.png",
+      "width_height": [
+        2700,
+        774
+      ],
+      "mode": "RGBA",
+      "bytes": 2443417,
+      "sha256": "84b39e827995d1bf6223bb95e27bbb312eb630d3608635c4ba236d7af500f555"
+    },
+    {
+      "path": "R5_pruning/render_after.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 314845,
+      "sha256": "dd92a28b622f26b9d07a4668ceb6792033dfce8de5a02ef57c4491a8882d97fe"
+    },
+    {
+      "path": "R5_pruning/render_before.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 314772,
+      "sha256": "f45e29ec522823c528a0e979558a118301ce6305e69327640d0c030bc95432c7"
+    },
+    {
+      "path": "R6_novel_views/R6_fixed_novel_views_contact_sheet.png",
+      "width_height": [
+        1440,
+        1152
+      ],
+      "mode": "RGBA",
+      "bytes": 2321461,
+      "sha256": "48d008d79c8fb8031a587dce4821430119fa9b747a7649a17fca1e443881c6a8"
+    },
+    {
+      "path": "R6_novel_views/test_00000_IMG_4026_gt.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 347327,
+      "sha256": "aa80f923eb9caa5eb9b1945029411094fb12618a3e627f5ea38fdb49590065be"
+    },
+    {
+      "path": "R6_novel_views/test_00000_IMG_4026_render_iter10000.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 319969,
+      "sha256": "b09a6374b7582f8b3e3905fb6bdfa6514a5e38a5bdf76a6718f73cbf09613ceb"
+    },
+    {
+      "path": "R6_novel_views/test_00001_IMG_4034_gt.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 331702,
+      "sha256": "f8ea78df70f852dfa690f97f287d740e480988448247c7bbb598ed4d60e40237"
+    },
+    {
+      "path": "R6_novel_views/test_00001_IMG_4034_render_iter10000.png",
+      "width_height": [
+        504,
+        378
+      ],
+      "mode": "RGB",
+      "bytes": 312713,
+      "sha256": "346752cbff6d52103d5e179e66b9799a321a9585ea04541ff3827178e2bdcfa2"
+    }
+  ],
+  "no_AI_generated_experimental_images": true,
+  "limitations": [
+    "Inherited COLMAP dense base cloud has unverified reconstruction-camera provenance.",
+    "Legacy MVS cache has image names but no pose/intrinsics hash.",
+    "R2/R3 center projections do not evaluate occlusion or Gaussian compositing.",
+    "R4 is final-model post-hoc diagnostics; R5 is a newly observed event in a matching-configuration replay.",
+    "Historical source run used a different commit with dirty worktree; R5 is not a verified historical-code reproduction.",
+    "R5 event timings include observation/export overhead and are not algorithm performance measurements.",
+    "These assets explain the pipeline, not independent evidence of performance improvement."
+  ]
+}

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/gaussian_renderer/fastgs_pruning.py", line 76, in _load_backend
+    return load(
+  File "/home/wuxiaohan/miniforge3/envs/DropGaussian/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1314, in load
+    return _jit_compile(
+  File "/home/wuxiaohan/miniforge3/envs/DropGaussian/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1721, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/home/wuxiaohan/miniforge3/envs/DropGaussian/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1803, in _write_ninja_file_and_build_library
+    verify_ninja_availability()
+  File "/home/wuxiaohan/miniforge3/envs/DropGaussian/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1852, in verify_ninja_availability
+    raise RuntimeError("Ninja is required to load C++ extensions")
+RuntimeError: Ninja is required to load C++ extensions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/article/pipeline/tools/replay_fern_pruning.py", line 435, in main
+    train.training(lp.extract(args), op.extract(args), pp.extract(args),
+  File "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/train.py", line 60, in training
+    prepare_fastgs_pruning_backend()
+  File "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/gaussian_renderer/fastgs_pruning.py", line 101, in prepare_fastgs_pruning_backend
+    return _load_backend()
+  File "/home/wuxiaohan/wxh/DropGaussian_mvsinit_gated/gaussian_renderer/fastgs_pruning.py", line 88, in _load_backend
+    raise RuntimeError(
+RuntimeError: The isolated FastGS pixel-count backend could not be built/loaded. It needs this checkout's rasterizer sources, PyTorch's CUDA build toolchain, and ninja; no alpha*T approximation is substituted.

@@ -1,0 +1,30 @@
+% Generated from mipnerf_comparison.csv; preserve source precision.
+% Requires booktabs, multirow, graphicx, xcolor, colortbl.
+% Add \usepackage{colortbl} and \usepackage{multirow} if not already loaded.
+\begin{table}[t]
+\centering
+\begingroup
+\definecolor{mipbest}{HTML}{FFC2C2}
+\definecolor{mipsecond}{HTML}{FFDFC0}
+\definecolor{mipthird}{HTML}{FFFFB8}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccc|ccc}
+\toprule
+\multicolumn{1}{c}{\multirow{2}{*}{Methods}} & \multicolumn{3}{c}{12-view} & \multicolumn{3}{c}{24-view} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) & PSNR ($\uparrow$) & SSIM ($\uparrow$) & LPIPS ($\downarrow$) \\
+\midrule
+3DGS & 18.07 & 0.526 & 0.385 & 23.26 & 0.742 & 0.231 \\
+CoR-GS & \cellcolor{mipsecond}19.53 & \cellcolor{mipsecond}0.576 & \cellcolor{mipthird}0.380 & 23.743 & \cellcolor{mipthird}0.751 & \cellcolor{mipthird}0.225 \\
+FastGS & 18.85 & 0.543 & 0.384 & \cellcolor{mipthird}23.76 & \cellcolor{mipthird}0.751 & \cellcolor{mipsecond}0.224 \\
+DropGaussian & \cellcolor{mipthird}19.49 & \cellcolor{mipthird}0.572 & \cellcolor{mipsecond}0.368 & \cellcolor{mipsecond}23.93 & \cellcolor{mipsecond}0.759 & 0.228 \\
+Ours & \cellcolor{mipbest}20.25 & \cellcolor{mipbest}0.610 & \cellcolor{mipbest}0.329 & \cellcolor{mipbest}24.40 & \cellcolor{mipbest}0.782 & \cellcolor{mipbest}0.198 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\caption{Sparse-view synthesis on Mip-NeRF360. Red, orange, and yellow mark the best, second-best, and third-best results, respectively.}
+\label{tab:mipnerf_comparison}
+\end{table}

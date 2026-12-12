@@ -1,0 +1,31 @@
+Mode: built-in imagegen edit
+Input: article/figures/geometry_complement_egd_dpp_overview_v3.png
+
+Use case: precise-object-edit.
+Asset: existing scientific pipeline diagram; repair its connectivity, not its design.
+Input image: the full overview v3 is the EDIT TARGET. Preserve its 1983-by-793 landscape composition, every illustration, all labels, the font, white background, subtle borders and pastel EGD/DPP colors. Do not introduce new modules or explanatory paragraphs.
+
+The user reports the first three stages look disconnected and a vertical feedback line is missing. Fix the flow with the following precise arrow edits. Pixel coordinates below refer approximately to the supplied 1983x793 canvas. Keep each connector a continuous clean path, solid dark charcoal, about 2.5–3 pixels wide with a clear arrowhead. Do not erase a line behind a card or let it end in blank space.
+
+1. MACRO FLOW ACROSS HEADINGS.
+Add a small elegant right-pointing arrow in the whitespace BETWEEN the "Sparse inputs" heading and the "Geometry-complementary initialization" heading, approximately (252,120) -> (293,120).
+Add a matching right-pointing arrow BETWEEN "Geometry-complementary initialization" and "Optimization", approximately (921,120) -> (976,120).
+These are overall stage-flow arrows, aligned with headings and not touching any letters or blue underlines.
+
+2. INPUT DATA CONNECTION.
+Replace the existing floating short arrow around (250,440) with a connected path from the RIGHT edge of the lowest sparse-input photo tile (approximately 207,440), right to x=278, DOWN to y=560, then RIGHT into the LEFT EDGE of the MVSAnywhere card (301,560). Put the only arrowhead where it enters that card. This conveys images+poses -> MVS geometry generation. Do NOT connect the input directly into the Base cloud, which is an existing geometry asset. Keep the Base cloud preserve branch and its coverage-reference branch unchanged.
+
+3. INITIALIZATION CONNECTION.
+The Complemented cloud -> Current Gaussians arrow must be one unbroken path: from the right of the combined point cloud around (938,480), right to x=958, up to y=322, then right INTO the LEFT edge of Current Gaussians at (1014,322). Clearly retain a rightward arrowhead at that destination. This arrow represents one-time initialization. It must NOT merge with the density feedback.
+
+4. REPAIR THE DPP FEEDBACK LOOP — THE MOST IMPORTANT FIX.
+Erase the old incomplete bottom-loop connector, then redraw its whole continuous route:
+from the RIGHT LOWER edge of the DPP card, around (1687,640), move right to x=1698, DOWN to y=744, LEFT across the bottom margin of Optimization to x=993, UP continuously from y=744 all the way to y=365, then RIGHT into the LEFT edge of Current Gaussians at (1014,365).
+Use an unmistakable arrowhead pointing into Current Gaussians. The left vertical segment MUST BE VISIBLE AND UNBROKEN, especially beside EGD between y=450 and y=670. Put this return inside the narrow clear lane left of EGD, not on the light-gray grouping border. Its input port at y=365 is SEPARATE from the one-time initialization port at y=322. No junction dot joins them. No DPP arrow enters EGD or the Current-to-EGD downward arrow. If needed, shift only the pale Optimization outline by a few pixels to make a clean wire lane; do not shift cards or text.
+
+5. CONNECT TRAINING SUPERVISION.
+Give the existing dashed "Training supervision" arrow a real source: start at the TOP of the sparse-image stack near (125,214), go UP to y=174, RIGHT along the white lane below the headings to x=1356, then DOWN into the TOP edge of Render + loss at (1356,255). Keep the existing "Training supervision" text, and make the entire connector uniformly thin dashed gray. Where it crosses the separate solid Update feedback, there is no connection; use a tiny line bridge if necessary. No line may pass through words.
+
+Preserve the already correct Update -> Current Gaussians top feedback, Current Gaussians -> EGD downward arrow, EGD -> DPP black "After cleanup" arrow, purple dashed "Same-event protection" arrow, and the after-training arrow to Novel views. Preserve schedule labels "Periodic" and "Late events only". Base geometry does not feed the MVS network. No feedback into EGD. Do not add a red annotation rectangle, watermark, losses, thresholds, figures, or labels beyond the existing ones.
+
+Final check: a viewer can follow Sparse inputs -> MVS selection -> complemented cloud -> Current Gaussians -> rendering/update, and the complete DPP -> Current Gaussians return, without encountering any floating arrow or broken segment.
