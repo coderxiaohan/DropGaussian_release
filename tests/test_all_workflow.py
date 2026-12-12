@@ -17,7 +17,7 @@ WORKFLOW_ENV = (
     "DATASET", "DATA_ROOT", "SCENES", "N_VIEWS", "ITERATIONS", "RESOLUTION",
     "PYTHON_BIN", "PYTHONPATH", "DTU_MASK_ROOT",
     "MODE", "MVS_INIT_PATH", "MVS_INIT_MAX_POINTS", "MVS_INIT_STRATEGY",
-    "TEST_TRAIN_EXIT", "TEST_DIRTY",
+    "TEST_TRAIN_EXIT", "TEST_DIRTY", "DENSITY_CONTROL", "VCP_STRATEGY",
 )
 
 FAKE_PYTHON = r'''
@@ -229,7 +229,7 @@ class AllWorkflowTest(unittest.TestCase):
                 self.assertIn("fresh OUTPUT_ROOT", result.stderr)
                 self.assertFalse(log.exists())
 
-    def test_shared_runner_rejects_historical_outputs_for_every_density_policy(self):
+    def test_shared_runner_rejects_removed_controllers_without_touching_historical_outputs(self):
         cases = (
             ("dropgaussian", "none", ()),
             ("mvs", "vcd", ()),
@@ -250,7 +250,7 @@ class AllWorkflowTest(unittest.TestCase):
                 env.update(MODE=mode, DENSITY_CONTROL=density, DATA_ROOT="/missing-data")
                 result = self._run(ALL_ROOT / "train_mvsdrop_benchmark.sh", cwd=directory, env=env, args=args)
                 self.assertEqual(result.returncode, 2, result.stderr)
-                self.assertIn("fresh OUTPUT_ROOT", result.stderr)
+                self.assertIn("original DropGaussian", result.stderr)
                 self.assertFalse(log.exists())
                 self.assertEqual(list(output.iterdir()), [marker])
                 self.assertEqual(marker.read_text(), "unchanged")
@@ -335,7 +335,7 @@ class AllWorkflowTest(unittest.TestCase):
                 calls = [json.loads(line) for line in log.read_text().splitlines()]
                 train_calls = [call for call in calls if call["kind"] == "train.py"]
                 self.assertEqual(len(train_calls), count)
-                output_root = mvs_dir.parents[1] / "output/mvs" / f"{dataset}{views}"
+                output_root = mvs_dir.parents[1] / "output/mvs_only/mvs" / f"{dataset}{views}"
                 for call in train_calls:
                     args = call["args"]
                     self.assertEqual(call["env"]["MODE"], "mvs")
@@ -343,7 +343,7 @@ class AllWorkflowTest(unittest.TestCase):
                     self.assertEqual(args[args.index("-r") + 1], str(resolution))
                     self.assertEqual(args[args.index("--iterations") + 1], "10000")
                     self.assertEqual(args[args.index("--mvs_init_max_points") + 1], "100000")
-                    self.assertEqual(args[args.index("--density_control") + 1], "none")
+                    self.assertFalse(any(arg.startswith(("--density", "--vcd", "--vcp", "--dpp", "--fastgs")) for arg in args))
                     self.assertEqual(args[-4:], ["--init_mode", "mvs_anywhere", "--mvs_init_strategy", "replace"])
                     self.assertEqual(Path(args[args.index("-m") + 1]).parent, output_root)
                 self.assertEqual(sum(call["kind"] == "render.py" for call in calls), count)

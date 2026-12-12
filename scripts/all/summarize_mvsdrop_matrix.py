@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the DropGaussian versus direct-MVS/VCD/VCP result matrix."""
+"""Create the DropGaussian versus MVS initialization result matrix."""
 
 from __future__ import annotations
 
@@ -49,6 +49,10 @@ def parse_complete_metrics(directory: Path, tag: str) -> dict[str, float]:
         scene_count = int(summary["scene_count"])
     except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError):
         return {}
+    if (summary.get("densification_and_pruning") != "original_dropgaussian"
+            or "density_control" in summary or "fastgs_pruning" in summary
+            or "final_pruning" not in summary or summary["final_pruning"] is not None):
+        raise ValueError(f"original DropGaussian policy required: {summary_path}")
     if scene_count != EXPECTED_SCENES[tag]:
         return {}
     return parse_metrics(metrics_path)
@@ -96,7 +100,7 @@ def markdown_table(rows: list[dict]) -> str:
     for row in rows:
         for label, name in (
             ("baseline", "DropGaussian"),
-            ("method", "Direct MVS + VCD/VCP"),
+            ("method", "Direct MVS + original DropGaussian"),
         ):
             lines.append(
                 "| {dataset} | {views} | {name} | {psnr} | {ssim} | {lpips} |".format(
@@ -113,7 +117,7 @@ def markdown_table(rows: list[dict]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("output/mvs_vcd_vcp/final"))
+    parser.add_argument("--root", type=Path, default=Path("output/mvs_only/final"))
     parser.add_argument(
         "--baseline-root",
         type=Path,

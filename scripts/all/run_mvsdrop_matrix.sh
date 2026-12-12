@@ -9,7 +9,7 @@ if [[ -n $(git -C "$repo_root" status --porcelain --untracked-files=no) ]]; then
 fi
 read -r -a modes <<< "${MODES:-dropgaussian mvs}"
 read -r -a matrix <<< "${MATRIX:-llff:3 llff:6 llff:9 dtu:3 dtu:6 dtu:9 mipnerf360:12 mipnerf360:24 blender:8}"
-output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_vcd_vcp/final}
+output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/final}
 
 for mode in "${modes[@]}"; do
     if [[ "$mode" != dropgaussian && "$mode" != mvs ]]; then

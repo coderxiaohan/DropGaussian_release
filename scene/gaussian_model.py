@@ -121,14 +121,9 @@ class GaussianModel:
         if self.active_sh_degree < self.max_sh_degree:
             self.active_sh_degree += 1
 
-    def create_from_pcd(
-        self,
-        pcd: BasicPointCloud,
-        spatial_lr_scale: float,
-    ):
+    def create_from_pcd(self, pcd : BasicPointCloud, spatial_lr_scale : float):
         self.spatial_lr_scale = spatial_lr_scale
-        points = np.asarray(pcd.points)
-        fused_point_cloud = torch.tensor(points).float().cuda()
+        fused_point_cloud = torch.tensor(np.asarray(pcd.points)).float().cuda()
         fused_color = RGB2SH(torch.tensor(np.asarray(pcd.colors)).float().cuda())
         features = torch.zeros((fused_color.shape[0], 3, (self.max_sh_degree + 1) ** 2)).float().cuda()
         features[:, :3, 0 ] = fused_color
@@ -136,19 +131,12 @@ class GaussianModel:
 
         print("Number of points at initialisation : ", fused_point_cloud.shape[0])
 
-        # Direct MVS points use the original DropGaussian attributes: isotropic
-        # KNN scales, identity rotations, and a uniform initial opacity of 0.1.
-        dist2 = torch.clamp_min(
-            distCUDA2(torch.from_numpy(points).float().cuda()),
-            0.0000001,
-        )
+        dist2 = torch.clamp_min(distCUDA2(torch.from_numpy(np.asarray(pcd.points)).float().cuda()), 0.0000001)
         scales = torch.log(torch.sqrt(dist2))[...,None].repeat(1, 3)
         rots = torch.zeros((fused_point_cloud.shape[0], 4), device="cuda")
         rots[:, 0] = 1
 
-        opacities = inverse_sigmoid(
-            0.1 * torch.ones((points.shape[0], 1), dtype=torch.float, device="cuda")
-        )
+        opacities = inverse_sigmoid(0.1 * torch.ones((fused_point_cloud.shape[0], 1), dtype=torch.float, device="cuda"))
 
         self._xyz = nn.Parameter(fused_point_cloud.requires_grad_(True))
         self._features_dc = nn.Parameter(features[:,:,0:1].transpose(1, 2).contiguous().requires_grad_(True))
@@ -359,7 +347,7 @@ class GaussianModel:
         self.max_radii2D = torch.zeros((self.get_xyz.shape[0]), device="cuda")
         self.max_radii2D = torch.cat([self.max_radii2D, torch.zeros(self.get_xyz.shape[0]-self.max_radii2D.shape[0]).to(self.max_radii2D)])
 
-    def densify_and_split(self, grads, grad_threshold, scene_extent, N=2, selection_mask=None, return_selection=False):
+    def densify_and_split(self, grads, grad_threshold, scene_extent, N=2):
         n_init_points = self.get_xyz.shape[0]
         # Extract points that satisfy the gradient condition
         padded_grad = torch.zeros((n_init_points), device="cuda")
@@ -367,16 +355,6 @@ class GaussianModel:
         selected_pts_mask = torch.where(padded_grad >= grad_threshold, True, False)
         selected_pts_mask = torch.logical_and(selected_pts_mask,
                                               torch.max(self.get_scaling, dim=1).values > self.percent_dense*scene_extent)
-        if selection_mask is not None:
-            self._validate_density_mask(selection_mask, grads.shape[0], "selection_mask")
-            # Gradients and decisions refer to the pre-clone population. New
-            # clones must not become split candidates in this same event.
-            padded_selection = torch.zeros_like(selected_pts_mask)
-            padded_selection[:selection_mask.shape[0]] = selection_mask
-            selected_pts_mask = torch.logical_and(selected_pts_mask, padded_selection)
-            selected_count = int(selected_pts_mask.sum().item())
-            if selected_count == 0:
-                return (0, selected_pts_mask) if return_selection else 0
 
         stds = self.get_scaling[selected_pts_mask].repeat(N,1)
         means =torch.zeros((stds.size(0), 3),device="cuda")
@@ -393,22 +371,12 @@ class GaussianModel:
 
         prune_filter = torch.cat((selected_pts_mask, torch.zeros(N * selected_pts_mask.sum(), device="cuda", dtype=bool)))
         self.prune_points(prune_filter)
-        if return_selection:
-            return int(selected_pts_mask.sum().item()), selected_pts_mask
-        if selection_mask is not None:
-            return selected_count
 
-    def densify_and_clone(self, grads, grad_threshold, scene_extent, selection_mask=None, return_selection=False):
+    def densify_and_clone(self, grads, grad_threshold, scene_extent):
         # Extract points that satisfy the gradient condition
         selected_pts_mask = torch.where(torch.norm(grads, dim=-1) >= grad_threshold, True, False)
         selected_pts_mask = torch.logical_and(selected_pts_mask,    # self.percent_dense = 0.01
                             torch.max(self.get_scaling, dim=1).values <= self.percent_dense*scene_extent)
-        if selection_mask is not None:
-            self._validate_density_mask(selection_mask, self.get_xyz.shape[0], "selection_mask")
-            selected_pts_mask = torch.logical_and(selected_pts_mask, selection_mask)
-            selected_count = int(selected_pts_mask.sum().item())
-            if selected_count == 0:
-                return (0, selected_pts_mask) if return_selection else 0
         
         new_xyz = self._xyz[selected_pts_mask]
         new_features_dc = self._features_dc[selected_pts_mask]
@@ -418,65 +386,13 @@ class GaussianModel:
         new_rotation = self._rotation[selected_pts_mask]
 
         self.densification_postfix(new_xyz, new_features_dc, new_features_rest, new_opacities, new_scaling, new_rotation)
-        if return_selection:
-            return int(selected_pts_mask.sum().item()), selected_pts_mask
-        if selection_mask is not None:
-            return selected_count
 
-    def densify_and_prune(
-        self, max_grad, min_opacity, extent, max_screen_size,
-        protection_support=None,
-    ):
-        """Run native ADC, optionally reporting supported densification lineage.
-
-        ``protection_support`` is a boolean [N] mask for the input population.
-        It only tracks actual clone parents/children and split children for a
-        later pruning stage; it never gates native clone, split, or cleanup.
-        When supplied, return ``(summary, post_cleanup_protection)``. The
-        default path retains its original operations and ``None`` return.
-        """
-        if protection_support is not None:
-            original_count = int(self.get_xyz.shape[0])
-            self._validate_density_mask(
-                protection_support, original_count, "protection_support",
-            )
-            summary = {
-                "input_count": original_count,
-                "vcd_candidates": original_count,
-                "cloned": 0,
-                "split_parents": 0,
-                "split_children": 0,
-                "cleanup_pruned": 0,
-                "output_count": original_count,
-                "prune_all_guard": False,
-            }
+    def densify_and_prune(self, max_grad, min_opacity, extent, max_screen_size):
         grads = self.xyz_gradient_accum / self.denom
         grads[grads.isnan()] = 0.0
 
-        if protection_support is None:
-            self.densify_and_clone(grads, max_grad, extent)
-            self.densify_and_split(grads, max_grad, extent)
-        else:
-            # No selection_mask: even zero-selection events must execute all
-            # native topology/Adam operations and consume the same RNG stream.
-            summary["cloned"], clone_selection = self.densify_and_clone(
-                grads, max_grad, extent, return_selection=True,
-            )
-            cloned_support = protection_support[clone_selection]
-            protection = torch.cat((
-                clone_selection & protection_support, cloned_support,
-            ))
-            split_support = torch.cat((protection_support, cloned_support))
-            summary["split_parents"], split_selection = self.densify_and_split(
-                grads, max_grad, extent, return_selection=True,
-            )
-            summary["split_children"] = 2 * summary["split_parents"]
-            # Native split repeats the selected parent block twice, then
-            # removes those parents from the pre-split population.
-            protection = torch.cat((
-                protection[~split_selection],
-                split_support[split_selection].repeat(2),
-            ))
+        self.densify_and_clone(grads, max_grad, extent)
+        self.densify_and_split(grads, max_grad, extent)
 
         prune_mask = (self.get_opacity < min_opacity).squeeze()
         if max_screen_size:
@@ -486,144 +402,8 @@ class GaussianModel:
         self.prune_points(prune_mask)
 
         torch.cuda.empty_cache()
-        if protection_support is not None:
-            summary["cleanup_pruned"] = int(prune_mask.sum().item())
-            summary["output_count"] = int(self.get_xyz.shape[0])
-            return summary, protection[~prune_mask.reshape(-1)]
-
-    def _validate_density_mask(self, mask, count, name):
-        if not isinstance(mask, torch.Tensor):
-            raise TypeError(f"{name} must be a torch.Tensor")
-        if mask.dtype != torch.bool:
-            raise TypeError(f"{name} must have bool dtype")
-        if mask.ndim != 1 or mask.shape[0] != count:
-            raise ValueError(f"{name} must have shape [{count}]")
-        if mask.device != self.get_xyz.device:
-            raise ValueError(f"{name} must be on {self.get_xyz.device}")
-
-    def _protect_last_density_point(self, prune_mask):
-        """Keep a finite highest-opacity point if a density event removes all.
-
-        Only used by the opt-in view-consistent path. Refuse an entirely
-        non-finite model instead of silently selecting an invalid survivor.
-        """
-        if prune_mask.numel() == 0 or not bool(prune_mask.all().item()):
-            return prune_mask, False
-        opacity = self.get_opacity.detach().flatten()
-        finite = torch.isfinite(opacity)
-        for values in (
-            self._xyz, self._features_dc, self._features_rest,
-            self._scaling, self._rotation, self._opacity,
-        ):
-            finite &= torch.isfinite(values.detach().flatten(start_dim=1)).all(dim=1)
-        if not bool(finite.any().item()):
-            raise RuntimeError("Density control cannot retain a finite Gaussian")
-        survivor = torch.where(finite, opacity, torch.full_like(opacity, -torch.inf)).argmax()
-        protected_mask = prune_mask.clone()
-        protected_mask[survivor] = False
-        return protected_mask, True
-
-    @torch.no_grad()
-    def densify_and_prune_view_consistent(
-        self, max_grad, min_opacity, extent, max_screen_size,
-        densify_mask=None, *,
-        return_densify_protection=False,
-    ):
-        """Apply EGD selection to the *original* population of an event.
-
-        ``densify_mask`` is a boolean [N] tensor on the model device that gates
-        the original gradient/size clone-split rules.
-        Newborn Gaussians are never subject to stale original-row decisions.
-        Ordinary low-opacity/size cleanup remains active. No persistent
-        statistics are added, so legacy checkpoints retain their format.
-        Opt-in ``return_densify_protection`` returns ``(summary, mask)`` with
-        a post-cleanup mask of actual clone parents/newborns and split children.
-        It records this event only, and never changes any removal decision.
-        """
-        original_count = int(self.get_xyz.shape[0])
-        device = self.get_xyz.device
-        if densify_mask is None:
-            densify_mask = torch.ones(original_count, dtype=torch.bool, device=device)
-        else:
-            self._validate_density_mask(densify_mask, original_count, "densify_mask")
-        summary = {
-            "input_count": original_count,
-            "vcd_candidates": int(densify_mask.sum().item()),
-            "cloned": 0,
-            "split_parents": 0,
-            "split_children": 0,
-            "cleanup_pruned": 0,
-            "output_count": original_count,
-            "prune_all_guard": False,
-        }
-        if original_count == 0:
-            if return_densify_protection:
-                return summary, torch.zeros(0, dtype=torch.bool, device=device)
-            return summary
-
-        grads = torch.nan_to_num(
-            self.xyz_gradient_accum / self.denom,
-            nan=0.0, posinf=0.0, neginf=0.0,
-        )
-
-        if return_densify_protection:
-            summary["cloned"], clone_selection = self.densify_and_clone(
-                grads, max_grad, extent, selection_mask=densify_mask,
-                return_selection=True,
-            )
-            # Clone appends selected rows; both parent and child are protected.
-            protection = torch.cat((
-                clone_selection,
-                torch.ones(summary["cloned"], dtype=torch.bool, device=device),
-            ))
-            summary["split_parents"], split_selection = self.densify_and_split(
-                grads, max_grad, extent, selection_mask=densify_mask,
-                return_selection=True,
-            )
-            # Split removes its selected parents, then appends two children per
-            # parent. The returned selection uses the exact pre-split ordering.
-            protection = torch.cat((
-                protection[~split_selection],
-                torch.ones(2 * summary["split_parents"], dtype=torch.bool, device=device),
-            ))
-        else:
-            summary["cloned"] = self.densify_and_clone(
-                grads, max_grad, extent, selection_mask=densify_mask,
-            )
-            summary["split_parents"] = self.densify_and_split(
-                grads, max_grad, extent, selection_mask=densify_mask,
-            )
-        summary["split_children"] = 2 * summary["split_parents"]
-
-        cleanup_mask = (self.get_opacity < min_opacity).flatten()
-        if max_screen_size:
-            big_points_vs = self.max_radii2D > max_screen_size
-            big_points_ws = self.get_scaling.max(dim=1).values > 0.1 * extent
-            cleanup_mask = torch.logical_or(
-                torch.logical_or(cleanup_mask, big_points_vs), big_points_ws,
-            )
-        cleanup_mask, protected = self._protect_last_density_point(cleanup_mask)
-        summary["prune_all_guard"] |= protected
-        summary["cleanup_pruned"] = int(cleanup_mask.sum().item())
-        if summary["cleanup_pruned"]:
-            self.prune_points(cleanup_mask)
-            if return_densify_protection:
-                protection = protection[~cleanup_mask]
-
-        # Legacy ADC replaces every Parameter even for empty topology edits,
-        # discarding this iteration's pending gradients before optimizer.step.
-        # Match that effective update schedule for enabled no-op events too;
-        # retain Parameter identities/Adam moments without adding an update.
-        self.optimizer.zero_grad(set_to_none=True)
-        self.xyz_gradient_accum.zero_()
-        self.denom.zero_()
-        self.max_radii2D.zero_()
-        summary["output_count"] = int(self.get_xyz.shape[0])
-        torch.cuda.empty_cache()
-        if return_densify_protection:
-            return summary, protection
-        return summary
 
     def add_densification_stats(self, viewspace_point_tensor, update_filter):
         self.xyz_gradient_accum[update_filter] += torch.norm(viewspace_point_tensor.grad[update_filter,:2], dim=-1, keepdim=True)
         self.denom[update_filter] += 1
+

@@ -16,8 +16,6 @@ SCRIPTS = Path("scripts/ablation")
 VARIANTS = {
     "baseline": (False, "none"),
     "complement_only": (True, "none"),
-    "egd_only": (False, "vcd"),
-    "complement_egd": (True, "vcd"),
 }
 DATASETS = {
     "llff": (3, 8, "fern"),
@@ -101,9 +99,7 @@ class AblationLauncherTest(unittest.TestCase):
     def fixture(self, directory, dataset):
         root = Path(directory)
         repo = root / "repo with spaces"
-        for relative in (SCRIPTS, Path("scripts/mvs_complement"),
-                         Path("scripts/mvs_vcd_vcp"), Path("scripts/dropgaussian_vcd_vcp"),
-                         Path("scripts/vcd_vcp")):
+        for relative in (SCRIPTS, Path("scripts/mvs_complement")):
             shutil.copytree(ROOT / relative, repo / relative)
         common = repo / "scripts/all"
         common.mkdir()
@@ -173,7 +169,6 @@ class AblationLauncherTest(unittest.TestCase):
                 with self.subTest(variant=variant, dataset=dataset), tempfile.TemporaryDirectory() as directory:
                     repo, env, log = self.fixture(directory, dataset)
                     env.update(GPU_ID="4", MODE="mvs" if complement else "dropgaussian",
-                               DENSITY_CONTROL=density,
                                MVS_COMPLEMENT_MODE="coverage" if complement else "none")
                     result = self.run_script(variant, dataset, repo=repo, env=env)
                     self.assert_success(result)
@@ -185,13 +180,11 @@ class AblationLauncherTest(unittest.TestCase):
                     self.assertEqual([call["kind"] for call in calls], expected)
                     args = calls[0]["args"]
                     for flag, value in {
-                        "--density_control": density, "--n_views": str(views),
+                        "--n_views": str(views),
                         "-r": str(resolution), "--iterations": "10000", "--dataset_name": dataset,
                     }.items():
                         self.assertEqual(last_value(args, flag), value)
-                    # These variants keep the auto strategy, which resolves to
-                    # no additional pruning for density none/vcd.
-                    self.assertFalse(any(arg.startswith(("--vcp", "--fastgs", "--dpp")) for arg in args))
+                    self.assertFalse(any(arg.startswith(("--density", "--vcd", "--vcp", "--fastgs", "--dpp")) for arg in args))
                     effective_mvs = complement and dataset != "blender"
                     self.assertEqual(last_value(args, "--init_mode"),
                                      "mvs_anywhere" if effective_mvs else "colmap_dense")
@@ -212,7 +205,7 @@ class AblationLauncherTest(unittest.TestCase):
                         self.assertNotIn("--rand_pcd", args)
                     self.assertFalse(any(arg.startswith(("--mvs_surface", "--mvs_geometry")) for arg in args))
                     self.assertEqual(calls[0]["gpu"], "4")
-                    setting = repo / "output/ablation" / variant / f"{dataset}{views}"
+                    setting = repo / "output/mvs_only/ablation" / variant / f"{dataset}{views}"
                     self.assertEqual(Path(last_value(args, "-m")), setting / scene)
                     self.assertEqual(last_value(calls[1]["args"], "-r"), str(resolution))
                     self.assertEqual(last_value(calls[1]["args"], "--iteration"), "10000")
@@ -240,7 +233,7 @@ class AblationLauncherTest(unittest.TestCase):
                 self.assertEqual(trained_scenes, ALL_SCENES[dataset].split())
 
     def test_removed_variants_are_rejected_before_dispatch(self):
-        for variant in ("tbp_only", "complement_tbp", "egd_tbp"):
+        for variant in ("tbp_only", "complement_tbp", "egd_tbp", "egd_only", "dpp_only", "egd_dpp", "complement_egd", "complement_dpp"):
             for runner, arguments in (("_run.sh", (variant, "llff")),
                                       ("_matrix.sh", (variant,))):
                 with self.subTest(variant=variant, runner=runner):
@@ -272,7 +265,6 @@ class AblationLauncherTest(unittest.TestCase):
     def test_matching_method_environment_is_allowed_and_conflicts_rejected(self):
         for variant, (complement, density) in VARIANTS.items():
             expected = {"MODE": "mvs" if complement else "dropgaussian",
-                        "DENSITY_CONTROL": density,
                         "MVS_COMPLEMENT_MODE": "coverage" if complement else "none"}
             for dataset in ("llff", "blender"):
                 with self.subTest(variant=variant, dataset=dataset):
@@ -300,7 +292,7 @@ class AblationLauncherTest(unittest.TestCase):
             "--n_views", "--n_v", "--iterations", "--iter", "--seed", "--test_iterations",
             "--save_iterations", "--start_checkpoint", "--eval", "--images", "-w",
         )
-        for variant in ("complement_only", "egd_only", "baseline"):
+        for variant in VARIANTS:
             for option in options:
                 for args in ((option, "invalid"), (option + "=invalid",)):
                     with self.subTest(variant=variant, args=args):
@@ -318,7 +310,7 @@ class AblationLauncherTest(unittest.TestCase):
                        MVS_COMPLEMENT_CANDIDATE_POINTS="600000", MVS_COMPLEMENT_COVERAGE_PIXELS="3",
                        MVS_COMPLEMENT_DEPTH_SCALE="2e-2", MVS_INIT_PATH="/cache with spaces/cloud.npz")
             literal = "$(touch should_not_exist); * ' quoted"
-            result = self.run_script("complement_egd", repo=repo, env=env, cwd=directory,
+            result = self.run_script("complement_only", repo=repo, env=env, cwd=directory,
                                      args=("--literal", literal, "--empty", ""))
             self.assert_success(result)
             calls = [json.loads(line) for line in log.read_text().splitlines()]
@@ -330,7 +322,7 @@ class AblationLauncherTest(unittest.TestCase):
                 "--mvs_complement_depth_scale": "2e-2", "--mvs_init_path": "/cache with spaces/cloud.npz",
             }.items():
                 self.assertEqual(last_value(args, flag), value)
-            self.assertEqual(last_value(args, "-m"), str(output / "complement_egd/llff9/fern"))
+            self.assertEqual(last_value(args, "-m"), str(output / "complement_only/llff9/fern"))
             self.assertEqual(calls[0]["gpu"], "3")
             self.assertFalse((Path(directory) / "should_not_exist").exists())
 
@@ -353,7 +345,7 @@ class AblationLauncherTest(unittest.TestCase):
             self.assertFalse(output.exists())
 
     def test_matrix_subset_and_per_setting_gpu_precedence(self):
-        result = self.run_script("complement_egd", matrix=True, args=("--dry-run",), env=dict(
+        result = self.run_script("complement_only", matrix=True, args=("--dry-run",), env=dict(
             clean_environment(), MATRIX="llff:3 llff:6 dtu:9 blender:8", GPU_ID="7",
             GPU_LLFF="2", GPU_LLFF_6="4", GPU_DTU_9="5"))
         self.assert_success(result)
@@ -374,7 +366,7 @@ class AblationLauncherTest(unittest.TestCase):
                 result = self.run_script("complement_only", matrix=True,
                                          env=dict(clean_environment(), DRY_RUN="1", **changes))
                 self.assert_rejected_without_dispatch(result)
-        result = self.run_script("egd_only", matrix=True, args=("--dry-run", "--n_v", "6"))
+        result = self.run_script("baseline", matrix=True, args=("--dry-run", "--n_v", "6"))
         self.assert_rejected_without_dispatch(result)
 
     def test_actual_matrix_rejects_later_invalid_entries_before_training(self):
@@ -424,16 +416,16 @@ class AblationLauncherTest(unittest.TestCase):
             self.assertEqual(marker.read_text(), "original results")
             self.assert_success(self.run_script("complement_only", repo=repo, env=env, args=("--dry-run",)))
             self.assertEqual(log.read_text(), original_log)
-            self.assert_success(self.run_script("egd_only", repo=repo, env=env))
+            self.assert_success(self.run_script("baseline", repo=repo, env=env))
             self.assertTrue((output / "complement_only/llff3/metrics_mean.txt").is_file())
-            self.assertTrue((output / "egd_only/llff3/metrics_mean.txt").is_file())
+            self.assertTrue((output / "baseline/llff3/metrics_mean.txt").is_file())
             self.assertEqual(marker.read_text(), "original results")
 
     def test_training_failure_stops_matrix_without_render_or_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
             repo, env, log = self.fixture(directory, "llff")
             env.update(MATRIX="llff:3 llff:6", FAKE_FAIL_TRAIN="1")
-            result = self.run_script("complement_egd", repo=repo, env=env, matrix=True)
+            result = self.run_script("complement_only", repo=repo, env=env, matrix=True)
             self.assertEqual(result.returncode, 23, result.stdout + result.stderr)
             calls = [json.loads(line) for line in log.read_text().splitlines()]
             self.assertEqual([call["kind"] for call in calls], ["train.py"])

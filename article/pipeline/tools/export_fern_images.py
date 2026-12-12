@@ -23,6 +23,17 @@ import sys
 from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[3]
+LEGACY_DEPENDENCIES = (
+    "gaussian_renderer/fastgs_pruning.py",
+    "utils/view_consistent_density.py",
+)
+missing = [path for path in LEGACY_DEPENDENCIES if not (REPO / path).is_file()]
+if missing:
+    raise SystemExit(
+        "Historical EGD/DPP image exporter requires the saved implementation "
+        "exp/mvs-vcd-vcp@e052a19. Run it from that revision; no output was written. "
+        "Missing dependencies: " + ", ".join(missing)
+    )
 sys.path.insert(0, str(REPO))
 
 import matplotlib

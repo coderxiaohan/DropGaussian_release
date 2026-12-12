@@ -1,5 +1,7 @@
 # Scene-Adaptive MVS Prior Fusion for DropGaussian
 
+> 历史归档：本文是早期 adaptive MVS 研究报告，随 `exp/mvs-vcd-vcp@e052a19` 保存；正文中的策略、入口及验证结果属于历史记录，不是当前 `exp/mvs-only-dropgaussian` 分支的实现说明。以下正文保持原样，当前用法见[项目 README](../../README.md)。
+
 ## 1. 目标与约束
 
 本方法只改变 3D Gaussian 的初始化，不修改 DropGaussian 的渲染器、损失函数、

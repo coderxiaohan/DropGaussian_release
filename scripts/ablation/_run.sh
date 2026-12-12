@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Fixed module ablations. Reuse the existing train/render/evaluate pipeline;
-# do not change the initializer, density algorithms, or complete-method launcher.
+# Both variants use original DropGaussian densification and pruning.
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo_root=$(cd "$script_dir/../.." && pwd)
 variant=${1:?An ablation variant is required}
@@ -10,15 +10,9 @@ dataset=${2:?A dataset is required}
 shift 2
 
 complement=0
-use_dpp=0
 case "$variant" in
-    baseline) density=none ;;
-    complement_only) complement=1; density=none ;;
-    egd_only) density=vcd ;;
-    dpp_only) density=vcp; use_dpp=1 ;;
-    egd_dpp) density=vcd_vcp; use_dpp=1 ;;
-    complement_egd) complement=1; density=vcd ;;
-    complement_dpp) complement=1; density=vcp; use_dpp=1 ;;
+    baseline) ;;
+    complement_only) complement=1 ;;
     *) echo "Unknown ablation variant: $variant" >&2; exit 2 ;;
 esac
 case "$dataset" in
@@ -37,35 +31,22 @@ while (( $# )); do
             printf '%s\n' \
                 "Usage: bash scripts/ablation/${variant}/train_${dataset}.sh [--dry-run] [train.py arguments...]" \
                 '' \
-                "Fixed variant: ${variant}; geometry complement=${complement}; density_control=${density}." \
-                'EGD = vcd; DPP uses vcp with the fastgs strategy and same-event protection.' \
-                'DPP-only fixes vcp + fastgs strategy + same-event protection + --dpp_only.' \
-                'DPP-only uses base initialization, native ADC throughout, and no MVS.' \
-                'Complement+DPP uses coverage MVS initialization and native ADC, with no EGD densification gate.' \
-                'Its same-event multiview support is used only for late-pruning protection, not EGD gating.' \
-                'EGD+DPP uses base initialization, active EGD gating and protected DPP; no MVS or --dpp_only.' \
-                'none retains the original DropGaussian density control.' \
-                'Only the selected modules change; DropGaussian regularization remains enabled.' \
-                'Complement means retaining reconstructed base geometry and adding coverage-selected MVS points,' \
-                'not direct replacement by MVS. Missing reconstructed geometry follows the full-method fallback.' \
-                'Blender always uses original random initialization (10000 points), without MVS caches.' \
-                'On Blender: complement_only=baseline, complement_egd=egd_only, complement_dpp=dpp_only;' \
-                'egd_dpp is equivalent to the full-method Blender policy.' \
+                "Fixed variant: ${variant}; geometry complement=${complement}." \
+                'Densification and pruning match original DropGaussian.' \
+                'Complement retains reconstructed geometry and adds coverage-selected MVS points.' \
+                'Blender uses original random initialization (10000 points), without MVS caches.' \
                 "Defaults: all configured ${dataset} scenes, ${default_views} training views, 10000 iterations, GPU 0." \
                 'All scenes does not mean all images are used for training; N_VIEWS selects sparse views.' \
                 'Overrides: N_VIEWS, GPU_ID, SCENES, DATA_ROOT, ITERATIONS, RESOLUTION,' \
                 'PYTHON_BIN, OUTPUT_ROOT, DTU_MASK_ROOT, SEED, PORT.' \
-                'DPP variants (dpp_only, egd_dpp, complement_dpp) numeric settings: DPP_PRUNE_INTERVAL=8000, DPP_LOSS_THRESHOLD=0.1,' \
-                'DPP_PRUNE_THRESHOLD=0.9, DPP_OPACITY_THRESHOLD=0.1; Blender requires N_VIEWS <= 8.' \
-                'Direct DPP_ONLY, FASTGS_* and VCP_STRATEGY environment settings are disabled.' \
                 'Real-dataset complementary variants also accept MVS_INIT_PATH and numeric MVS_COMPLEMENT_* settings:' \
                 'MAX_POINTS=100000, TOTAL_POINTS=0, CANDIDATE_POINTS=500000, COVERAGE_PIXELS=2.0, DEPTH_SCALE=0.02.' \
                 'TOTAL_POINTS=0 keeps all base points; a positive cap may subsample base geometry.' \
                 'MVS caches must match training views; base geometry training-view-only provenance is not independently verified.' \
-                'MODE, DENSITY_CONTROL and MVS_COMPLEMENT_MODE are fixed by the variant; conflicting values are rejected.' \
+                'MODE and MVS_COMPLEMENT_MODE are fixed by the variant; conflicting values are rejected.' \
                 'Leave those method environment variables unset. Use environment settings, not method/protocol CLI overrides.' \
                 'OUTPUT_ROOT is always a common parent: <root>/<variant>/<dataset><views>/<scene>.' \
-                'Default parent: <repo>/output/ablation. Existing nonempty settings are rejected, never reused.' \
+                'Default parent: <repo>/output/mvs_only/ablation. Existing nonempty settings are rejected, never reused.' \
                 'Use a fresh OUTPUT_ROOT when changing parameters. --dry-run or DRY_RUN=1 writes nothing.' \
                 'Each run performs train -> render -> evaluate -> summarize; no training is started by --help.'
             exit 0
@@ -109,19 +90,12 @@ while (( $# )); do
     shift
 done
 
-# These method variables are consumed by other launchers, never this fixed
-# ablation. Reject inherited values rather than silently mislabel a run.
-for name in ${!FASTGS_@} ${!DPP_@} ${!TBP_@} VCP_STRATEGY; do
-    [[ -v "$name" ]] || continue
-    case "$name" in
-        DPP_PRUNE_INTERVAL|DPP_LOSS_THRESHOLD|DPP_PRUNE_THRESHOLD|DPP_OPACITY_THRESHOLD)
-            if [[ "$use_dpp" == 1 ]]; then
-                continue
-            fi
-            ;;
-    esac
-    echo "${variant} does not accept ${name}; use its documented fixed-policy settings." >&2
-    exit 2
+# Reject inherited controller settings from historical branches.
+for name in DENSITY_CONTROL VCP_STRATEGY ${!FASTGS_@} ${!DPP_@} ${!TBP_@}; do
+    if [[ -v "$name" ]]; then
+        echo "${name} is unavailable; this branch uses original DropGaussian densification and pruning." >&2
+        exit 2
+    fi
 done
 
 logical_mode=dropgaussian
@@ -134,10 +108,6 @@ if [[ ${MODE+x} && "$MODE" != "$logical_mode" ]]; then
     echo "${variant} fixes MODE=${logical_mode}; unset the conflicting MODE=${MODE}." >&2
     exit 2
 fi
-if [[ ${DENSITY_CONTROL+x} && "$DENSITY_CONTROL" != "$density" ]]; then
-    echo "${variant} fixes DENSITY_CONTROL=${density}; unset the conflicting DENSITY_CONTROL=${DENSITY_CONTROL}." >&2
-    exit 2
-fi
 if [[ ${MVS_COMPLEMENT_MODE+x} && "$MVS_COMPLEMENT_MODE" != "$complement_mode" ]]; then
     echo "${variant} fixes MVS_COMPLEMENT_MODE=${complement_mode}; unset the conflicting MVS_COMPLEMENT_MODE=${MVS_COMPLEMENT_MODE}." >&2
     exit 2
@@ -147,11 +117,6 @@ n_views=${N_VIEWS:-$default_views}
 gpu_id=${GPU_ID:-0}
 if ! [[ "$n_views" =~ ^[1-9][0-9]*$ ]]; then
     echo "N_VIEWS must be one positive integer." >&2; exit 2
-fi
-if [[ "$use_dpp" == 1 && "$dataset" == blender ]] && \
-        { [[ ${#n_views} -gt 1 ]] || [[ "$n_views" -gt 8 ]]; }; then
-    echo "${variant}/Blender requires N_VIEWS <= 8; larger values would mislabel the sparse-view protocol." >&2
-    exit 2
 fi
 if ! [[ "$gpu_id" =~ ^[0-9]+$ ]]; then
     echo "GPU_ID must be one non-negative integer." >&2; exit 2
@@ -171,7 +136,7 @@ effective_mode=$logical_mode
 method_args=()
 if [[ "$dataset" == blender ]]; then
     effective_mode=dropgaussian
-    echo "${variant}/Blender: original random initialization (10000 points), no MVS; density_control=${density}." >&2
+    echo "${variant}/Blender: original random initialization (10000 points), no MVS; original DropGaussian densification and pruning." >&2
     if [[ "$complement" == 1 ]]; then
         echo "The complement module is inactive on Blender, matching the complete-method dataset policy." >&2
     fi
@@ -203,32 +168,7 @@ elif [[ "$complement" == 1 ]]; then
         --mvs_complement_depth_scale "$depth_scale")
 fi
 
-if [[ "$use_dpp" == 1 ]]; then
-    dpp_interval=${DPP_PRUNE_INTERVAL:-8000}
-    dpp_loss=${DPP_LOSS_THRESHOLD:-0.1}
-    dpp_score=${DPP_PRUNE_THRESHOLD:-0.9}
-    dpp_opacity=${DPP_OPACITY_THRESHOLD:-0.1}
-    if ! [[ "$dpp_interval" =~ ^[1-9][0-9]*$ ]]; then
-        echo "DPP_PRUNE_INTERVAL must be a positive integer." >&2; exit 2
-    fi
-    for name in dpp_loss dpp_score dpp_opacity; do
-        if ! [[ "${!name}" =~ ^([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$ ]] || \
-                ! awk -v value="${!name}" 'BEGIN { exit !(value + 0 >= 0 && value + 0 <= 1) }'; then
-            echo "DPP thresholds must be finite numbers in [0, 1]: $name=${!name}." >&2
-            exit 2
-        fi
-    done
-    if [[ "$variant" == dpp_only || "$variant" == complement_dpp ]]; then
-        method_args+=(--dpp_only)
-    fi
-    method_args+=(--vcp_strategy fastgs --fastgs_protect_egd
-        --fastgs_prune_interval "$dpp_interval"
-        --fastgs_loss_threshold "$dpp_loss"
-        --fastgs_prune_threshold "$dpp_score"
-        --fastgs_opacity_threshold "$dpp_opacity")
-fi
-
-output_parent=${OUTPUT_ROOT:-$repo_root/output/ablation}
+output_parent=${OUTPUT_ROOT:-$repo_root/output/mvs_only/ablation}
 setting_output="${output_parent%/}/${variant}/${dataset}${n_views}"
 if [[ "$dry_run" == 0 && ( -e "$setting_output" || -L "$setting_output" ) ]]; then
     if [[ -L "$setting_output" || ! -d "$setting_output" ]]; then
@@ -244,7 +184,7 @@ if [[ "$dry_run" == 0 && ( -e "$setting_output" || -L "$setting_output" ) ]]; th
     fi
 fi
 
-command=(env "MODE=$effective_mode" "DATASET=$dataset" "DENSITY_CONTROL=$density"
+command=(env "MODE=$effective_mode" "DATASET=$dataset"
     "N_VIEWS=$n_views" "GPU_ID=$gpu_id" "OUTPUT_ROOT=$setting_output"
     bash "$repo_root/scripts/all/train_mvsdrop_benchmark.sh"
     "${train_args[@]}" "${method_args[@]}")

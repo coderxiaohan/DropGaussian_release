@@ -23,6 +23,19 @@ import time
 import traceback
 
 ROOT = Path(__file__).resolve().parents[3]
+LEGACY_DEPENDENCIES = (
+    "utils/fastgs_pruning.py",
+    "utils/view_consistent_density.py",
+    "gaussian_renderer/fastgs_pruning.py",
+    "gaussian_renderer/density.py",
+)
+missing = [path for path in LEGACY_DEPENDENCIES if not (ROOT / path).is_file()]
+if missing:
+    raise SystemExit(
+        "Historical EGD/DPP pruning replay requires the saved implementation "
+        "exp/mvs-vcd-vcp@e052a19. Run it from that revision; no output was written. "
+        "Missing dependencies: " + ", ".join(missing)
+    )
 SOURCE = ROOT / "output/mvs_complement_egd_fastgs/coverage/keep_base/llff3/fern"
 DEST = ROOT / "article/pipeline/fern_llff3/R5_pruning"
 MODEL = DEST / "replay_run"

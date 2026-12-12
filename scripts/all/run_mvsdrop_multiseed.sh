@@ -21,7 +21,7 @@ fi
 protocol_commit=$(git -C "$repo_root" rev-parse HEAD)
 echo "Paired-protocol commit: $protocol_commit"
 
-output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_vcd_vcp/multiseed}
+output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/multiseed}
 read -r -a seeds <<< "${SEEDS:-0 1 2}"
 read -r -a matrix <<< "${MATRIX:-llff:3 llff:6 llff:9 dtu:3 dtu:6 dtu:9 mipnerf360:12 mipnerf360:24 blender:8}"
 read -r -a modes <<< "${MODES:-dropgaussian mvs}"

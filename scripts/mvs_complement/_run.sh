@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Geometry-complement initialization on real datasets, original random
-# initialization on Blender, with EGD and protected DPP pruning.
+# initialization on Blender, with original DropGaussian densification and pruning.
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo_root=$(cd "$script_dir/../.." && pwd)
 dataset=${1:?A dataset is required}
@@ -54,11 +54,9 @@ while (( $# )); do
             printf '%s\n' \
                 "Usage: bash scripts/mvs_complement/train_${dataset}.sh [--dry-run] [train.py arguments...]" \
                 '' \
+                'Densification and pruning always match original DropGaussian.' \
                 'Real datasets: preserve reconstructed geometry and use MVS to complement training-view coverage.' \
                 'Blender main method: original DropGaussian random initialization (10000 points), without MVS.' \
-                'DropGaussian with EGD/DPP: error-guided densification and same-event-protected count-based pruning.' \
-                'Fixes --vcp_strategy fastgs --fastgs_protect_egd; uses the training defaults for pruning thresholds and schedule.' \
-                'FASTGS_* and DPP_* environment overrides are disabled here; configurable coverage runs use scripts/mvs_complement_egd_fastgs/.' \
                 "Defaults: all configured ${dataset} scenes, ${default_views} training views, 10000 iterations, GPU 0." \
                 'All scenes does not mean all input views; N_VIEWS controls sparse-view training.' \
                 'MVS_COMPLEMENT_MODE: coverage (default), concat, balanced, or none.' \
@@ -84,14 +82,12 @@ while (( $# )); do
                 'Baseline geometry assets are reused; their training-view-only provenance is not independently verified.' \
                 'MVS branches treat missing/incompatible caches as errors, not random-cloud fallbacks.' \
                 'Blender random forces MODE=dropgaussian; MVS branches force MODE=mvs and strategy=replace.' \
-                'All branches force density_control=vcd_vcp.' \
                 'Overrides: N_VIEWS, GPU_ID, SCENES, DATA_ROOT, ITERATIONS, RESOLUTION,' \
                 'PYTHON_BIN, OUTPUT_ROOT, MVS_INIT_PATH, MVS_INIT_MAX_POINTS, DTU_MASK_ROOT, SEED, PORT.' \
                 'Use environment settings, not CLI source/model/dataset/iteration/resolution/method options.' \
                 'OUTPUT_ROOT is a parent: Blender random uses <root>/blender_random/blender<views>.' \
                 'MVS branches use <root>/<mode>/<keep_base or budgetN>/<dataset><views>.' \
-                'Default parent: <repo>/output/mvs_complement_dpp. Existing nonempty settings are never reused.' \
-                'Historical results under output/mvs_complement remain unchanged and are not DPP results.' \
+                'Default parent: <repo>/output/mvs_only/complement. Existing nonempty settings are never reused.' \
                 "Example: GPU_ID=0 N_VIEWS=${default_views} bash scripts/mvs_complement/train_${dataset}.sh" \
                 'DRY_RUN=1 or --dry-run prints dispatch only, without data checks or output writes.' \
                 'Train -> render -> evaluate -> summarize uses the existing common runner.'
@@ -102,13 +98,11 @@ while (( $# )); do
     esac
 done
 
-if [[ ${VCP_STRATEGY+x} && "$VCP_STRATEGY" != fastgs ]]; then
-    echo "This method fixes VCP_STRATEGY=fastgs; unset the conflicting value." >&2
-    exit 2
-fi
-for name in ${!TBP_@} ${!FASTGS_@} ${!DPP_@}; do
-    echo "${name} is not supported by this launcher; pruning uses the documented fixed defaults." >&2
-    exit 2
+for name in DENSITY_CONTROL VCP_STRATEGY ${!TBP_@} ${!FASTGS_@} ${!DPP_@}; do
+    if [[ -v "$name" ]]; then
+        echo "$name is unavailable; this branch uses original DropGaussian densification and pruning." >&2
+        exit 2
+    fi
 done
 
 complement_mode=${MVS_COMPLEMENT_MODE:-coverage}
@@ -154,7 +148,7 @@ case "$dry_run" in
     *) echo "DRY_RUN must be 0 or 1." >&2; exit 2 ;;
 esac
 
-output_parent=${OUTPUT_ROOT:-$repo_root/output/mvs_complement_dpp}
+output_parent=${OUTPUT_ROOT:-$repo_root/output/mvs_only/complement}
 if [[ "$blender_random" == 1 ]]; then
     setting_output="${output_parent%/}/blender_random/blender${n_views}"
 else
@@ -165,7 +159,7 @@ else
     setting_output="${output_parent%/}/${complement_mode}/${budget_label}/${dataset}${n_views}"
 fi
 if [[ "$dry_run" == 0 && ( -e "$setting_output" || -L "$setting_output" ) ]]; then
-    if [[ ! -d "$setting_output" ]]; then
+    if [[ -L "$setting_output" || ! -d "$setting_output" ]]; then
         echo "Output setting path already exists and is not a directory: $setting_output" >&2
         exit 2
     fi
@@ -178,13 +172,13 @@ if [[ "$dry_run" == 0 && ( -e "$setting_output" || -L "$setting_output" ) ]]; th
     fi
 fi
 if [[ "$blender_random" == 1 ]]; then
-    echo "Blender main method: original DropGaussian random initialization (10000 points), no MVS/cache requirement; EGD/DPP enabled." >&2
+    echo "Blender main method: original DropGaussian random initialization (10000 points), no MVS/cache requirement; original DropGaussian densification and pruning." >&2
     echo "Blender ignores MVS_COMPLEMENT_* budgets/selection settings and MVS_INIT_* settings; use MVS_COMPLEMENT_MODE=none for the direct-MVS ablation." >&2
-    command=(env MODE=dropgaussian DENSITY_CONTROL=vcd_vcp
+    command=(env MODE=dropgaussian "DATASET=$dataset"
         "N_VIEWS=$n_views" "GPU_ID=$gpu_id" "OUTPUT_ROOT=$setting_output"
-        bash "$script_dir/../dropgaussian_vcd_vcp/train_blender.sh" "${train_args[@]}")
+        bash "$repo_root/scripts/all/train_mvsdrop_benchmark.sh" "${train_args[@]}")
 else
-    command=(env MODE=mvs MVS_INIT_STRATEGY=replace DENSITY_CONTROL=vcd_vcp)
+    command=(env MODE=mvs "DATASET=$dataset" MVS_INIT_STRATEGY=replace)
     if [[ "$complement_mode" == none && "$total_points" != 0 ]]; then
         # The core's mode=none bypasses complement processing. Apply the requested
         # fair-comparison budget to the unchanged direct-MVS loader itself.
@@ -192,7 +186,7 @@ else
     fi
     command+=(
         "N_VIEWS=$n_views" "GPU_ID=$gpu_id" "OUTPUT_ROOT=$setting_output"
-        bash "$script_dir/../mvs_vcd_vcp/train_${dataset}.sh"
+        bash "$repo_root/scripts/all/train_mvsdrop_benchmark.sh"
         "${train_args[@]}"
         --mvs_complement_mode "$complement_mode"
         --mvs_complement_max_points "$max_points"
@@ -201,7 +195,6 @@ else
         --mvs_complement_coverage_pixels "$coverage_pixels"
         --mvs_complement_depth_scale "$depth_scale")
 fi
-command+=(--vcp_strategy fastgs --fastgs_protect_egd)
 if [[ "$dry_run" == 1 ]]; then
     printf '%q ' "${command[@]}"
     printf '\n'

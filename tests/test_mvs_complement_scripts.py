@@ -55,7 +55,7 @@ if kind == "train.py":
     if os.environ.get("FAKE_REQUIRE_BLENDER_RANDOM"):
         assert value("--init_mode") == "colmap_dense", args
         assert "--rand_pcd" in args, args
-        assert value("--density_control") == "vcd_vcp", args
+        assert not any(arg.startswith(("--density", "--vcd", "--vcp", "--dpp", "--fastgs")) for arg in args), args
         assert not any(arg.startswith("--mvs") for arg in args), args
     if os.environ.get("FAKE_FAIL_TRAIN"):
         sys.exit(23)
@@ -82,8 +82,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
     def fixture(self, directory, dataset):
         root = Path(directory)
         repo = root / "repo with spaces"
-        for relative in (SCRIPTS, Path("scripts/mvs_vcd_vcp"),
-                         Path("scripts/dropgaussian_vcd_vcp"), Path("scripts/vcd_vcp")):
+        for relative in (SCRIPTS,):
             shutil.copytree(ROOT / relative, repo / relative)
         common = repo / "scripts/all"
         common.mkdir()
@@ -124,7 +123,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
                         "training-view-only provenance is not independently verified",
                         "none with TOTAL_POINTS=0 uses MVS_INIT_MAX_POINTS (default: 100000)",
                         "Blender main method: original DropGaussian random initialization (10000 points)",
-                        "no MVS cache or depth preflight", "EGD/DPP",
+                        "no MVS cache or depth preflight", "original DropGaussian",
                         "explicit direct-MVS ablation on every dataset, including Blender",
                         "ignores all MVS_COMPLEMENT_* budgets/selection settings and MVS_INIT_* settings",
                         "<root>/blender_random/blender<views>",
@@ -145,16 +144,15 @@ class MvsComplementLauncherTest(unittest.TestCase):
                     if dataset == "blender":
                         self.assertIn(f"OUTPUT_ROOT={output}/blender_random/blender{views}", cmd)
                         self.assertIn("MODE=dropgaussian", cmd)
-                        self.assertIn("DENSITY_CONTROL=vcd_vcp", cmd)
-                        self.assertTrue(any(token.endswith("/dropgaussian_vcd_vcp/train_blender.sh")
+                        self.assertTrue(any(token.endswith("/all/train_mvsdrop_benchmark.sh")
                                             for token in cmd))
                         self.assertFalse(any(token.startswith(("--mvs", "MVS_")) for token in cmd))
                         self.assertIn("random initialization (10000 points)", result.stderr)
                         self.assertIn("no MVS/cache requirement", result.stderr)
-                        self.assertIn("EGD/DPP", result.stderr)
+                        self.assertIn("original DropGaussian", result.stderr)
                         continue
                     self.assertIn(f"OUTPUT_ROOT={output}/coverage/keep_base/{dataset}{views}", cmd)
-                    for token in ("DENSITY_CONTROL=vcd_vcp", "MODE=mvs", "MVS_INIT_STRATEGY=replace"):
+                    for token in ("MODE=mvs", "MVS_INIT_STRATEGY=replace"):
                         self.assertIn(token, cmd)
                     for flag, value in {
                         "--mvs_complement_mode": "coverage", "--mvs_complement_max_points": "100000",
@@ -178,8 +176,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
                     cmd = shlex.split(result.stdout)
                     self.assertEqual(last_value(cmd, "--mvs_complement_mode"), mode)
                     self.assertEqual(last_value(cmd, "--mvs_complement_total_points"), budget)
-                    self.assertEqual(last_value(cmd, "--vcp_strategy"), "fastgs")
-                    self.assertIn("--fastgs_protect_egd", cmd)
+                    self.assertFalse(any(token.startswith(("--density", "--vcd", "--vcp", "--fastgs", "--dpp")) for token in cmd))
                     self.assertFalse(any(arg.startswith(("--mvs_geometry", "--mvs_surface"))
                                          for arg in cmd))
                     label = "keep_base" if budget == "0" else "budget" + budget
@@ -215,8 +212,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
             self.assertEqual(len(commands), 9)
             paths = {next(token for token in cmd if token.startswith("OUTPUT_ROOT=")) for cmd in commands}
             self.assertEqual(len(paths), 9)
-            self.assertTrue(all(last_value(cmd, "--vcp_strategy") == "fastgs" for cmd in commands))
-            self.assertTrue(all("--fastgs_protect_egd" in cmd for cmd in commands))
+            self.assertTrue(all(not any(token.startswith(("--density", "--vcd", "--vcp", "--fastgs", "--dpp")) for token in cmd) for cmd in commands))
             self.assertTrue(all(last_value(cmd, "--mvs_complement_mode") == "coverage"
                                 for cmd in commands[:-1]))
             self.assertIn("MODE=dropgaussian", commands[-1])
@@ -294,7 +290,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
         for dataset, (views, resolution, scene) in DATASETS.items():
             with self.subTest(dataset=dataset), tempfile.TemporaryDirectory() as directory:
                 repo, env, log = self.fixture(directory, dataset)
-                env.update(MODE="dropgaussian", DENSITY_CONTROL="none", GPU_ID="4",
+                env.update(MODE="dropgaussian", GPU_ID="4",
                            MVS_SURFACE_INIT="oas", MVS_GEOMETRY_CORRECTION="tps",
                            MVS_INIT_STRATEGY="adaptive")
                 result = self.run_script(f"train_{dataset}.sh", repo=repo, env=env)
@@ -307,12 +303,10 @@ class MvsComplementLauncherTest(unittest.TestCase):
                 self.assertEqual([call["kind"] for call in calls], expected)
                 args = calls[0]["args"]
                 for flag, value in {
-                    "--density_control": "vcd_vcp",
-                    "--vcp_strategy": "fastgs",
                     "--n_views": str(views), "-r": str(resolution), "--iterations": "10000",
                 }.items():
                     self.assertEqual(last_value(args, flag), value)
-                self.assertIn("--fastgs_protect_egd", args)
+                self.assertFalse(any(token.startswith(("--density", "--vcd", "--vcp", "--fastgs", "--dpp")) for token in args))
                 if dataset == "blender":
                     self.assertEqual(last_value(args, "--init_mode"), "colmap_dense")
                     self.assertIn("--rand_pcd", args)
@@ -330,7 +324,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
                 self.assertFalse(any(arg.startswith(("--mvs_geometry", "--mvs_surface"))
                                      for arg in args))
                 self.assertEqual(calls[0]["gpu"], "4")
-                output = repo / "output/mvs_complement_dpp" / setting / f"{dataset}{views}" / scene
+                output = repo / "output/mvs_only/complement" / setting / f"{dataset}{views}" / scene
                 self.assertEqual(Path(last_value(args, "-m")), output)
                 self.assertEqual(last_value(calls[1]["args"], "-r"), str(resolution))
                 self.assertEqual(last_value(calls[1]["args"], "--iteration"), "10000")
@@ -339,11 +333,8 @@ class MvsComplementLauncherTest(unittest.TestCase):
         for mode in ("coverage", "concat", "balanced"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
                 repo, env, log = self.fixture(directory, "blender")
-                # Remove the copied direct-MVS runner so an accidental dispatch
-                # or preflight there fails before the fake Python can mask it.
-                shutil.rmtree(repo / "scripts/mvs_vcd_vcp")
                 env.update(
-                    MVS_COMPLEMENT_MODE=mode, MODE="mvs", DENSITY_CONTROL="none",
+                    MVS_COMPLEMENT_MODE=mode, MODE="mvs",
                     MVS_INIT_PATH="/missing/cache/that/must/not/be/read.npz",
                     MVS_INIT_STRATEGY="adaptive", MVS_INIT_MAX_POINTS="invalid",
                     MVS_COMPLEMENT_MAX_POINTS="invalid", MVS_COMPLEMENT_TOTAL_POINTS="-1",
@@ -363,7 +354,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
                 self.assertEqual(calls[0]["gpu"], "2")
                 self.assertIn("/blender_random/blender6/lego", last_value(args, "-m"))
 
-    def test_dpp_default_output_preserves_historical_full_method_results(self):
+    def test_mvs_only_default_output_preserves_historical_full_method_results(self):
         for dataset, (views, _, scene) in DATASETS.items():
             with self.subTest(dataset=dataset), tempfile.TemporaryDirectory() as directory:
                 repo, env, log = self.fixture(directory, dataset)
@@ -374,7 +365,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
                 result = self.run_script(f"train_{dataset}.sh", repo=repo, env=env)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 args = json.loads(log.read_text().splitlines()[0])["args"]
-                self.assertEqual(Path(last_value(args, "-m")), repo / "output/mvs_complement_dpp" / suffix / scene)
+                self.assertEqual(Path(last_value(args, "-m")), repo / "output/mvs_only/complement" / suffix / scene)
                 self.assertEqual(previous.read_text(), "historical method")
 
     def test_blender_none_preserves_explicit_direct_mvs_ablation(self):
@@ -391,7 +382,7 @@ class MvsComplementLauncherTest(unittest.TestCase):
                 self.assertEqual(last_value(args, "--mvs_complement_mode"), "none")
                 self.assertEqual(last_value(args, "--mvs_init_max_points"), expected)
                 self.assertEqual(last_value(args, "--mvs_init_path"), "/explicit/cache.npz")
-                self.assertEqual(last_value(args, "--density_control"), "vcd_vcp")
+                self.assertNotIn("--density_control", args)
                 label = "keep_base" if total == "0" else "budget" + total
                 self.assertIn(f"/none/{label}/blender8/lego", last_value(args, "-m"))
 

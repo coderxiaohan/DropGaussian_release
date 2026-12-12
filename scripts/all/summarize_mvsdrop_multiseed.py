@@ -132,11 +132,6 @@ def load_setting(
         if manifest.get("status") != "completed":
             return None
         expected_init = "colmap_dense" if mode == "dropgaussian" else "mvs_anywhere"
-        expected_density = "none" if mode == "dropgaussian" else "vcd_vcp"
-        density = manifest.get("density_control") or {}
-        periodic_mode = density.get("config", {}).get("mode", "none")
-        density_mode = density.get("requested_mode", periodic_mode)
-        pruning = (manifest.get("fastgs_pruning") or {}).get("config", {})
         initialization = manifest.get("initialization_source") or {}
         checks = {
             "seed": int(manifest.get("seed", -1)) == seed,
@@ -145,33 +140,16 @@ def load_setting(
             "iterations": int(manifest.get("iterations", -1)) == iteration,
             "loss": manifest.get("metricboost_mode") == "dropgaussian",
             "initialization": manifest.get("init_mode") == expected_init,
-            "density_control": density_mode == expected_density,
+            "densification_and_pruning": manifest.get("densification_and_pruning") == "original_dropgaussian",
+            "no_legacy_controllers": "density_control" not in manifest and "fastgs_pruning" not in manifest,
+            "no_final_pruning": "final_pruning" in manifest and manifest["final_pruning"] is None,
         }
         if mode == "mvs":
             checks["direct_mvs"] = (
                 initialization.get("resolved_strategy") == "replace"
                 and initialization.get("fusion_policy") == "direct_mvs_replace"
             )
-        # Current runs split periodic EGD and late DPP into two controllers.
-        # Older manifests remain readable, without relabeling their results.
-        split_controller = "pruning_strategy" in density or bool(pruning)
-        if split_controller:
-            checks["density_controller"] = (
-                periodic_mode == "vcd"
-                and density.get("pruning_strategy") == "fastgs"
-                and pruning.get("strategy") == "fastgs"
-                and pruning.get("protect_egd") is True
-                and not pruning.get("dpp_only", False)
-            ) if mode == "mvs" else (
-                periodic_mode == "none"
-                and density.get("pruning_strategy", "none") == "none"
-                and not pruning
-            )
-        density_identity = json.dumps({
-            "controller": "split" if split_controller else "legacy",
-            "periodic": density.get("config", {"mode": "none"}),
-            "pruning": pruning,
-        }, sort_keys=True)
+        density_identity = manifest.get("densification_and_pruning")
         if not all(checks.values()):
             raise ValueError(f"protocol mismatch in {manifest_path}: {checks}")
         git_commit = manifest.get("git_commit")
@@ -321,7 +299,7 @@ def collect(
     all_settings_complete = len(complete_deltas) == len(SETTINGS)
     audit = {
         "requested_seeds": list(seeds),
-        "policy": "direct_mvs_vcd_vcp",
+        "policy": "direct_mvs_original_dropgaussian",
         "resource_ratio_limits": {
             "training_time": max_time_ratio,
             "peak_vram": max_vram_ratio,
@@ -360,7 +338,7 @@ def _fmt(value, digits=4):
 
 
 def markdown(rows: list[dict], audit: dict) -> str:
-    method_name = "Direct MVS + VCD/VCP"
+    method_name = "Direct MVS + original DropGaussian"
     lines = [
         "| Dataset | Views | Method | Seeds | PSNR ↑ | SSIM ↑ | LPIPS ↓ |",
         "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
@@ -414,7 +392,7 @@ def markdown(rows: list[dict], audit: dict) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("output/mvs_vcd_vcp/multiseed"))
+    parser.add_argument("--root", type=Path, default=Path("output/mvs_only/multiseed"))
     parser.add_argument("--seeds", type=int, nargs="+", default=(0, 1, 2))
     parser.add_argument("--max-time-ratio", type=float, default=1.5)
     parser.add_argument("--max-vram-ratio", type=float, default=2.0)

@@ -520,7 +520,7 @@ class DirectMVSSceneTest(unittest.TestCase):
         self.assertEqual(scene.loaded_iter, 10000)
         self.assertFalse((self.output / "input.ply").exists())
 
-    def test_training_manifest_reports_effective_blender_initializer_and_density_mode(self):
+    def test_training_manifest_reports_effective_blender_initializer_and_native_training(self):
         (self.source / "transforms_train.json").write_text("{}")
         self.args.dataset_name = "blender"
         self.args.resolution = 1
@@ -544,18 +544,13 @@ class DirectMVSSceneTest(unittest.TestCase):
             "time": SimpleNamespace(perf_counter=lambda: 1.0),
             "torch": SimpleNamespace(cuda=SimpleNamespace(max_memory_allocated=lambda: 0)),
             "git_commit": "fixture", "git_dirty": True,
-            "density_config": SimpleNamespace(mode="vcd", use_vcd=True, as_dict=lambda: {"mode": "vcd"}),
-            "pruning_config": SimpleNamespace(enabled=False, strategy="none", dpp_only=False),
-            "protection_config": None,
-            "density_events": [], "first_iter": 0, "checkpoint": None,
-            "density_log_path": str(self.output / "density.jsonl"),
             "os": os, "sys": sys, "json": json,
         }
-        namespace["periodic_config"] = namespace["density_config"]
         exec(compile(ast.Module(body=training.body[start:], type_ignores=[]),
                      str(train_path), "exec"), namespace)
         manifest = json.loads((self.output / "manifest.json").read_text())
-        self.assertEqual(manifest["method"], "DropGaussian+VCD")
+        self.assertEqual(manifest["method"], "DropGaussian")
+        self.assertEqual(manifest["metricboost_mode"], "dropgaussian")
         self.assertEqual(manifest["init_mode"], "colmap_dense")
         self.assertEqual(manifest["requested_init_mode"], "mvs_anywhere")
         self.assertTrue(manifest["protocol"]["rand_pcd"])
@@ -563,59 +558,26 @@ class DirectMVSSceneTest(unittest.TestCase):
         self.assertEqual(manifest["initialization_source"]["mvs_point_count"], 0)
         self.assertEqual(manifest["initialization_source"]["fusion_policy"],
                          "blender_random_dropgaussian")
-        self.assertEqual(manifest["density_control"]["config"]["mode"], "vcd")
-        self.assertEqual(manifest["density_control"]["pruning_strategy"], "none")
+        self.assertIsNone(manifest["final_pruning"])
+        self.assertEqual(manifest["densification_and_pruning"], "original_dropgaussian")
+        self.assertNotIn("density_control", manifest)
         self.assertNotIn("fastgs_pruning", manifest)
-
-        # Late pruning is separate from the periodic EGD diagnostics.
-        namespace["density_config"] = SimpleNamespace(
-            mode="vcd_vcp", use_vcd=True, as_dict=lambda: {"mode": "vcd_vcp"})
-        namespace["periodic_config"] = SimpleNamespace(as_dict=lambda: {"mode": "vcd"})
-        namespace["pruning_config"] = SimpleNamespace(enabled=True, strategy="fastgs", protect_egd=False, dpp_only=False,
-                                                      as_dict=lambda: {"strategy": "fastgs"})
-        namespace.update(backend_setup_seconds=2.0, fastgs_events=[],
-                         fastgs_log_path=str(self.output / "fastgs_pruning.jsonl"))
-        exec(compile(ast.Module(body=training.body[start:], type_ignores=[]),
-                     str(train_path), "exec"), namespace)
-        manifest = json.loads((self.output / "manifest.json").read_text())
-        self.assertEqual(manifest["method"], "DropGaussian+VCD+FASTGS_VCP")
-        self.assertEqual(manifest["density_control"]["config"]["mode"], "vcd")
-        self.assertEqual(manifest["fastgs_pruning"]["backend_setup_seconds"], 2.0)
-        self.assertEqual(manifest["training_time_including_backend_setup"], 3.0)
-        self.assertEqual(manifest["initialization_source"]["mvs_point_count"], 0)
-
-        namespace["pruning_config"].protect_egd = True
-        exec(compile(ast.Module(body=training.body[start:], type_ignores=[]),
-                     str(train_path), "exec"), namespace)
-        manifest = json.loads((self.output / "manifest.json").read_text())
-        self.assertEqual(manifest["method"], "DropGaussian+VCD+FASTGS_VCP_EGD_PROTECTED")
-        self.assertIn("after_native_cleanup", manifest["fastgs_pruning"]["protection_scope"])
-
-        namespace["pruning_config"].dpp_only = True
-        namespace["density_config"] = SimpleNamespace(mode="vcp", use_vcd=False)
-        namespace["periodic_config"] = SimpleNamespace(as_dict=lambda: {"mode": "none"})
-        namespace["protection_config"] = SimpleNamespace(as_dict=lambda: {"mode": "vcd"})
-        exec(compile(ast.Module(body=training.body[start:], type_ignores=[]),
-                     str(train_path), "exec"), namespace)
-        manifest = json.loads((self.output / "manifest.json").read_text())
-        self.assertEqual(manifest["method"], "DropGaussian+DPP")
-        self.assertFalse(manifest["density_control"]["densification_gate"])
-        self.assertEqual(manifest["density_control"]["config"]["mode"], "none")
-        self.assertEqual(manifest["density_control"]["protection_evidence_config"]["mode"], "vcd")
-        self.assertIn("native_adc_lineage", manifest["fastgs_pruning"]["protection_scope"])
 
 
 class DirectMVSBranchDefaultsTest(unittest.TestCase):
-    def test_cli_defaults_enable_direct_mvs_and_both_density_modules(self):
+    def test_cli_defaults_enable_direct_mvs_and_original_density_parameters(self):
         parser = ArgumentParser()
         ModelParams(parser)
         OptimizationParams(parser)
         args = parser.parse_args([])
         self.assertEqual(args.init_mode, "mvs_anywhere")
         self.assertEqual(args.mvs_init_strategy, "replace")
-        self.assertEqual(args.density_control, "vcd_vcp")
-        self.assertEqual(args.vcp_strategy, "auto")
         self.assertEqual(args.mvs_complement_mode, "none")
+        self.assertEqual(args.densification_interval, 100)
+        self.assertEqual(args.opacity_reset_interval, 3000)
+        self.assertEqual(args.densify_from_iter, 500)
+        self.assertEqual(args.densify_until_iter, 10000)
+        self.assertEqual(args.densify_grad_threshold, 0.0005)
         for removed in ("mvs_init_total_max_points", "mvs_init_dense_base_threshold",
                         "mvs_init_dense_residual_points", "mvs_geometry_correction",
                         "mvs_geometry_max_controls", "mvs_geometry_smoothing",
@@ -623,7 +585,10 @@ class DirectMVSBranchDefaultsTest(unittest.TestCase):
                         "mvs_geometry_ratio", "mvs_geometry_reprojection_px",
                         "mvs_geometry_min_angle_deg", "mvs_geometry_match_radius_px",
                         "mvs_geometry_local_neighbors", "mvs_surface_init", "mvs_surface_neighbors",
-                        "vcp_max_trials", "vcp_contribution_quantile"):
+                        "density_control", "density_min_views", "vcd_error_quantile",
+                        "vcp_strategy", "vcp_max_trials", "vcp_contribution_quantile",
+                        "fastgs_prune_interval", "fastgs_loss_threshold", "fastgs_prune_threshold",
+                        "fastgs_opacity_threshold", "fastgs_protect_egd", "dpp_only"):
             self.assertFalse(hasattr(args, removed))
 
     def test_removed_experiment_options_are_not_accepted_by_cli(self):
@@ -638,10 +603,17 @@ class DirectMVSBranchDefaultsTest(unittest.TestCase):
             ("--mvs_surface_neighbors", "32"),
             ("--vcp_max_trials", "2"),
             ("--vcp_contribution_quantile", "0.1"),
+            ("--density_control", "vcd_vcp"),
+            ("--density_min_views", "2"),
+            ("--vcd_error_quantile", "0.75"),
+            ("--vcp_strategy", "fastgs"),
+            ("--fastgs_prune_interval", "8000"),
+            ("--fastgs_protect_egd", ""),
+            ("--dpp_only", ""),
         ):
             with self.subTest(option=option, value=value), mock.patch("sys.stderr"):
                 with self.assertRaises(SystemExit) as rejected:
-                    parser.parse_args([option, value])
+                    parser.parse_args([option, value] if value else [option])
                 self.assertEqual(rejected.exception.code, 2)
 
 

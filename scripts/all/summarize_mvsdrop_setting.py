@@ -38,9 +38,14 @@ def collect(experiment_root: Path, iteration: int) -> list[dict]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if manifest.get("status") != "completed":
             continue
+        if (manifest.get("densification_and_pruning") != "original_dropgaussian"
+                or "density_control" in manifest or "fastgs_pruning" in manifest
+                or "final_pruning" not in manifest or manifest["final_pruning"] is not None):
+            raise ValueError(f"original DropGaussian policy required: {manifest_path}")
         rows.append(
             {
                 "scene": scene_dir.name,
+                "densification_and_pruning": manifest["densification_and_pruning"],
                 **parse_metrics(metrics_path),
                 "gaussians": int(manifest["gaussian_count"]),
                 "training_time": float(manifest["training_time"]),
@@ -64,6 +69,8 @@ def collect(experiment_root: Path, iteration: int) -> list[dict]:
 def aggregate(rows: list[dict]) -> dict:
     return {
         "scene_count": len(rows),
+        "densification_and_pruning": rows[0]["densification_and_pruning"],
+        "final_pruning": None,
         "mode": rows[0]["mode"],
         "init_mode": rows[0]["init_mode"],
         "n_views": rows[0]["n_views"],

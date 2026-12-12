@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Common original DropGaussian / direct MVS + VCD/VCP runner for one setting.
+# Common original DropGaussian / MVS initialization runner for one setting.
 
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo_root=$(cd "$script_dir/../.." && pwd)
@@ -17,6 +17,7 @@ for argument in "$@"; do
         printf '%s\n' \
             'Usage: MODE=mvs DATASET=llff bash scripts/all/train_mvsdrop_benchmark.sh [train.py arguments...]' \
             'MODE: mvs, dropgaussian, or both; configure DATASET, N_VIEWS, SCENES, GPU_ID and OUTPUT_ROOT.' \
+            'Densification and pruning always match original DropGaussian; no custom controller settings are accepted.' \
             'Every run requires a fresh or empty output setting directory, including baseline runs.' \
             'Existing nonempty directories, files and symlinks are rejected before training, rendering or summary writes.' \
             'MODE=both checks both setting directories before either method starts.' \
@@ -25,7 +26,7 @@ for argument in "$@"; do
     fi
 done
 
-# All policies use this check, including CLI density/strategy overrides. This
+# All policies use this check, including initialization overrides. This
 # prevents legacy result folders from being reused under the current algorithm.
 require_fresh_output() (
     setting_output=$1
@@ -54,6 +55,10 @@ fi
 train_args=()
 while (( $# )); do
     case "$1" in
+        --density*|--vcd*|--vcp*|--dpp*|--fastgs*)
+            echo "Custom density and pruning controllers are unavailable; this branch uses original DropGaussian." >&2
+            exit 2
+            ;;
         --init_mode|--mvs_init_strategy)
             if (( $# < 2 )) || [[ "$2" == --* ]]; then
                 echo "Missing value for $1" >&2
@@ -64,6 +69,14 @@ while (( $# )); do
         --init_mode=*|--mvs_init_strategy=*) shift ;;
         *) train_args+=("$1"); shift ;;
     esac
+done
+
+# Reject stale controller settings instead of silently running a different method.
+for name in DENSITY_CONTROL VCP_STRATEGY ${!FASTGS_@} ${!DPP_@} ${!TBP_@}; do
+    if [[ -v "$name" ]]; then
+        echo "$name is unavailable; this branch uses original DropGaussian densification and pruning." >&2
+        exit 2
+    fi
 done
 
 dataset_args=()
@@ -107,8 +120,25 @@ case "$dataset" in
         ;;
 esac
 
+for name in n_views iterations; do
+    if ! [[ "${!name}" =~ ^[1-9][0-9]*$ ]]; then
+        echo "$name must be a positive integer." >&2; exit 2
+    fi
+done
+for name in gpu_id seed port; do
+    if ! [[ "${!name}" =~ ^[0-9]+$ ]]; then
+        echo "$name must be a non-negative integer." >&2; exit 2
+    fi
+done
+if ! [[ "$resolution" =~ ^(-1|[1-9][0-9]*)$ ]]; then
+    echo "RESOLUTION must be a positive integer or -1." >&2; exit 2
+fi
+if [[ "$benchmark_mode" != dropgaussian ]] && ! [[ "${MVS_INIT_MAX_POINTS:-100000}" =~ ^[1-9][0-9]*$ ]]; then
+    echo "MVS_INIT_MAX_POINTS must be a positive integer." >&2; exit 2
+fi
+
 if [[ "$benchmark_mode" == "both" ]]; then
-    paired_root=${OUTPUT_ROOT:-$repo_root/output/mvs_vcd_vcp/paired}
+    paired_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/paired}
     for paired_mode in dropgaussian mvs; do
         require_fresh_output "$paired_root/$paired_mode/${dataset}${n_views}"
     done
@@ -119,13 +149,12 @@ if [[ "$benchmark_mode" == "both" ]]; then
     exit 0
 fi
 
-extra_args=(--density_control "${DENSITY_CONTROL:-none}")
+extra_args=()
 forced_init_args=(--init_mode colmap_dense)
 if [[ "$benchmark_mode" == "mvs" ]]; then
     # Direct replacement only. Point-count capping is a resource budget, not a
     # reliability gate, residual fusion, or confidence-conditioned attribute.
-    extra_args=(--density_control "${DENSITY_CONTROL:-vcd_vcp}"
-        --mvs_init_max_points "${MVS_INIT_MAX_POINTS:-100000}")
+    extra_args=(--mvs_init_max_points "${MVS_INIT_MAX_POINTS:-100000}")
     forced_init_args=(--init_mode mvs_anywhere --mvs_init_strategy replace)
 fi
 if [[ "$benchmark_mode" != "dropgaussian" && -n "${MVS_INIT_PATH:-}" ]]; then
@@ -133,7 +162,7 @@ if [[ "$benchmark_mode" != "dropgaussian" && -n "${MVS_INIT_PATH:-}" ]]; then
 fi
 
 read -r -a scenes <<< "${SCENES:-$default_scenes}"
-output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_vcd_vcp/final/$benchmark_mode/${dataset}${n_views}}
+output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/final/$benchmark_mode/${dataset}${n_views}}
 require_fresh_output "$output_root"
 mkdir -p "$output_root"
 

@@ -54,7 +54,8 @@ class MVSDropMultiSeedTest(unittest.TestCase):
                             "resolved_strategy": "replace",
                             "fusion_policy": "direct_mvs_replace",
                         } if method else {},
-                        "density_control": {"config": {"mode": "vcd_vcp" if method else "none"}},
+                        "densification_and_pruning": "original_dropgaussian",
+                        "final_pruning": None,
                         "training_time": 11 if method else 10,
                         "peak_vram": 120 if method else 100,
                         "gaussian_count": 130 if method else 100,
@@ -86,61 +87,44 @@ class MVSDropMultiSeedTest(unittest.TestCase):
             self.assertTrue(llff3["resource_pass"])
             self.assertFalse(audit["all_settings_complete"])
             self.assertIsNone(audit["goal_pass"])
-            self.assertEqual(audit["policy"], "direct_mvs_vcd_vcp")
+            self.assertEqual(audit["policy"], "direct_mvs_original_dropgaussian")
 
-    def test_pair_rejects_adaptive_or_density_ablation_as_full_method(self):
-        for variant in ("adaptive", "density_none"):
-            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as directory:
+    def test_pair_rejects_changed_initialization_and_legacy_controllers(self):
+        cases = (
+            {"initialization_source": {"resolved_strategy": "adaptive"}},
+            {"densification_and_pruning": "egd_dpp"},
+            {"density_control": {"config": {"mode": "none"}}},
+            {"density_control": {"config": {"mode": "vcd_vcp"}}},
+            {"fastgs_pruning": {"config": {"strategy": "fastgs"}}},
+            {"final_pruning": {"strategy": "custom"}},
+        )
+        for changes in cases:
+            for mode in ("dropgaussian", "mvs"):
+                if "initialization_source" in changes and mode == "dropgaussian":
+                    continue
+                with self.subTest(changes=changes, mode=mode), tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    self._write_setting(root, 1, "dropgaussian")
+                    self._write_setting(root, 1, "mvs")
+                    path = root / f"seed_1/{mode}/llff3/fern/manifest.json"
+                    manifest = json.loads(path.read_text(encoding="utf-8"))
+                    manifest.update(changes)
+                    path.write_text(json.dumps(manifest), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "protocol mismatch"):
+                        collect(root, (1,))
+
+    def test_pair_requires_explicit_native_densification_and_no_final_pruning(self):
+        for field in ("densification_and_pruning", "final_pruning"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 self._write_setting(root, 1, "dropgaussian")
                 self._write_setting(root, 1, "mvs")
                 path = root / "seed_1/mvs/llff3/fern/manifest.json"
                 manifest = json.loads(path.read_text(encoding="utf-8"))
-                if variant == "adaptive":
-                    manifest["initialization_source"]["resolved_strategy"] = "adaptive"
-                else:
-                    manifest["density_control"]["config"]["mode"] = "none"
+                manifest.pop(field)
                 path.write_text(json.dumps(manifest), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "protocol mismatch"):
                     collect(root, (1,))
-
-    @staticmethod
-    def _use_split_density(root, seed, scenes=None, protected=True):
-        for scene in SCENES["llff"] if scenes is None else scenes:
-            path = root / f"seed_{seed}/mvs/llff3/{scene}/manifest.json"
-            manifest = json.loads(path.read_text(encoding="utf-8"))
-            manifest["density_control"] = {
-                "config": {"mode": "vcd"}, "requested_mode": "vcd_vcp",
-                "pruning_strategy": "fastgs",
-            }
-            manifest["fastgs_pruning"] = {"config": {
-                "strategy": "fastgs", "protect_egd": protected, "dpp_only": False,
-            }}
-            path.write_text(json.dumps(manifest), encoding="utf-8")
-
-    def test_current_egd_dpp_manifest_uses_requested_and_effective_modes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self._write_setting(root, 1, "dropgaussian")
-            self._write_setting(root, 1, "mvs")
-            self._use_split_density(root, 1)
-            rows, _ = collect(root, (1,))
-            self.assertTrue(rows[0]["complete"])
-            self.assertEqual(rows[0]["delta_psnr"], 1.0)
-            self._use_split_density(root, 1, protected=False)
-            with self.assertRaisesRegex(ValueError, "protocol mismatch"):
-                collect(root, (1,))
-
-    def test_historical_and_current_controllers_cannot_be_mixed(self):
-        for scope in ("scenes", "seeds"):
-            with self.subTest(scope=scope), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                for seed in (1, 2):
-                    self._write_setting(root, seed, "dropgaussian")
-                    self._write_setting(root, seed, "mvs")
-                self._use_split_density(root, 1, scenes=["fern"] if scope == "scenes" else None)
-                with self.assertRaisesRegex(ValueError, "different density strategies"):
-                    collect(root, (1, 2))
 
     def test_method_setting_requires_its_own_measured_branch(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -162,6 +146,8 @@ class MVSDropMultiSeedTest(unittest.TestCase):
                             "iterations": 10000,
                             "metricboost_mode": "dropgaussian",
                             "init_mode": "colmap_dense",
+                            "densification_and_pruning": "original_dropgaussian",
+                            "final_pruning": None,
                             "training_time": 10,
                             "peak_vram": 100,
                             "gaussian_count": 100,

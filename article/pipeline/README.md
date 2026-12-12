@@ -1,5 +1,7 @@
 # Fern 流程图真实素材
 
+> 历史归档：本文及素材对应已保存的 `exp/mvs-vcd-vcp@e052a19`，包含 EGD/DPP，不代表当前 `exp/mvs-only-dropgaussian` 分支。正文与实验产物保持原样；重放或重新导出 EGD/DPP 素材请使用该历史版本。
+
 这里保存 LLFF **fern / 三训练视角**的真实输入、MVS 缓存、点云投影与模型渲染，可用于替换论文流程图中的示意图片。没有使用生成式图片代替实验图；未修改训练算法、原模型结果或原数据集。
 
 先看 [六类素材总览](fern_assets_preview.png)，再从下面的目录插入**独立原图**，不要截取总览图放大使用。文件清单、尺寸及 SHA256 见 [asset_index.json](fern_llff3/asset_index.json)。

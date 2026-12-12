@@ -1,24 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-exp_name='mip12'
-scenes=("bicycle" "bonsai" "counter" "garden" "kitchen" "room" "stump")
-dataset_path='/home/wuxiaohan/wxh/data/mipnerf360'
-n_views=12
+# Original DropGaussian.
+repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+n_views=${N_VIEWS:-12}
+iterations=${ITERATIONS:-10000}
+resolution=${RESOLUTION:-8}
+output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/dropgaussian/mipnerf360${n_views}}
 
-for scene in "${scenes[@]}"
-do
-  echo "Training on $scene..."
-  python train.py -s "$dataset_path/$scene/" \
-    -m "output/raw/$exp_name/$scene" \
-    --eval -r 8 \
-    --n_views "$n_views" \
-    "$@" \
-    --init_mode colmap_dense --density_control none
-
-  echo "Rendering $scene..."
-  python render.py -m "output/raw/$exp_name/$scene" -r 8
-done
-
-# Compute metrics for all scenes
-python metric.py --path "output/raw/$exp_name"
+MODE=dropgaussian DATASET=mipnerf360 \
+N_VIEWS="$n_views" ITERATIONS="$iterations" RESOLUTION="$resolution" \
+OUTPUT_ROOT="$output_root" \
+exec bash "$repo_root/scripts/all/train_mvsdrop_benchmark.sh" "$@"
