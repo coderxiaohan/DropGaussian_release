@@ -56,8 +56,8 @@ class Scene:
             for removed_option in ("mvs_geometry_correction", "mvs_surface_init"):
                 if getattr(args, removed_option, "none") != "none":
                     raise ValueError(f"{removed_option} was removed; use direct MVS or MVS complement initialization")
-            if complement_mode not in ("none", "coverage", "concat", "balanced"):
-                raise ValueError("mvs_complement_mode must be none, coverage, concat, or balanced")
+            if complement_mode not in ("none", "coverage", "concat", "balanced", "depth_weighted"):
+                raise ValueError("mvs_complement_mode must be none, coverage, concat, balanced, or depth_weighted")
             if complement_mode != "none" and init_mode != "mvs_anywhere":
                 raise ValueError("MVS complement initialization requires init_mode=mvs_anywhere")
         random_pcd = bool(getattr(args, "rand_pcd", False))
@@ -179,7 +179,7 @@ class Scene:
                         raise ValueError(f"{label} must be an integer >= {minimum}")
                 if base_is_geometry:
                     load_budget = complement_budget
-                    if complement_mode in ("coverage", "balanced"):
+                    if complement_mode in ("coverage", "balanced", "depth_weighted"):
                         load_budget = max(load_budget, getattr(args, "mvs_complement_candidate_points", 500000))
                 else:
                     # No random/unknown base cloud is promoted to a geometric
@@ -202,7 +202,7 @@ class Scene:
                     raise ValueError("MVS complement requires a training-view-verified MVS cache")
                 complement_cameras = scene_info.train_cameras
                 calibration_metadata = {"source": "provided_camera_info"}
-                if base_is_geometry and complement_mode in ("coverage", "balanced"):
+                if base_is_geometry and complement_mode in ("coverage", "balanced", "depth_weighted"):
                     camera_bin = os.path.join(args.source_path, "sparse", "0", "cameras.bin")
                     camera_txt = os.path.join(args.source_path, "sparse", "0", "cameras.txt")
                     if os.path.isfile(camera_bin) or os.path.isfile(camera_txt):
@@ -242,6 +242,13 @@ class Scene:
                 mvs_metadata["candidate_selected_sha256"] = candidate_sha256
                 mvs_metadata["selected_sha256"] = digest.hexdigest()
                 complement_metadata["output_sha256"] = digest.hexdigest()
+                if getattr(args, "coverage_evidence_audit", ""):
+                    from utils.coverage_evidence import validate_initialization
+                    self.coverage_evidence = validate_initialization(
+                        args, self.base_initialization_sha256,
+                        self.train_camera_names, self.test_camera_names,
+                        complement_metadata, complement_arrays,
+                    )
                 np.savez_compressed(os.path.join(self.model_path, "complement_initialization.npz"),
                                     **complement_arrays)
                 with open(os.path.join(self.model_path, "complement_initialization.json"), "w") as stream:

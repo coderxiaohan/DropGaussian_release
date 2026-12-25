@@ -20,6 +20,7 @@ from utils.sh_utils import RGB2SH
 from simple_knn._C import distCUDA2
 from utils.graphics_utils import BasicPointCloud
 from utils.general_utils import strip_symmetric, build_scaling_rotation
+from utils.gdr import GDR_OPACITY_REDUCTION, gdr_split_geometry
 
 class GaussianModel:
 
@@ -403,7 +404,55 @@ class GaussianModel:
 
         torch.cuda.empty_cache()
 
+    def densify_and_split_gdr(self, grads, grad_threshold):
+        """GDR uses an adapted ImprovedGS LAS operator and gradient candidates.
+
+        Copyright (c) 2026 ImprovedGS authors and Zhejiang University.
+        See LICENSE_IMPROVEDGS.md and utils/gdr.py for attribution.
+        Unlike the full ImprovedGS policy, split every qualifying parent,
+        including small Gaussians that original DropGaussian would clone.
+        """
+        selected_pts_mask = torch.norm(grads, dim=-1) >= grad_threshold
+        new_xyz, new_scales = gdr_split_geometry(
+            self.get_xyz[selected_pts_mask],
+            self.get_scaling[selected_pts_mask],
+            build_rotation(self._rotation[selected_pts_mask]),
+        )
+        new_scaling = self.scaling_inverse_activation(new_scales)
+        new_opacity = self.inverse_opacity_activation(
+            self.get_opacity[selected_pts_mask] * GDR_OPACITY_REDUCTION
+        ).repeat(2, 1)
+        new_rotation = self._rotation[selected_pts_mask].repeat(2, 1)
+        new_features_dc = self._features_dc[selected_pts_mask].repeat(2, 1, 1)
+        new_features_rest = self._features_rest[selected_pts_mask].repeat(2, 1, 1)
+
+        # Also run for an empty selection: original DropGaussian resets its
+        # statistics window on every densification event, even with no children.
+        self.densification_postfix(
+            new_xyz, new_features_dc, new_features_rest,
+            new_opacity, new_scaling, new_rotation,
+        )
+        prune_filter = torch.cat((
+            selected_pts_mask,
+            torch.zeros(new_xyz.shape[0], device=self.get_xyz.device, dtype=torch.bool),
+        ))
+        self.prune_points(prune_filter)
+
+    def densify_and_prune_gdr(self, max_grad, min_opacity, extent, max_screen_size):
+        """GDR in place of clone/split, with the original pruning thresholds."""
+        grads = self.xyz_gradient_accum / self.denom
+        grads[grads.isnan()] = 0.0
+        self.densify_and_split_gdr(grads, max_grad)
+
+        # Flatten keeps the mask one-dimensional for singleton/empty models.
+        prune_mask = (self.get_opacity < min_opacity).flatten()
+        if max_screen_size:
+            big_points_vs = self.max_radii2D > max_screen_size
+            big_points_ws = self.get_scaling.max(dim=1).values > 0.1 * extent
+            prune_mask = torch.logical_or(torch.logical_or(prune_mask, big_points_vs), big_points_ws)
+        self.prune_points(prune_mask)
+        torch.cuda.empty_cache()
+
     def add_densification_stats(self, viewspace_point_tensor, update_filter):
         self.xyz_gradient_accum[update_filter] += torch.norm(viewspace_point_tensor.grad[update_filter,:2], dim=-1, keepdim=True)
         self.denom[update_filter] += 1
-

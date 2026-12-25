@@ -520,7 +520,7 @@ class DirectMVSSceneTest(unittest.TestCase):
         self.assertEqual(scene.loaded_iter, 10000)
         self.assertFalse((self.output / "input.ply").exists())
 
-    def test_training_manifest_reports_effective_blender_initializer_and_native_training(self):
+    def test_training_manifest_reports_effective_blender_initializer_and_gdr(self):
         (self.source / "transforms_train.json").write_text("{}")
         self.args.dataset_name = "blender"
         self.args.resolution = 1
@@ -536,8 +536,10 @@ class DirectMVSSceneTest(unittest.TestCase):
                      if isinstance(node, ast.Assign)
                      and any(isinstance(target, ast.Name) and target.id == "effective_init_mode"
                              for target in node.targets))
+        from utils.gdr import GDR_OPACITY_REDUCTION, GDR_REFERENCE_COMMIT, GDR_SPLIT_DISTANCE
         namespace = {
-            "scene": scene, "dataset": self.args, "opt": SimpleNamespace(iterations=10000),
+            "scene": scene, "dataset": self.args,
+            "opt": SimpleNamespace(iterations=10000, densification_method="gdr"),
             "seed": 17, "initial_point_count": 4,
             "gaussians": SimpleNamespace(get_xyz=np.zeros((5, 3))),
             "convergence_curve": [], "training_start": 0.0,
@@ -545,11 +547,14 @@ class DirectMVSSceneTest(unittest.TestCase):
             "torch": SimpleNamespace(cuda=SimpleNamespace(max_memory_allocated=lambda: 0)),
             "git_commit": "fixture", "git_dirty": True,
             "os": os, "sys": sys, "json": json,
+            "GDR_OPACITY_REDUCTION": GDR_OPACITY_REDUCTION,
+            "GDR_REFERENCE_COMMIT": GDR_REFERENCE_COMMIT,
+            "GDR_SPLIT_DISTANCE": GDR_SPLIT_DISTANCE,
         }
         exec(compile(ast.Module(body=training.body[start:], type_ignores=[]),
                      str(train_path), "exec"), namespace)
         manifest = json.loads((self.output / "manifest.json").read_text())
-        self.assertEqual(manifest["method"], "DropGaussian")
+        self.assertEqual(manifest["method"], "DropGaussian+GDR")
         self.assertEqual(manifest["metricboost_mode"], "dropgaussian")
         self.assertEqual(manifest["init_mode"], "colmap_dense")
         self.assertEqual(manifest["requested_init_mode"], "mvs_anywhere")
@@ -559,20 +564,29 @@ class DirectMVSSceneTest(unittest.TestCase):
         self.assertEqual(manifest["initialization_source"]["fusion_policy"],
                          "blender_random_dropgaussian")
         self.assertIsNone(manifest["final_pruning"])
-        self.assertEqual(manifest["densification_and_pruning"], "original_dropgaussian")
+        self.assertEqual(manifest["densification_and_pruning"], "gdr_with_original_pruning")
+        self.assertEqual(manifest["densification_method"], "gdr")
         self.assertNotIn("density_control", manifest)
         self.assertNotIn("fastgs_pruning", manifest)
+        self.assertNotIn("mvs_split_diagnostics", manifest)
+
+        self.assertEqual(manifest["gdr_settings"], {
+            "split_distance": 0.45, "opacity_reduction": 0.6,
+            "reference_commit": "20b5db343a87c2f9fb4b70c6e39ff1f042a8a47a",
+            "candidate_selection": "original_dropgaussian_gradient_threshold",
+        })
 
 
-class DirectMVSBranchDefaultsTest(unittest.TestCase):
-    def test_cli_defaults_enable_direct_mvs_and_original_density_parameters(self):
+class ComplementGDRBranchDefaultsTest(unittest.TestCase):
+    def test_cli_defaults_enable_coverage_and_gdr_with_original_thresholds(self):
         parser = ArgumentParser()
         ModelParams(parser)
         OptimizationParams(parser)
         args = parser.parse_args([])
         self.assertEqual(args.init_mode, "mvs_anywhere")
         self.assertEqual(args.mvs_init_strategy, "replace")
-        self.assertEqual(args.mvs_complement_mode, "none")
+        self.assertEqual(args.mvs_complement_mode, "coverage")
+        self.assertEqual(args.densification_method, "gdr")
         self.assertEqual(args.densification_interval, 100)
         self.assertEqual(args.opacity_reset_interval, 3000)
         self.assertEqual(args.densify_from_iter, 500)
@@ -588,7 +602,9 @@ class DirectMVSBranchDefaultsTest(unittest.TestCase):
                         "density_control", "density_min_views", "vcd_error_quantile",
                         "vcp_strategy", "vcp_max_trials", "vcp_contribution_quantile",
                         "fastgs_prune_interval", "fastgs_loss_threshold", "fastgs_prune_threshold",
-                        "fastgs_opacity_threshold", "fastgs_protect_egd", "dpp_only"):
+                        "fastgs_opacity_threshold", "fastgs_protect_egd", "dpp_only",
+                        "mvs_split_diagnostics", "mvs_diag_interval", "mvs_diag_max_points",
+                        "mvs_diag_depth_tolerance"):
             self.assertFalse(hasattr(args, removed))
 
     def test_removed_experiment_options_are_not_accepted_by_cli(self):
@@ -610,6 +626,8 @@ class DirectMVSBranchDefaultsTest(unittest.TestCase):
             ("--fastgs_prune_interval", "8000"),
             ("--fastgs_protect_egd", ""),
             ("--dpp_only", ""),
+            ("--mvs_split_diagnostics", ""),
+            ("--mvs_diag_interval", "1000"),
         ):
             with self.subTest(option=option, value=value), mock.patch("sys.stderr"):
                 with self.assertRaises(SystemExit) as rejected:

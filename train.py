@@ -23,6 +23,7 @@ from gaussian_renderer import render, network_gui
 import sys
 from scene import Scene, GaussianModel
 from utils.general_utils import safe_state
+from utils.gdr import GDR_OPACITY_REDUCTION, GDR_REFERENCE_COMMIT, GDR_SPLIT_DISTANCE
 import uuid
 from tqdm import tqdm
 from utils.image_utils import psnr
@@ -38,7 +39,39 @@ except ImportError:
     TENSORBOARD_FOUND = False
 
 
+def validate_main_method_options(dataset, opt):
+    """Keep fresh training on the retained complement_gdr protocol.
+
+    Scene and config loading retain the shared initialization primitives needed
+    to render existing models. Only this training entry point chooses a method.
+    """
+    if opt.densification_method != "gdr":
+        raise ValueError("Only complement_gdr training is supported: densification_method must be gdr")
+    if getattr(dataset, "mvs_init_strategy", "replace") != "replace":
+        raise ValueError("complement_gdr requires mvs_init_strategy=replace")
+    if getattr(dataset, "coverage_evidence_audit", ""):
+        from utils.coverage_evidence import validate_research_request
+        validate_research_request(dataset, opt)
+        return
+    mode = dataset.mvs_complement_mode
+    init_mode = dataset.init_mode
+    coverage = init_mode == "mvs_anywhere" and mode == "coverage"
+    blender_random = (
+        os.path.isfile(os.path.join(dataset.source_path, "transforms_train.json"))
+        and init_mode == "colmap_dense" and mode == "none"
+        and bool(dataset.rand_pcd)
+    )
+    if not (coverage or blender_random):
+        raise ValueError(
+            "complement_gdr requires init_mode=mvs_anywhere and mvs_complement_mode=coverage; "
+            "Blender may instead use colmap_dense, mode=none, and rand_pcd"
+        )
+
+
 def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoint_iterations, checkpoint, debug_from, seed):
+    validate_main_method_options(dataset, opt)
+    if getattr(dataset, "coverage_evidence_audit", "") and (checkpoint or seed not in (0, 1, 2)):
+        raise ValueError("Coverage evidence runs start from scratch with training seed 0, 1 or 2")
     torch.cuda.reset_peak_memory_stats()
     training_start = time.perf_counter()
     first_iter = 0
@@ -134,7 +167,7 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
 
                 if iteration > opt.densify_from_iter and iteration % opt.densification_interval == 0:
                     size_threshold = None
-                    gaussians.densify_and_prune(opt.densify_grad_threshold, 0.005, scene.cameras_extent, size_threshold)
+                    gaussians.densify_and_prune_gdr(opt.densify_grad_threshold, 0.005, scene.cameras_extent, size_threshold)
                 
                 if iteration % opt.opacity_reset_interval == 0 or (dataset.white_background and iteration == opt.densify_from_iter):
                     gaussians.reset_opacity()
@@ -188,7 +221,7 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
             "DirectMVS-DG"
             if effective_init_mode == "mvs_anywhere"
             else "DropGaussian"
-        ),
+        ) + "+GDR",
         "metricboost_mode": "dropgaussian",
         "init_mode": effective_init_mode,
         "requested_init_mode": dataset.init_mode,
@@ -205,7 +238,14 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
         "gaussian_count": int(gaussians.get_xyz.shape[0]),
         "convergence_curve": convergence_curve,
         "final_pruning": None,
-        "densification_and_pruning": "original_dropgaussian",
+        "densification_and_pruning": "gdr_with_original_pruning",
+        "densification_method": "gdr",
+        "gdr_settings": {
+            "split_distance": GDR_SPLIT_DISTANCE,
+            "opacity_reduction": GDR_OPACITY_REDUCTION,
+            "reference_commit": GDR_REFERENCE_COMMIT,
+            "candidate_selection": "original_dropgaussian_gradient_threshold",
+        },
         "training_time": time.perf_counter() - training_start,
         "peak_vram": int(torch.cuda.max_memory_allocated()),
         "git_commit": git_commit,
@@ -213,6 +253,9 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
         "protocol": protocol,
         "command": list(sys.argv),
     }
+    if getattr(dataset, "coverage_evidence_audit", ""):
+        manifest["coverage_evidence"] = scene.coverage_evidence
+        manifest["method"] = "CoverageEvidence-" + scene.coverage_evidence["group"] + "+GDR"
     with open(os.path.join(dataset.model_path, "manifest.json"), "w") as stream:
         json.dump(manifest, stream, indent=2, sort_keys=True)
 

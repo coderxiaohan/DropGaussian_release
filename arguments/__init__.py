@@ -61,16 +61,17 @@ class ModelParams(ParamGroup):
         self.mvs_init_path = ""
         self.mvs_init_max_points = 100000
         self.mvs_init_strategy = "replace"
-        # Optional baseline-geometry preservation and MVS coverage completion.
+        # Main-method baseline-geometry preservation and MVS coverage completion.
         # This changes only the input cloud, not Gaussian attributes/training.
-        # Enabled complement modes retain original random initialization on
-        # Blender; mode=none is the explicit direct-MVS comparison there.
-        self.mvs_complement_mode = "none"
+        # Blender retains the original random initialization.
+        self.mvs_complement_mode = "coverage"
         self.mvs_complement_max_points = 100000
         self.mvs_complement_total_points = 0
         self.mvs_complement_candidate_points = 500000
         self.mvs_complement_coverage_pixels = 2.0
         self.mvs_complement_depth_scale = 0.02
+        # Dedicated, audited research entry point; empty keeps the main method.
+        self.coverage_evidence_audit = ""
         super().__init__(parser, "Loading Parameters", sentinel)
 
     def extract(self, args):
@@ -105,6 +106,12 @@ class OptimizationParams(ParamGroup):
         self.densify_grad_threshold = 0.0005
         self.random_background = False
         super().__init__(parser, "Optimization Parameters")
+        self.densification_method = "gdr"
+        parser.add_argument(
+            "--densification_method", choices=("gdr",),
+            default=self.densification_method,
+            help="Gradient-guided directional refinement (GDR) with original DropGaussian pruning",
+        )
 
 def get_combined_args(parser : ArgumentParser):
     cmdlne_string = sys.argv[1:]

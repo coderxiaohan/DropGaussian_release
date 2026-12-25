@@ -6,16 +6,17 @@ an explicit caller requirement, not something inferred from a dataset name.
 Its reconstruction provenance is *not* verified by this helper.  Only the new
 coverage computation is restricted to the supplied training cameras/depths.
 
-``coverage`` and ``balanced`` use the same source quotas and geometric support
-test.  The former samples by uncovered image-space area; the latter samples
-uniformly from the same supported, positive-novelty candidate pool.  ``concat``
+``coverage``, ``depth_weighted`` and ``balanced`` use the same source quotas
+and geometric support test.  They sample respectively by coverage-weighted
+depth agreement, depth agreement alone, or uniformly from the same supported,
+positive-novelty candidate pool.  ``concat``
 is a deliberately unfiltered source-mixture control.  A positive total budget
 subsamples the base cloud, so only total_budget=0 preserves the complete base.
 """
 
 from __future__ import annotations
 
-from pathlib import Path 
+from pathlib import Path
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -73,7 +74,7 @@ def _quotas(base_count, candidate_count, mvs_budget, total_budget):
 
 def _training_depths(path, cameras):
     if path is None or not Path(path).is_file():
-        raise FileNotFoundError("coverage/balanced require an explicit mvs_depths_masks.npz cache.")
+        raise FileNotFoundError("coverage/depth_weighted/balanced require an explicit mvs_depths_masks.npz cache.")
     names = [str(getattr(camera, "image_name", "")) for camera in cameras]
     if not names or any(not name for name in names) or len(set(names)) != len(names):
         raise ValueError("Training camera image_names must be nonempty and unique.")
@@ -142,10 +143,12 @@ def _project_support(points, intrinsics, extrinsics, depth, valid, depth_scale):
     return uv, weight
 
 
-def _candidate_scores(base_points, candidates, cameras, depths, valid, coverage_pixels, depth_scale):
+def _candidate_components(base_points, candidates, cameras, depths, valid, coverage_pixels, depth_scale):
     count = len(candidates)
     support = np.zeros(count, dtype=np.int32)
     score_sum = np.zeros(count, dtype=np.float64)
+    depth_sum = np.zeros(count, dtype=np.float64)
+    novelty_sum = np.zeros(count, dtype=np.float64)
     view_records = []
     height, width = depths.shape[1:]
     for view, camera in enumerate(cameras):
@@ -175,6 +178,8 @@ def _candidate_scores(base_points, candidates, cameras, depths, valid, coverage_
                 novelty = -np.expm1(-0.5 * (distance / coverage_pixels) ** 2)
             indices = start + local
             score_sum[indices] += weights[local] * novelty
+            depth_sum[indices] += weights[local]
+            novelty_sum[indices] += novelty
             support[indices] += 1
             view_supported += len(local)
         view_records.append({
@@ -185,7 +190,109 @@ def _candidate_scores(base_points, candidates, cameras, depths, valid, coverage_
     # Average over supporting views, not a raw sum that grows with view count.
     scores = np.divide(score_sum, support, out=np.zeros_like(score_sum), where=support > 0)
     scores[support < 2] = 0.0
-    return scores, support, view_records
+    return {
+        "candidate_scores": scores,
+        "candidate_support_views": support,
+        "candidate_depth_weights": np.divide(
+            depth_sum, support, out=np.zeros_like(depth_sum), where=support > 0),
+        "candidate_novelty_weights": np.divide(
+            novelty_sum, support, out=np.zeros_like(novelty_sum), where=support > 0),
+    }, view_records
+
+
+def _candidate_scores(base_points, candidates, cameras, depths, valid, coverage_pixels, depth_scale):
+    """Compatibility wrapper for the original coverage-score interface."""
+    arrays, views = _candidate_components(
+        base_points, candidates, cameras, depths, valid, coverage_pixels, depth_scale,
+    )
+    return arrays["candidate_scores"], arrays["candidate_support_views"], views
+
+
+def _positive_scale(value, name):
+    if (isinstance(value, (bool, np.bool_)) or not np.isscalar(value)
+            or not np.isfinite(value) or value <= 0):
+        raise ValueError(f"{name} must be finite and positive.")
+    return float(value)
+
+
+def score_complement_candidates(
+    base_points, candidates, cameras, depth_cache_path,
+    coverage_pixels=2.0, depth_relative_scale=0.02,
+):
+    """Score a shared, ordered candidate pool once for all three controls.
+
+    Return ``(arrays, views)``.  Components are means over *supporting* views;
+    the coverage score is the mean of the per-view product, not the product of
+    the two means.  Only ``candidate_scores > 0`` defines eligibility for all
+    selection modes.  The individual components remain available for rejected
+    points too, so diagnostics do not conceal single-view or zero-novelty cases.
+    No input array or global random generator is changed.
+    """
+    checked = []
+    for value, name in ((base_points, "base_points"), (candidates, "candidates")):
+        array = np.asarray(value)
+        if (array.ndim != 2 or array.shape[1] != 3
+                or not np.issubdtype(array.dtype, np.number) or np.iscomplexobj(array)):
+            raise ValueError(f"{name} must be a real numeric Nx3 array.")
+        if not np.isfinite(array).all():
+            raise ValueError(f"{name} contains non-finite coordinates.")
+        checked.append(array)
+    coverage_pixels = _positive_scale(coverage_pixels, "coverage_pixels")
+    depth_relative_scale = _positive_scale(depth_relative_scale, "depth_relative_scale")
+    cameras = list(cameras)
+    depths, valid, _ = _training_depths(depth_cache_path, cameras)
+    return _candidate_components(
+        *checked, cameras, depths, valid, coverage_pixels, depth_relative_scale,
+    )
+
+
+def select_complement_indices(arrays, mode, count):
+    """Select from the common eligible pool with a private seed-0 generator.
+
+    ``count`` is a cap, including zero.  Empty eligible pools return empty
+    indices; experiment callers must reject them when strict comparisons
+    require a nonempty complement.  Invalid diagnostic arrays fail explicitly
+    instead of silently changing the eligible pool.
+    """
+    if mode not in {"coverage", "depth_weighted", "balanced"}:
+        raise ValueError("selection mode must be coverage, depth_weighted, or balanced.")
+    count = _integer(count, "count", allow_zero=True)
+    checked = {}
+    for name in ("candidate_scores", "candidate_support_views", "candidate_depth_weights",
+                 "candidate_novelty_weights"):
+        if name not in arrays:
+            raise ValueError(f"Missing diagnostic array: {name}.")
+        value = np.asarray(arrays[name])
+        if (value.ndim != 1 or not np.issubdtype(value.dtype, np.number)
+                or np.iscomplexobj(value) or not np.isfinite(value).all()
+                or np.any(value < 0)):
+            raise ValueError(f"{name} must be a finite, nonnegative numeric vector.")
+        checked[name] = value
+    scores = checked["candidate_scores"]
+    if any(value.shape != scores.shape for value in checked.values()):
+        raise ValueError("Candidate diagnostic arrays must have equal lengths.")
+    support = checked["candidate_support_views"]
+    if np.any(support != np.floor(support)):
+        raise ValueError("candidate_support_views must contain integer counts.")
+    eligible = np.flatnonzero(scores > 0)
+    if (np.any(support[eligible] < 2)
+            or np.any(checked["candidate_depth_weights"][eligible] <= 0)
+            or np.any(checked["candidate_novelty_weights"][eligible] <= 0)):
+        raise ValueError("Positive coverage scores require two-view support and positive component weights.")
+    selected_count = min(count, len(eligible))
+    if mode == "balanced":
+        return eligible[_uniform_indices(len(eligible), selected_count)]
+    if selected_count == len(eligible):
+        return eligible
+    if selected_count == 0:
+        return np.empty(0, dtype=np.int64)
+    weights = scores if mode == "coverage" else checked["candidate_depth_weights"]
+    # Keep this exponential-race sequence identical to the original coverage
+    # implementation, including the ordering of candidates and operations.
+    random_times = np.random.default_rng(0).exponential(size=len(eligible))
+    keys = random_times / weights[eligible]
+    chosen = np.argpartition(keys, selected_count - 1)[:selected_count]
+    return np.sort(eligible[chosen])
 
 
 def build_complement_cloud(
@@ -205,15 +312,14 @@ def build_complement_cloud(
     For strict same-count comparisons, inspect the returned source counts and
     budget_shortfall rather than assuming the requested cap was achieved.
     """
-    if mode not in {"coverage", "balanced", "concat"}:
-        raise ValueError("mode must be coverage, balanced, or concat.")
+    if mode not in {"coverage", "depth_weighted", "balanced", "concat"}:
+        raise ValueError("mode must be coverage, depth_weighted, balanced, or concat.")
     mvs_budget = _integer(mvs_budget, "mvs_budget")
     total_budget = _integer(total_budget, "total_budget", allow_zero=True)
     if not isinstance(base_is_geometry, (bool, np.bool_)):
         raise ValueError("base_is_geometry must be a boolean provenance decision.")
     for value, name in ((coverage_pixels, "coverage_pixels"), (depth_relative_scale, "depth_relative_scale")):
-        if isinstance(value, (bool, np.bool_)) or not np.isscalar(value) or not np.isfinite(value) or value <= 0:
-            raise ValueError(f"{name} must be finite and positive.")
+        _positive_scale(value, name)
     base = _cloud_arrays(base_pcd, "base_pcd")
     mvs = _cloud_arrays(mvs_pcd, "mvs_pcd")
     cameras = list(train_cameras)
@@ -256,37 +362,30 @@ def build_complement_cloud(
             "selected_mvs_indices": np.arange(len(direct[0]), dtype=np.int64),
             "candidate_scores": np.empty(0, dtype=np.float64),
             "candidate_support_views": np.empty(0, dtype=np.int32),
+            "candidate_depth_weights": np.empty(0, dtype=np.float64),
+            "candidate_novelty_weights": np.empty(0, dtype=np.float64),
         }
 
     base_quota, mvs_quota = _quotas(len(base[0]), len(mvs[0]), mvs_budget, total_budget)
     base_indices = _uniform_indices(len(base[0]), base_quota)
-    scores = np.zeros(len(mvs[0]), dtype=np.float64)
-    support = np.zeros(len(mvs[0]), dtype=np.int32)
+    arrays = {
+        "candidate_scores": np.zeros(len(mvs[0]), dtype=np.float64),
+        "candidate_support_views": np.zeros(len(mvs[0]), dtype=np.int32),
+        "candidate_depth_weights": np.zeros(len(mvs[0]), dtype=np.float64),
+        "candidate_novelty_weights": np.zeros(len(mvs[0]), dtype=np.float64),
+    }
     if mode == "concat":
         eligible = np.arange(len(mvs[0]), dtype=np.int64)
         selected_mvs = _uniform_indices(len(mvs[0]), mvs_quota)
         metadata.update({"depth_cache_checked": False, "candidate_pool_policy": "unfiltered", "views": []})
     else:
         depths, valid, names = _training_depths(depth_cache_path, cameras)
-        scores, support, views = _candidate_scores(
+        arrays, views = _candidate_components(
             base[0][base_indices], mvs[0], cameras, depths, valid,
             float(coverage_pixels), float(depth_relative_scale),
         )
-        eligible = np.flatnonzero(scores > 0)
-        selected_count = min(mvs_quota, len(eligible))
-        if mode == "balanced":
-            selected_mvs = eligible[_uniform_indices(len(eligible), selected_count)]
-        elif selected_count == len(eligible):
-            selected_mvs = eligible
-        elif selected_count == 0:
-            selected_mvs = np.empty(0, dtype=np.int64)
-        else:
-            # Exponential races implement weighted sampling without replacement
-            # and avoid forming a huge view-by-candidate matrix.
-            random_times = np.random.default_rng(0).exponential(size=len(eligible))
-            keys = random_times / scores[eligible]
-            chosen = np.argpartition(keys, selected_count - 1)[:selected_count]
-            selected_mvs = np.sort(eligible[chosen])
+        eligible = np.flatnonzero(arrays["candidate_scores"] > 0)
+        selected_mvs = select_complement_indices(arrays, mode, mvs_quota)
         metadata.update({
             "depth_cache_checked": True, "depth_cache_path": str(Path(depth_cache_path).resolve()),
             "training_image_names": names, "depth_shape": list(depths.shape), "views": views,
@@ -311,12 +410,13 @@ def build_complement_cloud(
         "budget_shortfall": int((total_budget or planned_count) - len(cloud.points)),
         "geometry_filter_shortfall": int(planned_count - len(cloud.points)),
         "mvs_index_space": "input_mvs_candidate_pool",
-        "selection": "coverage_weighted_without_replacement" if mode == "coverage" else "uniform_without_replacement",
+        "selection": ({"coverage": "coverage_weighted_without_replacement",
+                       "depth_weighted": "depth_weighted_without_replacement"}
+                      .get(mode, "uniform_without_replacement")),
         "base_first_output_order": True,
     })
     return cloud, metadata, {
         "selected_base_indices": base_indices,
         "selected_mvs_indices": selected_mvs,
-        "candidate_scores": scores,
-        "candidate_support_views": support,
+        **arrays,
     }

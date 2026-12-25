@@ -1,32 +1,35 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Common original DropGaussian / MVS initialization runner for one setting.
+# Internal train/render/evaluate runner for the main method.
+# Public entry points live in scripts/ablation/complement_gdr/.
 
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo_root=$(cd "$script_dir/../.." && pwd)
 python_bin=${PYTHON_BIN:-python}
-benchmark_mode=${MODE:-mvs}
+benchmark_mode=${MODE:-}
 dataset=${DATASET:-llff}
 gpu_id=${GPU_ID:-0}
 seed=${SEED:-0}
 port=${PORT:-0}
+densification_method=${DENSIFICATION_METHOD:-gdr}
+variant=complement_gdr
+default_output_parent=$repo_root/output/gdr/ablation
 
 for argument in "$@"; do
     if [[ "$argument" == --help || "$argument" == -h ]]; then
         printf '%s\n' \
-            'Usage: MODE=mvs DATASET=llff bash scripts/all/train_mvsdrop_benchmark.sh [train.py arguments...]' \
-            'MODE: mvs, dropgaussian, or both; configure DATASET, N_VIEWS, SCENES, GPU_ID and OUTPUT_ROOT.' \
-            'Densification and pruning always match original DropGaussian; no custom controller settings are accepted.' \
-            'Every run requires a fresh or empty output setting directory, including baseline runs.' \
-            'Existing nonempty directories, files and symlinks are rejected before training, rendering or summary writes.' \
-            'MODE=both checks both setting directories before either method starts.' \
-            'Use a new OUTPUT_ROOT for repeats; historical results are never reused under a new pruning policy.'
+            'Usage: bash scripts/ablation/complement_gdr/train_<dataset>.sh [train.py arguments...]' \
+            'Internal runner for complement_gdr: coverage-selected MVS complement + GDR.' \
+            'Blender retains its original random initialization; original DropGaussian pruning remains active.' \
+            'Configure DATASET, N_VIEWS, SCENES, GPU_ID and OUTPUT_ROOT through the public entry points.' \
+            'Every run requires a fresh or empty output setting directory.' \
+            'Existing nonempty directories, files and symlinks are rejected before any writes.'
         exit 0
     fi
 done
 
-# All policies use this check, including initialization overrides. This
+# All runs use this check, including initialization overrides. This
 # prevents legacy result folders from being reused under the current algorithm.
 require_fresh_output() (
     setting_output=$1
@@ -45,36 +48,39 @@ require_fresh_output() (
     fi
 )
 
-if [[ "$benchmark_mode" != "dropgaussian" && "$benchmark_mode" != "mvs" && "$benchmark_mode" != "both" ]]; then
-    echo "MODE must be dropgaussian, mvs, or both; adaptive mvsdrop is not available in this branch (got: $benchmark_mode)." >&2
+if [[ "$densification_method" != gdr ]]; then
+    echo "complement_gdr requires DENSIFICATION_METHOD=gdr." >&2
     exit 2
 fi
 
-# This runner owns the initializer. Remove conflicting values before argparse:
-# a forbidden earlier value would fail validation even when a later one wins.
+# Preserve the fixed initialization and densification policy.
 train_args=()
 while (( $# )); do
+    argument_name=${1%%=*}
+    if [[ "$argument_name" == --* && --densification_method == "$argument_name"* ]]; then
+        echo "Densification CLI overrides are disabled; the launcher fixes DENSIFICATION_METHOD." >&2
+        exit 2
+    fi
     case "$1" in
-        --density*|--vcd*|--vcp*|--dpp*|--fastgs*)
-            echo "Custom density and pruning controllers are unavailable; this branch uses original DropGaussian." >&2
+        --coverage*|--density*|--vcd*|--vcp*|--dpp*|--fastgs*)
+            echo "Legacy density and pruning controllers are unavailable; current methods retain original DropGaussian pruning." >&2
             exit 2
             ;;
-        --init_mode|--mvs_init_strategy)
+        --init_mode|--mvs_init_strategy|--mvs_complement_mode)
             if (( $# < 2 )) || [[ "$2" == --* ]]; then
                 echo "Missing value for $1" >&2
                 exit 2
             fi
             shift 2
             ;;
-        --init_mode=*|--mvs_init_strategy=*) shift ;;
+        --init_mode=*|--mvs_init_strategy=*|--mvs_complement_mode=*) shift ;;
         *) train_args+=("$1"); shift ;;
     esac
 done
-
 # Reject stale controller settings instead of silently running a different method.
 for name in DENSITY_CONTROL VCP_STRATEGY ${!FASTGS_@} ${!DPP_@} ${!TBP_@}; do
     if [[ -v "$name" ]]; then
-        echo "$name is unavailable; this branch uses original DropGaussian densification and pruning." >&2
+        echo "$name is unavailable; current methods retain original DropGaussian pruning." >&2
         exit 2
     fi
 done
@@ -120,6 +126,16 @@ case "$dataset" in
         ;;
 esac
 
+expected_mode=mvs
+if [[ "$dataset" == blender ]]; then
+    expected_mode=dropgaussian
+fi
+if [[ -n "$benchmark_mode" && "$benchmark_mode" != "$expected_mode" ]]; then
+    echo "complement_gdr on $dataset requires MODE=$expected_mode." >&2
+    exit 2
+fi
+benchmark_mode=$expected_mode
+
 for name in n_views iterations; do
     if ! [[ "${!name}" =~ ^[1-9][0-9]*$ ]]; then
         echo "$name must be a positive integer." >&2; exit 2
@@ -137,32 +153,19 @@ if [[ "$benchmark_mode" != dropgaussian ]] && ! [[ "${MVS_INIT_MAX_POINTS:-10000
     echo "MVS_INIT_MAX_POINTS must be a positive integer." >&2; exit 2
 fi
 
-if [[ "$benchmark_mode" == "both" ]]; then
-    paired_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/paired}
-    for paired_mode in dropgaussian mvs; do
-        require_fresh_output "$paired_root/$paired_mode/${dataset}${n_views}"
-    done
-    for paired_mode in dropgaussian mvs; do
-        MODE="$paired_mode" OUTPUT_ROOT="$paired_root/$paired_mode/${dataset}${n_views}" \
-            bash "$script_dir/train_mvsdrop_benchmark.sh" "${train_args[@]}"
-    done
-    exit 0
-fi
-
 extra_args=()
-forced_init_args=(--init_mode colmap_dense)
+forced_init_args=(--init_mode colmap_dense --mvs_complement_mode none)
 if [[ "$benchmark_mode" == "mvs" ]]; then
-    # Direct replacement only. Point-count capping is a resource budget, not a
-    # reliability gate, residual fusion, or confidence-conditioned attribute.
+    # Preserve the existing real-dataset initializer and coverage complement.
     extra_args=(--mvs_init_max_points "${MVS_INIT_MAX_POINTS:-100000}")
-    forced_init_args=(--init_mode mvs_anywhere --mvs_init_strategy replace)
+    forced_init_args=(--init_mode mvs_anywhere --mvs_init_strategy replace --mvs_complement_mode coverage)
 fi
 if [[ "$benchmark_mode" != "dropgaussian" && -n "${MVS_INIT_PATH:-}" ]]; then
     extra_args+=(--mvs_init_path "$MVS_INIT_PATH")
 fi
 
 read -r -a scenes <<< "${SCENES:-$default_scenes}"
-output_root=${OUTPUT_ROOT:-$repo_root/output/mvs_only/final/$benchmark_mode/${dataset}${n_views}}
+output_root=${OUTPUT_ROOT:-$default_output_parent/$variant/${dataset}${n_views}}
 require_fresh_output "$output_root"
 mkdir -p "$output_root"
 
@@ -188,13 +191,14 @@ for scene in "${scenes[@]}"; do
     mkdir -p "$run_dir"
 
     if [[ ! -f "$final_ply" || ! -f "$run_dir/manifest.json" ]]; then
-        echo "Training $benchmark_mode on $dataset/$scene ($n_views views)..."
+        echo "Training $variant on $dataset/$scene ($n_views views)..."
         CUDA_VISIBLE_DEVICES="$gpu_id" "$python_bin" "$repo_root/train.py" \
             -s "$scene_root" -m "$run_dir" "${dataset_args[@]}" \
             --eval -r "$resolution" --n_views "$n_views" \
             --iterations "$iterations" --test_iterations "${test_iterations[@]}" \
             --save_iterations "$iterations" --seed "$seed" --port "$port" \
-            "${extra_args[@]}" "${train_args[@]}" "${forced_init_args[@]}" \
+            "${extra_args[@]}" "${train_args[@]}" \
+            --densification_method "$densification_method" "${forced_init_args[@]}" \
             2>&1 | tee "$run_dir/train.log"
     else
         echo "Skipping completed training for $dataset/$scene."
@@ -228,4 +232,4 @@ done
 
 "$python_bin" "$script_dir/summarize_mvsdrop_setting.py" \
     --experiment-root "$output_root" --iteration "$iterations"
-echo "$benchmark_mode summary: $output_root/metrics_mean.txt"
+echo "$variant summary: $output_root/metrics_mean.txt"

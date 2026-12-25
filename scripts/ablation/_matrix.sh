@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# A single ablation variant across the same nine settings as the full method.
+# The main method across all nine dataset/view settings.
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 variant=${1:?An ablation variant is required}
 shift
 case "$variant" in
-    baseline|complement_only) ;;
+    complement_gdr) default_output_parent=output/gdr/ablation ;;
     *) echo "Unknown ablation variant: $variant" >&2; exit 2 ;;
 esac
 dry_run=${DRY_RUN:-0}
@@ -18,12 +18,13 @@ for argument in "$@"; do
             printf '%s\n' \
                 "Usage: bash scripts/ablation/${variant}/train_all_views.sh [--dry-run] [train.py arguments...]" \
                 '' \
-                "Fixed initialization ablation: ${variant}; original DropGaussian densification and pruning." \
+                "Fixed method: ${variant}; original DropGaussian pruning remains active." \
                 'Default MATRIX: llff:3 llff:6 llff:9 dtu:3 dtu:6 dtu:9 mipnerf360:12 mipnerf360:24 blender:8.' \
                 'All configured scenes: 91 runs total, one per scene/setting; no multi-seed repetitions.' \
                 'Blender uses original random initialization; complementary initialization is inactive there.' \
                 'OUTPUT_ROOT is always a common parent: <root>/<variant>/<dataset><views>/<scene>.' \
-                'Default parent: <repo>/output/mvs_only/ablation. Nonempty settings are rejected, never reused.' \
+                "Default output parent: ${default_output_parent}." \
+                'Nonempty settings are rejected; use a fresh OUTPUT_ROOT for another run.' \
                 'GPU priority: GPU_<DATASET>_<VIEWS> > GPU_<DATASET> > GPU_ID > 0.' \
                 'MATRIX selects a subset and replaces inherited N_VIEWS; individual scripts accept N_VIEWS.' \
                 'Use DATA_ROOT, SCENES and explicit MVS cache paths only with compatible settings.' \
